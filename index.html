@@ -1,3254 +1,486 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>月次の数字を次の一手に変える経営判断支援｜税理士法人松本会計</title>
-    <meta name="description" content="会計を報告で終わらせず、月次の数字を次の一手へ。支出・採用・値上げ・設備投資を必要売上へ換算し、単価・数量・自動化から打ち手を整理。松本会計が自計化と月次体制づくりから実行・検証まで伴走します。" />
-    <link rel="canonical" href="https://takatrp.github.io/matsumoto-kaikei-keiei-handan/" />
-    <meta name="theme-color" content="#578899" />
-
-    <!-- Google tag (gtag.js) - GA4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XX3J7H4NF1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XX3J7H4NF1');
-    </script>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon192192.png" sizes="192x192" />
-    <link rel="shortcut icon" type="image/png" href="favicon192192.png" />
-    <link rel="apple-touch-icon" href="favicon192192.png" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700;800&display=swap"
-        rel="stylesheet">
-
-    <style>
-        /* ==========================================================
-           Design tokens
-           ========================================================== */
-        :root {
-            --brand: #578899;
-            --brand-light: #7aa2b0;
-            --brand-dark: #3e6473;
-            --brand-deep: #2c4a57;
-            --brand-pale: #eef4f6;
-            --accent: #e6eff3;
-            --gold: #b9985f;
-
-            --text-main: #16222e;
-            --text-sub: #5b6b7b;
-            --text-faint: #8696a6;
-
-            --bg-body: #fbfcfd;
-            --bg-light: #f2f7f8;
-            --bg-card: #ffffff;
-            --bg-dark: #122433;
-            --bg-dark-2: #1a3142;
-
-            --border: #e3eaee;
-            --border-strong: #cfdce1;
-
-            --shadow-sm: 0 1px 2px rgba(28, 51, 62, 0.06);
-            --shadow-md: 0 6px 16px -4px rgba(28, 51, 62, 0.10), 0 2px 4px -2px rgba(28, 51, 62, 0.05);
-            --shadow-lg: 0 24px 48px -16px rgba(28, 51, 62, 0.16), 0 8px 16px -8px rgba(28, 51, 62, 0.06);
-            --shadow-brand: 0 8px 24px -6px rgba(87, 136, 153, 0.45);
-
-            --radius-sm: 10px;
-            --radius-md: 18px;
-            --radius-lg: 28px;
-
-            --font-sans: 'Noto Sans JP', "Hiragino Kaku Gothic ProN", sans-serif;
-            --font-serif: 'Shippori Mincho', "Hiragino Mincho ProN", serif;
-
-            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-            --section-y: clamp(64px, 9vw, 104px);
-        }
-
-        /* ==========================================================
-           Reset / base
-           ========================================================== */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 84px;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: var(--font-sans);
-            color: var(--text-main);
-            background: var(--bg-body);
-            line-height: 1.7;
-            letter-spacing: 0.01em;
-            -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-        }
-
-        ::selection {
-            background: rgba(87, 136, 153, 0.22);
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--brand);
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
-
-        .skip-link {
-            position: absolute;
-            top: -48px;
-            left: 16px;
-            z-index: 2000;
-            background: var(--brand-dark);
-            color: #fff;
-            padding: 10px 18px;
-            border-radius: 0 0 10px 10px;
-            font-size: 14px;
-            font-weight: 700;
-            transition: top 0.2s ease;
-        }
-
-        .skip-link:focus {
-            top: 0;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .max-w-md {
-            max-width: 800px;
-        }
-
-        h1, h2, h3, h4 {
-            margin: 0;
-            line-height: 1.35;
-        }
-
-        h1 {
-            font-family: var(--font-serif);
-            font-weight: 800;
-            font-feature-settings: "palt";
-        }
-
-        h2 {
-            font-family: var(--font-serif);
-            font-weight: 700;
-            font-feature-settings: "palt";
-            font-size: clamp(25px, 3.6vw, 34px);
-            letter-spacing: 0.02em;
-            margin-bottom: 18px;
-            color: var(--text-main);
-        }
-
-        p {
-            margin: 0 0 16px;
-        }
-
-        .lead {
-            font-size: clamp(15px, 1.6vw, 17px);
-            color: var(--text-sub);
-            line-height: 2;
-        }
-
-        .note-text {
-            font-size: 12px;
-            color: var(--text-faint);
-            margin-top: 12px;
-        }
-
-        .text-gradient {
-            background: linear-gradient(120deg, var(--brand) 0%, var(--brand-deep) 90%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .section-padding {
-            padding: var(--section-y) 0;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        /* ==========================================================
-           Header
-           ========================================================== */
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0;
-            background: linear-gradient(90deg, var(--brand-light), var(--brand-dark));
-            z-index: 1200;
-            pointer-events: none;
-            transition: width 0.08s linear;
-        }
-
-        #site-header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(227, 234, 238, 0.7);
-            height: 72px;
-            display: flex;
-            align-items: center;
-            transition: box-shadow 0.3s ease;
-        }
-
-        /* 背景＋ぼかしは疑似要素に分離（backdrop-filterを直接当てると
-           fixed配置のモバイルドロワーの基準がヘッダーになり崩れるため） */
-        #site-header::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(255, 255, 255, 0.82);
-            -webkit-backdrop-filter: blur(14px);
-            backdrop-filter: blur(14px);
-            z-index: -1;
-            transition: background 0.3s ease;
-        }
-
-        #site-header.scrolled {
-            box-shadow: 0 6px 24px -12px rgba(28, 51, 62, 0.18);
-        }
-
-        #site-header.scrolled::before {
-            background: rgba(255, 255, 255, 0.94);
-        }
-
-        #site-header .inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo img {
-            height: 46px;
-            width: auto;
-        }
-
-        .logo img.mark {
-            border-radius: 8px;
-        }
-
-        #site-nav {
-            display: flex;
-            align-items: center;
-            gap: 26px;
-        }
-
-        #site-nav a:not(.btn) {
-            position: relative;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-sub);
-            padding: 4px 0;
-        }
-
-        #site-nav a:not(.btn)::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -2px;
-            height: 2px;
-            border-radius: 2px;
-            background: var(--brand);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s var(--ease-out);
-        }
-
-        #site-nav a:not(.btn):hover,
-        #site-nav a:not(.btn).active {
-            color: var(--brand-dark);
-        }
-
-        #site-nav a:not(.btn):hover::after,
-        #site-nav a:not(.btn).active::after {
-            transform: scaleX(1);
-        }
-
-        .external-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .ico-ext {
-            width: 13px;
-            height: 13px;
-            opacity: 0.75;
-        }
-
-        /* ==========================================================
-           Buttons
-           ========================================================== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 13px 28px;
-            border-radius: 99px;
-            font-family: var(--font-sans);
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out),
-                        background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-            cursor: pointer;
-            border: 1px solid transparent;
-            font-size: 15px;
-            line-height: 1.4;
-            white-space: nowrap;
-        }
-
-        .btn-sm {
-            padding: 9px 22px;
-            font-size: 14px;
-        }
-
-        .btn-lg {
-            padding: 16px 36px;
-            font-size: 16px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
-            color: #fff;
-            box-shadow: var(--shadow-brand);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px -6px rgba(62, 100, 115, 0.55);
-        }
-
-        .btn-primary:active {
-            transform: translateY(0);
-        }
-
-        .btn-outline {
-            background: #fff;
-            border-color: var(--border-strong);
-            color: var(--brand-dark);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--brand);
-            background: var(--brand-pale);
-            transform: translateY(-2px);
-        }
-
-        .btn-accent {
-            background: #fff;
-            color: var(--brand-dark);
-            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
-        }
-
-        .btn-accent:hover {
-            background: var(--brand-pale);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline-white {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            color: #fff;
-        }
-
-        .btn-outline-white:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .btn .arrow {
-            width: 15px;
-            height: 15px;
-            flex-shrink: 0;
-            transition: transform 0.25s var(--ease-out);
-        }
-
-        .btn:hover .arrow {
-            transform: translateX(3px);
-        }
-
-        /* ==========================================================
-           Hero
-           ========================================================== */
-        .hero {
-            position: relative;
-            padding: clamp(56px, 8vw, 96px) 0 36px;
-            overflow: hidden;
-            background:
-                radial-gradient(900px 480px at 88% -10%, rgba(122, 162, 176, 0.16), transparent 65%),
-                radial-gradient(720px 420px at -10% 80%, rgba(87, 136, 153, 0.10), transparent 60%),
-                linear-gradient(180deg, #ffffff 0%, #f3f8f9 100%);
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(87, 136, 153, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(87, 136, 153, 0.05) 1px, transparent 1px);
-            background-size: 48px 48px;
-            -webkit-mask-image: radial-gradient(720px 480px at 70% 20%, #000 0%, transparent 75%);
-            mask-image: radial-gradient(720px 480px at 70% 20%, #000 0%, transparent 75%);
-            pointer-events: none;
-        }
-
-        .hero-wrap {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: clamp(32px, 5vw, 56px);
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-title {
-            font-size: clamp(30px, 4.4vw, 46px);
-            margin-bottom: 22px;
-            line-height: 1.32;
-            letter-spacing: 0.015em;
-        }
-
-        .hero-title-line {
-            display: block;
-        }
-
-        .hero-title-phrase {
-            display: inline-block;
-            white-space: nowrap;
-        }
-
-        .hero-title-sub {
-            display: flex;
-            width: -moz-fit-content;
-            width: fit-content;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--font-sans);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--brand-dark);
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid var(--border-strong);
-            border-radius: 99px;
-            padding: 7px 16px;
-            margin-bottom: 18px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .hero-title-sub::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--brand);
-            box-shadow: 0 0 0 3px rgba(87, 136, 153, 0.18);
-        }
-
-        .hero-desc {
-            font-size: clamp(15px, 1.6vw, 16.5px);
-            color: var(--text-sub);
-            margin-bottom: 30px;
-            line-height: 2;
-        }
-
-        .hero-desc p {
-            margin: 0;
-        }
-
-        .hero-desc p + p {
-            margin-top: 10px;
-        }
-
-        .hero-desc strong {
-            color: var(--brand-dark);
-        }
-
-        .cta-row {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .hero-aux-link {
-            display: inline-flex;
-            align-items: center;
-            margin-top: 16px;
-            color: var(--brand-dark);
-            font-size: 14px;
-            font-weight: 700;
-            text-decoration: underline;
-            text-decoration-color: rgba(62, 100, 115, 0.35);
-            text-underline-offset: 4px;
-        }
-
-        .hero-aux-link:hover {
-            color: var(--brand);
-            text-decoration-color: currentColor;
-        }
-
-        .hero-media {
-            position: relative;
-        }
-
-        .hero-media::after {
-            content: "";
-            position: absolute;
-            inset: 14% -6% -10% 10%;
-            background: linear-gradient(135deg, rgba(87, 136, 153, 0.16), rgba(122, 162, 176, 0.05));
-            border-radius: var(--radius-lg);
-            z-index: -1;
-        }
-
-        .media-frame {
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-            background: #fff;
-            padding: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
-        }
-
-        .media-frame:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 32px 64px -20px rgba(28, 51, 62, 0.28);
-        }
-
-        .media-frame img {
-            border-radius: calc(var(--radius-lg) - 10px);
-            width: 100%;
-        }
-
-        .media-frame.video-frame {
-            padding: 0;
-            background: #0c1820;
-            aspect-ratio: 4 / 3;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .hero-video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: var(--radius-lg);
-            transform: scale(1.06);
-            transform-origin: center;
-        }
-
-        /* ==========================================================
-           Portal features (3つの価値)
-           ========================================================== */
-        #portal-features {
-            padding: clamp(40px, 6vw, 72px) 0 16px;
-        }
-
-        .portal-features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-bottom: 24px;
-        }
-
-        .p-feature-card {
-            position: relative;
-            background: var(--bg-card);
-            padding: 32px 26px 28px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s ease;
-            overflow: hidden;
-        }
-
-        .p-feature-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--brand-light), var(--brand-dark));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s var(--ease-out);
-        }
-
-        .p-feature-card:hover {
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-6px);
-            border-color: var(--brand-light);
-        }
-
-        .p-feature-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .pf-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 16px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, var(--brand-pale), #fff 70%);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--brand-dark);
-        }
-
-        .pf-icon svg {
-            width: 28px;
-            height: 28px;
-        }
-
-        .pf-step {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            color: var(--brand);
-            margin-bottom: 6px;
-        }
-
-        .p-feature-card h3 {
-            font-size: 18px;
-            margin-bottom: 12px;
-            color: var(--brand-deep);
-        }
-
-        .p-feature-card p {
-            font-size: 14px;
-            color: var(--text-sub);
-            line-height: 1.8;
-            margin: 0;
-        }
-
-        /* ==========================================================
-           Tool system (独自ツールを作る理由)
-           ========================================================== */
-        #tool-system {
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .tool-system-copy {
-            max-width: 860px;
-            margin: 0 auto 36px;
-            color: var(--text-sub);
-            font-size: 16px;
-            line-height: 1.95;
-        }
-
-        .tool-system-copy p {
-            margin: 0;
-        }
-
-        .tool-system-copy p + p,
-        .tool-system-copy .decision-questions + p {
-            margin-top: 18px;
-        }
-
-        .decision-questions {
-            list-style: none;
-            margin: 18px 0 0;
-            padding: 22px 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            border-left: 4px solid var(--brand);
-            border-radius: var(--radius-sm);
-            color: var(--brand-deep);
-            font-weight: 700;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .decision-questions li + li {
-            margin-top: 8px;
-        }
-
-        .tool-system-values {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
-            list-style: none;
-            padding: 0;
-            margin: 0 0 36px;
-        }
-
-        .tool-system-values li {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 72px;
-            padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.78);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-sm);
-            color: var(--brand-deep);
-            font-size: 13.5px;
-            font-weight: 700;
-            line-height: 1.6;
-            text-align: center;
-        }
-
-        .tool-system-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-            align-items: stretch;
-        }
-
-        .portal-role-card {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            padding: clamp(28px, 4vw, 40px);
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-md);
-        }
-
-        .portal-role-card--internal {
-            background: linear-gradient(145deg, #ffffff, #f7fafb);
-        }
-
-        .portal-role-badge {
-            align-self: flex-start;
-            margin-bottom: 14px;
-            padding: 5px 13px;
-            border: 1px solid rgba(87, 136, 153, 0.22);
-            border-radius: 99px;
-            background: var(--brand-pale);
-            color: var(--brand-dark);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-        }
-
-        .portal-role-card h3 {
-            margin: 0 0 12px;
-            color: var(--brand-deep);
-            font-size: clamp(21px, 2.4vw, 26px);
-        }
-
-        .portal-role-card > p {
-            margin: 0;
-            color: var(--text-sub);
-        }
-
-        .portal-role-list {
-            display: grid;
-            gap: 11px;
-            list-style: none;
-            padding: 0;
-            margin: 24px 0 28px;
-            color: var(--text-main);
-            font-size: 14px;
-        }
-
-        .portal-role-list li {
-            position: relative;
-            padding-left: 25px;
-        }
-
-        .portal-role-list li::before {
-            content: "";
-            position: absolute;
-            top: 0.62em;
-            left: 3px;
-            width: 10px;
-            height: 6px;
-            border-left: 2px solid var(--brand);
-            border-bottom: 2px solid var(--brand);
-            transform: rotate(-45deg);
-        }
-
-        .portal-role-card .btn {
-            align-self: flex-start;
-            margin-top: auto;
-        }
-
-        .portal-role-note {
-            margin-top: auto !important;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
-            color: var(--text-faint) !important;
-            font-size: 13px;
-        }
-
-        .tool-system-conclusion {
-            max-width: 900px;
-            margin: 30px auto 0;
-            padding: 24px 28px;
-            border-radius: var(--radius-md);
-            background: var(--brand-deep);
-            color: #fff;
-            text-align: center;
-            box-shadow: var(--shadow-md);
-        }
-
-        .tool-system-conclusion strong {
-            display: block;
-            margin-bottom: 8px;
-            font-family: var(--font-serif);
-            font-size: clamp(19px, 2.5vw, 24px);
-            line-height: 1.55;
-        }
-
-        .tool-system-conclusion p {
-            margin: 0;
-            color: rgba(255, 255, 255, 0.78);
-            font-size: 14px;
-        }
-
-        /* ==========================================================
-           Section headers
-           ========================================================== */
-        .section-header {
-            margin-bottom: clamp(40px, 5vw, 56px);
-            text-align: center;
-        }
-
-        .section-subtitle {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.22em;
-            color: var(--brand-dark);
-            background: var(--brand-pale);
-            border: 1px solid rgba(87, 136, 153, 0.18);
-            padding: 6px 16px;
-            border-radius: 99px;
-            margin-bottom: 16px;
-        }
-
-        .section-dark .section-subtitle {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.18);
-        }
-
-        .grid {
-            display: grid;
-            gap: 24px;
-        }
-
-        .grid-3 {
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-        }
-
-        .bg-light {
-            background:
-                radial-gradient(800px 400px at 100% 0%, rgba(122, 162, 176, 0.08), transparent 60%),
-                var(--bg-light);
-        }
-
-        /* ==========================================================
-           Approach / feature cards
-           ========================================================== */
-        .approach-card {
-            background: var(--bg-card);
-            padding: 34px 30px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s ease;
-        }
-
-        .approach-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--brand-light);
-        }
-
-        .card-num {
-            font-size: 56px;
-            font-weight: 800;
-            line-height: 1;
-            color: transparent;
-            -webkit-text-stroke: 1.5px rgba(87, 136, 153, 0.28);
-            position: absolute;
-            top: 18px;
-            right: 20px;
-            font-family: var(--font-serif);
-            font-feature-settings: "tnum";
-            pointer-events: none;
-        }
-
-        .approach-card h3 {
-            font-size: 19px;
-            margin-bottom: 12px;
-            position: relative;
-            color: var(--brand-deep);
-            padding-bottom: 12px;
-        }
-
-        .approach-card h3::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 28px;
-            height: 3px;
-            border-radius: 3px;
-            background: linear-gradient(90deg, var(--brand), var(--brand-light));
-        }
-
-        .approach-card p {
-            font-size: 14.5px;
-            color: var(--text-sub);
-            line-height: 1.9;
-            margin: 0;
-        }
-
-        .model-case {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: clamp(28px, 5vw, 48px);
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-        }
-
-        .model-case-label {
-            display: inline-block;
-            margin-bottom: 16px;
-            color: var(--brand-dark);
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .model-case h3 {
-            color: var(--brand-deep);
-            font-size: clamp(20px, 2.4vw, 25px);
-            margin-bottom: 14px;
-        }
-
-        .model-case > p {
-            color: var(--text-sub);
-        }
-
-        .model-case-options {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-            margin: 24px 0;
-        }
-
-        .model-case-option {
-            background: var(--brand-pale);
-            border-radius: var(--radius-sm);
-            padding: 20px;
-        }
-
-        .model-case-option h4 {
-            color: var(--brand-deep);
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .model-case-option p {
-            margin: 0;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .model-case-decision {
-            border-left: 4px solid var(--brand);
-            padding-left: 18px;
-        }
-
-        .model-case-decision p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* ==========================================================
-           Feature pills / assumption card
-           ========================================================== */
-        .feature-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            justify-content: center;
-            margin-bottom: 44px;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: #fff;
-            padding: 10px 20px;
-            border-radius: 99px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            font-size: 14px;
-            transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
-        }
-
-        .feature-item:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .check-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--brand);
-            color: #fff;
-            font-size: 11px;
-            font-weight: 900;
-            flex-shrink: 0;
-        }
-
-        .assumption-card {
-            margin-top: 40px;
-            background:
-                linear-gradient(135deg, rgba(87, 136, 153, 0.05), rgba(255, 255, 255, 0) 50%),
-                #fff;
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--brand);
-            border-radius: var(--radius-md);
-            padding: 32px 34px;
-            box-shadow: var(--shadow-md);
-        }
-
-        .assumption-card h3 {
-            font-family: var(--font-serif);
-            font-feature-settings: "palt";
-            font-size: 20px;
-            margin-bottom: 14px;
-            color: var(--brand-deep);
-        }
-
-        .assumption-card p {
-            font-size: 15px;
-            color: var(--text-sub);
-            line-height: 2;
-            margin-bottom: 0;
-        }
-
-        .assumption-card strong {
-            color: var(--brand-dark);
-        }
-
-        /* ==========================================================
-           Screens carousel
-           ========================================================== */
-        .screens-container {
-            position: relative;
-            padding: 0 8px;
-        }
-
-        .screens-scroll-wrapper {
-            overflow-x: auto;
-            padding-bottom: 18px;
-            -webkit-overflow-scrolling: touch;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: thin;
-            scrollbar-color: var(--brand-light) transparent;
-            -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-        }
-
-        .screens-scroll-wrapper::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .screens-scroll-wrapper::-webkit-scrollbar-thumb {
-            background: var(--brand-light);
-            border-radius: 99px;
-        }
-
-        .screens-scroll-wrapper::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .screens-track {
-            display: flex;
-            gap: 22px;
-            padding: 12px 24px;
-        }
-
-        .screen {
-            flex: 0 0 256px;
-            scroll-snap-align: center;
-            margin: 0;
-            transition: transform 0.35s var(--ease-out);
-            cursor: zoom-in;
-        }
-
-        .screen:hover {
-            transform: translateY(-6px);
-        }
-
-        .screen img {
-            border-radius: 22px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border);
-            transition: box-shadow 0.35s ease;
-        }
-
-        .screen:hover img {
-            box-shadow: var(--shadow-lg);
-        }
-
-        .scroll-hint {
-            text-align: center;
-            font-size: 12px;
-            letter-spacing: 0.2em;
-            color: var(--text-faint);
-        }
-
-        /* ==========================================================
-           Benefit flow
-           ========================================================== */
-        .benefit-flow {
-            background: #fff;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border);
-            padding: 44px 40px;
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            margin-top: 56px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .benefit-flow::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--brand-light), var(--brand), var(--brand-dark));
-        }
-
-        .benefit-list {
-            flex: 1.1;
-        }
-
-        .benefit-list ul {
-            margin: 0;
-            padding-left: 24px;
-            list-style: none;
-        }
-
-        .benefit-list li {
-            position: relative;
-            margin-bottom: 14px;
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-main);
-        }
-
-        .benefit-list li:last-child {
-            margin-bottom: 0;
-        }
-
-        .benefit-list li::before {
-            content: "";
-            position: absolute;
-            left: -22px;
-            top: 0.55em;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--brand);
-            box-shadow: 0 0 0 3px rgba(87, 136, 153, 0.16);
-        }
-
-        .benefit-arrow {
-            color: var(--brand);
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: var(--brand-pale);
-        }
-
-        .benefit-arrow svg {
-            width: 26px;
-            height: 26px;
-        }
-
-        .benefit-result {
-            flex: 1;
-            font-family: var(--font-serif);
-            font-feature-settings: "palt";
-            font-size: clamp(19px, 2.2vw, 22px);
-            font-weight: 800;
-            color: var(--brand-deep);
-            line-height: 1.6;
-        }
-
-        /* ==========================================================
-           Tool cards
-           ========================================================== */
-        .tool-card {
-            position: relative;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 30px 28px;
-            transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s ease;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            box-shadow: var(--shadow-sm);
-            overflow: hidden;
-        }
-
-        .tool-card::after {
-            content: "";
-            position: absolute;
-            inset: auto 0 0 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--brand-light), var(--brand-dark));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s var(--ease-out);
-        }
-
-        .tool-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--brand-light);
-        }
-
-        .tool-card:hover::after {
-            transform: scaleX(1);
-        }
-
-        .tool-card h3 {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--brand-deep);
-            line-height: 1.5;
-        }
-
-        .tool-card p {
-            font-size: 14px;
-            color: var(--text-sub);
-            flex-grow: 1;
-            margin-bottom: 22px;
-            line-height: 1.85;
-        }
-
-        .link-text {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--brand);
-            transition: gap 0.25s var(--ease-out);
-        }
-
-        .tool-card:hover .link-text {
-            gap: 10px;
-            color: var(--brand-dark);
-        }
-
-        .demo-gif-wrap {
-            margin-top: 52px;
-            text-align: center;
-        }
-
-        .demo-frame {
-            background: #fff;
-            padding: 10px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-lg);
-            display: inline-block;
-            max-width: 100%;
-            margin: 0;
-        }
-
-        .demo-frame img {
-            border-radius: calc(var(--radius-md) - 8px);
-        }
-
-        figcaption {
-            margin-top: 12px;
-            font-size: 12px;
-            color: var(--text-faint);
-        }
-
-        #ai-funnel {
-            padding-top: clamp(48px, 6vw, 72px);
-        }
-
-        /* ==========================================================
-           Automation (dark)
-           ========================================================== */
-        .section-dark {
-            background:
-                radial-gradient(900px 500px at 85% 10%, rgba(87, 136, 153, 0.28), transparent 60%),
-                radial-gradient(700px 460px at 0% 100%, rgba(125, 211, 252, 0.10), transparent 55%),
-                linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section-dark .section-header {
-            text-align: left;
-        }
-
-        .automation-grid {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: clamp(36px, 5vw, 56px);
-            align-items: center;
-        }
-
-        .text-white {
-            color: #fff;
-        }
-
-        .text-white-opacity {
-            color: rgba(255, 255, 255, 0.82);
-            line-height: 2;
-        }
-
-        .text-white-opacity strong {
-            color: #aee3fb;
-            font-weight: 700;
-        }
-
-        .text-accent {
-            color: #7dd3fc;
-        }
-
-        .stat-box {
-            margin: 28px 0;
-            padding: 24px 28px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: var(--radius-md);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            -webkit-backdrop-filter: blur(4px);
-            backdrop-filter: blur(4px);
-        }
-
-        .stat-label {
-            font-size: 13px;
-            letter-spacing: 0.08em;
-            opacity: 0.8;
-        }
-
-        .stat-value {
-            font-size: 54px;
-            font-weight: 900;
-            line-height: 1;
-            margin: 10px 0;
-            color: #7dd3fc;
-            font-feature-settings: "tnum";
-            text-shadow: 0 0 32px rgba(125, 211, 252, 0.35);
-        }
-
-        .stat-value small {
-            font-size: 26px;
-        }
-
-        .stat-plus {
-            font-size: 20px;
-            margin-left: 4px;
-        }
-
-        .stat-desc {
-            font-size: 13px;
-            opacity: 0.72;
-        }
-
-        .circle-wrapper {
-            position: relative;
-            width: 310px;
-            height: 310px;
-            margin: 0 auto;
-        }
-
-        .auto-circle {
-            width: 100%;
-            height: 100%;
-            border: 2px dashed rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            position: relative;
-            animation: spin 28s linear infinite;
-        }
-
-        .center-logo {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 104px;
-            height: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            transition: transform 0.3s var(--ease-out);
-        }
-
-        .center-logo:hover {
-            transform: translate(-50%, -50%) scale(1.08);
-        }
-
-        .center-logo img {
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 10px;
-            box-shadow: 0 0 36px rgba(125, 211, 252, 0.45);
-        }
-
-        .orbit-item {
-            position: absolute;
-            padding: 7px 14px;
-            background: rgba(255, 255, 255, 0.96);
-            border-radius: 99px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--brand-deep);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-            white-space: nowrap;
-            animation: counter-spin 28s linear infinite;
-            text-decoration: none;
-            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
-        }
-
-        .orbit-item:hover {
-            background-color: var(--brand);
-            color: #fff;
-            box-shadow: 0 0 24px rgba(125, 211, 252, 0.5);
-            z-index: 20;
-        }
-
-        .circle-wrapper:hover .auto-circle,
-        .circle-wrapper:hover .orbit-item {
-            animation-play-state: paused;
-        }
-
-        .item-1 { top: 0%; left: 50%; }
-        .item-2 { top: 34.5%; left: 97.5%; }
-        .item-3 { top: 90.5%; left: 79.4%; }
-        .item-4 { top: 90.5%; left: 20.6%; }
-        .item-5 { top: 34.5%; left: 2.5%; }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes counter-spin {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(-360deg); }
-        }
-
-        /* ==========================================================
-           Process timeline
-           ========================================================== */
-        .process-timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            max-width: 820px;
-            margin: 0 auto;
-        }
-
-        .process-item {
-            display: flex;
-            gap: 22px;
-            background: #fff;
-            padding: 24px 26px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            align-items: center;
-            position: relative;
-            transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s ease;
-        }
-
-        .process-item:hover {
-            transform: translateX(6px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--brand-light);
-        }
-
-        .process-item:not(:last-child)::after {
-            content: "";
-            position: absolute;
-            left: 46px;
-            top: 100%;
-            height: 18px;
-            border-left: 2px dashed rgba(87, 136, 153, 0.4);
-        }
-
-        .proc-marker {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-feature-settings: "tnum";
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(87, 136, 153, 0.35);
-        }
-
-        .proc-content h3 {
-            font-size: 17px;
-            margin-bottom: 4px;
-            color: var(--brand-deep);
-        }
-
-        .proc-content p {
-            margin: 0;
-            font-size: 14px;
-            color: var(--text-sub);
-            line-height: 1.8;
-        }
-
-        /* ==========================================================
-           Results
-           ========================================================== */
-        .main-result {
-            max-width: 780px;
-            margin: 0 auto;
-            background: #fff;
-            padding: clamp(28px, 4vw, 44px);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .main-result::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--brand-light), var(--brand), var(--brand-dark));
-        }
-
-        .result-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 28px;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .result-head h3 {
-            font-size: 20px;
-            color: var(--brand-deep);
-        }
-
-        .badge-highlight {
-            background: #ecfdf5;
-            color: #047857;
-            border: 1px solid #a7f3d0;
-            padding: 5px 14px;
-            border-radius: 99px;
-            font-weight: 700;
-            font-size: 14px;
-            font-feature-settings: "tnum";
-        }
-
-        .bar-group {
-            margin-bottom: 18px;
-        }
-
-        .bar-label {
-            font-size: 14px;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .bar-area {
-            height: 34px;
-            background: var(--bg-light);
-            border-radius: 99px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .bar {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 14px;
-            color: #fff;
-            font-weight: 700;
-            font-size: 14px;
-            font-feature-settings: "tnum";
-            border-radius: 99px;
-            width: 0;
-            --target-width: 0%;
-        }
-
-        .fade-in-up.visible .bar {
-            animation: grow 1.5s var(--ease-out) 0.2s forwards;
-        }
-
-        .bar.primary {
-            background: linear-gradient(90deg, var(--brand-light), var(--brand-dark));
-        }
-
-        .bar.secondary {
-            background: #9aa9b8;
-        }
-
-        .bar-val {
-            white-space: nowrap;
-        }
-
-        @keyframes grow {
-            to {
-                width: var(--target-width);
-            }
-        }
-
-        .result-note {
-            font-size: 12px;
-            color: var(--text-faint);
-            margin-top: 22px;
-            margin-bottom: 0;
-        }
-
-        .result-note a {
-            color: var(--brand-dark);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        /* ==========================================================
-           FAQ accordion
-           ========================================================== */
-        .accordion {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .acc-item {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .acc-item[open] {
-            border-color: var(--brand-light);
-            box-shadow: var(--shadow-md);
-        }
-
-        .acc-head {
-            padding: 18px 22px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            list-style: none;
-            transition: color 0.2s ease, background 0.2s ease;
-        }
-
-        .acc-head:hover {
-            color: var(--brand-dark);
-            background: var(--brand-pale);
-        }
-
-        .acc-head::-webkit-details-marker {
-            display: none;
-        }
-
-        .acc-head .icon {
-            width: 9px;
-            height: 9px;
-            flex-shrink: 0;
-            border-right: 2px solid var(--brand);
-            border-bottom: 2px solid var(--brand);
-            transform: rotate(45deg);
-            transition: transform 0.25s var(--ease-out);
-            margin-top: -4px;
-        }
-
-        .acc-item[open] .acc-head .icon {
-            transform: rotate(-135deg);
-            margin-top: 4px;
-        }
-
-        .acc-body {
-            padding: 0 22px 20px;
-            font-size: 14px;
-            color: var(--text-sub);
-            line-height: 1.9;
-        }
-
-        .acc-item[open] .acc-body {
-            animation: acc-fade 0.35s var(--ease-out);
-        }
-
-        @keyframes acc-fade {
-            from {
-                opacity: 0;
-                transform: translateY(-6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ==========================================================
-           Contact
-           ========================================================== */
-        .contact-card {
-            position: relative;
-            background:
-                radial-gradient(620px 320px at 85% -10%, rgba(125, 211, 252, 0.16), transparent 60%),
-                linear-gradient(150deg, var(--brand-dark) 0%, var(--brand-deep) 100%);
-            color: #fff;
-            padding: clamp(36px, 5vw, 56px);
-            border-radius: var(--radius-lg);
-            box-shadow: 0 32px 64px -24px rgba(44, 74, 87, 0.55);
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .contact-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
-        }
-
-        .contact-card > * {
-            position: relative;
-        }
-
-        .contact-card h2 {
-            color: #fff;
-            margin-bottom: 18px;
-        }
-
-        .contact-card p {
-            color: rgba(255, 255, 255, 0.86);
-            line-height: 2;
-        }
-
-        .btn-wide {
-            min-width: 260px;
-            margin: 26px 0;
-        }
-
-        .contact-info {
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.78);
-        }
-
-        .contact-info a {
-            color: #fff;
-            font-weight: 600;
-            text-decoration: underline;
-            text-decoration-color: rgba(255, 255, 255, 0.4);
-            text-underline-offset: 3px;
-        }
-
-        .contact-info a:hover {
-            text-decoration-color: #fff;
-        }
-
-        /* ==========================================================
-           Footer
-           ========================================================== */
-        footer {
-            padding: 44px 0 40px;
-            text-align: center;
-            font-size: 13px;
-            color: var(--text-faint);
-            border-top: 1px solid var(--border);
-            background: #fff;
-        }
-
-        footer a {
-            color: var(--text-sub);
-            font-weight: 500;
-        }
-
-        footer a:hover {
-            color: var(--brand-dark);
-        }
-
-        /* ==========================================================
-           Mobile nav / CTA
-           ========================================================== */
-        .backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(12, 24, 32, 0.5);
-            -webkit-backdrop-filter: blur(2px);
-            backdrop-filter: blur(2px);
-            z-index: 900;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .backdrop.show {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 10px;
-        }
-
-        .hamburger-box {
-            width: 24px;
-            height: 24px;
-            display: block;
-            position: relative;
-        }
-
-        .hamburger-inner,
-        .hamburger-inner::before,
-        .hamburger-inner::after {
-            width: 24px;
-            height: 2px;
-            background-color: var(--text-main);
-            border-radius: 2px;
-            position: absolute;
-            transition: transform 0.2s var(--ease-out), background-color 0.2s ease, top 0.2s ease, bottom 0.2s ease;
-        }
-
-        .hamburger-inner {
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .hamburger-inner::before {
-            content: "";
-            top: -8px;
-        }
-
-        .hamburger-inner::after {
-            content: "";
-            bottom: -8px;
-        }
-
-        .nav-toggle.active .hamburger-inner {
-            background-color: transparent;
-        }
-
-        .nav-toggle.active .hamburger-inner::before {
-            top: 0;
-            transform: rotate(45deg);
-        }
-
-        .nav-toggle.active .hamburger-inner::after {
-            bottom: 0;
-            transform: rotate(-45deg);
-        }
-
-        .mobile-cta {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-            background: rgba(255, 255, 255, 0.92);
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid var(--border);
-            box-shadow: 0 -8px 24px -12px rgba(28, 51, 62, 0.18);
-            z-index: 900;
-        }
-
-        .btn-block {
-            display: flex;
-            width: 100%;
-        }
-
-        /* ==========================================================
-           Responsive
-           ========================================================== */
-        @media (max-width: 900px) {
-            .hero-wrap {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-media {
-                max-width: 560px;
-                margin: 0 auto;
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .model-case-options {
-                grid-template-columns: 1fr;
-            }
-
-            .hero .cta-row {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .hero .cta-row .btn {
-                width: 100%;
-                padding-right: 20px;
-                padding-left: 20px;
-                justify-content: center;
-            }
-
-            .hero-aux-link {
-                justify-content: center;
-                width: 100%;
-            }
-
-            .media-frame {
-                margin-top: 8px;
-            }
-
-            .media-frame:hover {
-                transform: none;
-            }
-
-            .media-frame.video-frame {
-                aspect-ratio: 16 / 9;
-            }
-
-            .hero-video {
-                object-position: center;
-            }
-
-            .portal-features-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .tool-system-values,
-            .tool-system-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .tool-system-values {
-                gap: 8px;
-            }
-
-            .tool-system-values li {
-                min-height: auto;
-            }
-
-            .automation-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .benefit-flow {
-                flex-direction: column;
-                text-align: center;
-                padding: 36px 24px;
-            }
-
-            .benefit-list ul {
-                padding: 0 0 0 24px;
-                text-align: left;
-                display: inline-block;
-            }
-
-            .benefit-arrow {
-                transform: rotate(90deg);
-            }
-
-            .nav-toggle {
-                display: block;
-            }
-
-            #site-nav {
-                position: fixed;
-                top: 72px;
-                right: 0;
-                bottom: 0;
-                width: 82%;
-                max-width: 320px;
-                background: #fff;
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 16px 0;
-                transform: translateX(100%);
-                transition: transform 0.32s var(--ease-out);
-                box-shadow: -16px 0 40px rgba(12, 24, 32, 0.16);
-                z-index: 1001;
-                gap: 0;
-                overflow-y: auto;
-            }
-
-            #site-nav.open {
-                transform: translateX(0);
-            }
-
-            #site-nav a:not(.btn) {
-                font-size: 16px;
-                color: var(--text-main);
-                font-weight: 600;
-                padding: 14px 24px;
-                width: 100%;
-                display: flex;
-                background-color: #fff;
-                border-bottom: 1px solid var(--accent);
-            }
-
-            #site-nav a:not(.btn)::after {
-                display: none;
-            }
-
-            #site-nav a:not(.btn):hover,
-            #site-nav a:not(.btn).active {
-                color: var(--brand);
-                background-color: var(--brand-pale);
-                padding-left: 30px;
-                transition: all 0.2s ease;
-            }
-
-            #site-nav .btn {
-                margin: 24px 20px;
-                width: calc(100% - 40px);
-                justify-content: center;
-                padding: 14px 0;
-            }
-
-            .circle-wrapper {
-                transform: scale(0.85);
-                transform-origin: center;
-            }
-
-            .process-item:hover {
-                transform: none;
-            }
-
-            .mobile-cta {
-                display: block;
-            }
-
-            body {
-                padding-bottom: 84px;
-            }
-        }
-
-        /* ==========================================================
-           Scroll reveal & motion
-           ========================================================== */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-        }
-
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .delay-100 {
-            transition-delay: 0.12s;
-        }
-
-        .delay-200 {
-            transition-delay: 0.24s;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-
-            .fade-in-up {
-                opacity: 1;
-                transform: none;
-            }
-
-            .fade-in-up.visible .bar {
-                animation: none;
-                width: var(--target-width);
-            }
-        }
-
-        /* ==========================================================
-           Lightbox / PDF modal
-           ========================================================== */
-        #lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(8, 16, 22, 0.92);
-            z-index: 2000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-        }
-
-        #lightbox.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .lb-content img {
-            max-width: 90vw;
-            max-height: 88vh;
-            border-radius: 12px;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
-        }
-
-        .lb-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #fff;
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border-radius: 50%;
-            transition: background 0.2s ease;
-        }
-
-        .lb-nav svg {
-            width: 22px;
-            height: 22px;
-        }
-
-        .lb-nav:hover {
-            background: rgba(255, 255, 255, 0.35);
-        }
-
-        .lb-prev {
-            left: 20px;
-        }
-
-        .lb-next {
-            right: 20px;
-        }
-
-        .lb-close {
-            position: absolute;
-            top: 18px;
-            right: 20px;
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 32px;
-            line-height: 1;
-            cursor: pointer;
-            padding: 8px;
-        }
-
-        #pdfbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(8, 16, 22, 0.85);
-            z-index: 2000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        #pdfbox.open {
-            display: flex;
-        }
-
-        .panel {
-            background: #fff;
-            width: 100%;
-            max-width: 1000px;
-            height: 90vh;
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4);
-        }
-
-        .panel header {
-            padding: 14px 22px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-        }
-
-        .panel .close {
-            background: var(--bg-light);
-            border: 1px solid var(--border);
-            border-radius: 99px;
-            padding: 6px 18px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-sub);
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .panel .close:hover {
-            background: var(--brand-pale);
-            color: var(--brand-dark);
-        }
-
-        .iframe-wrap {
-            flex: 1;
-            background: #eef1f3;
-        }
-
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .fallback {
-            padding: 10px;
-            text-align: center;
-            font-size: 13px;
-            border-top: 1px solid var(--border);
-        }
-
-        .fallback a {
-            color: var(--brand);
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-    </style>
-
-    <noscript>
-        <style>
-            .fade-in-up { opacity: 1; transform: none; }
-            .bar { animation: none; width: var(--target-width); }
-        </style>
-    </noscript>
-
-    <link rel="preload" as="image" href="hero3.jpg" />
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="月次の数字を次の一手に変える経営判断支援｜税理士法人松本会計">
-    <meta property="og:description" content="会計を報告で終わらせず、月次の数字を次の一手へ。支出・採用・値上げ・設備投資を必要売上へ換算し、単価・数量・自動化から打ち手を整理。松本会計が自計化と月次体制づくりから実行・検証まで伴走します。">
-    <meta property="og:image" content="https://takatrp.github.io/matsumoto-kaikei-keiei-handan/hero3.jpg">
-    <meta property="og:url" content="https://takatrp.github.io/matsumoto-kaikei-keiei-handan/">
-    <meta property="og:site_name" content="税理士法人松本会計">
-    <meta property="og:locale" content="ja_JP">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <script type="application/ld+json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>月次の数字を、次の一手に。｜経営判断支援｜税理士法人松本会計事務所</title>
+  <meta name="description" content="採用、値上げ、経理の自動化を御社の数字で考える。境港・神戸の税理士法人松本会計事務所が、TKCのクラウド会計と独自開発のツールを使い、毎月の面談で経営判断を支援します。顧問契約をご検討の方は初回面談無料。">
+  <meta name="theme-color" content="#062341">
+  <link rel="canonical" href="https://takatrp.github.io/matsumoto-kaikei-keiei-handan/">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon192192.png">
+  <link rel="apple-touch-icon" href="favicon192192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="月次の数字を、次の一手に。｜経営判断支援｜税理士法人松本会計事務所">
+  <meta property="og:description" content="採用、値上げ、経理の自動化を御社の数字で考える。境港・神戸の税理士法人松本会計事務所が、TKCのクラウド会計と独自開発のツールを使い、毎月の面談で経営判断を支援します。顧問契約をご検討の方は初回面談無料。">
+  <meta property="og:url" content="https://takatrp.github.io/matsumoto-kaikei-keiei-handan/">
+  <meta property="og:image" content="https://takatrp.github.io/matsumoto-kaikei-keiei-handan/assets/beacon.jpg">
+  <meta property="og:image:alt" content="港の夜明けに光を放つ灯台のイメージ">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="税理士法人松本会計事務所">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/beacon.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/decision.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "AccountingService",
+      "@id": "https://www.matsumoto-kaikei.or.jp/#office",
+      "name": "税理士法人松本会計事務所",
+      "url": "https://www.matsumoto-kaikei.or.jp/",
+      "image": "https://takatrp.github.io/matsumoto-kaikei-keiei-handan/hero-mk-desktop.webp",
+      "logo": "https://takatrp.github.io/matsumoto-kaikei-keiei-handan/assets/mark.png",
+      "description": "採用、値上げ、経理の自動化を御社の数字で考える。境港・神戸の税理士法人松本会計事務所が、TKCのクラウド会計と独自開発のツールを使い、毎月の面談で経営判断を支援します。顧問契約をご検討の方は初回面談無料。",
+      "foundingDate": "1985",
+      "telephone": "+81-859-44-6195",
+      "department": [
         {
           "@type": "AccountingService",
-          "name": "税理士法人松本会計",
-          "url": "https://www.matsumoto-kaikei.or.jp/",
-          "image": "https://takatrp.github.io/matsumoto-kaikei-keiei-handan/hero3.jpg",
-          "description": "会計を報告で終わらせず、月次の数字を次の一手へ。自計化と月次体制づくりから実行・検証まで伴走する経営判断支援。",
+          "name": "税理士法人松本会計事務所 境港事務所",
           "telephone": "+81-859-44-6195",
-          "areaServed": "JP"
+          "address": {
+            "@type": "PostalAddress",
+            "postalCode": "684-0071",
+            "addressRegion": "鳥取県",
+            "addressLocality": "境港市",
+            "streetAddress": "外江町3801",
+            "addressCountry": "JP"
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "必要売上を出した後、結局どう動けばいいか分からないのですが？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "松本会計では、必要売上の把握だけで終わらせず、その回収方法を「単価」「数量」「自動化」の3方向から整理し、実行の優先順位まで一緒に考えます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "打ち手整理の支援は、どんな会社でもすぐに受けられますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "この支援を十分に活かすには、最新の限界利益率が見えていることが重要です。そのため、記帳代行のままではなく、自計化や月次決算の早期化が前提になります。松本会計でも体制づくりを支援しますが、会社側でも入力や運用整備に取り組んでいただくことで、より実効性の高い支援になります。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "こうしたツールは誰でも使えますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい。松本会計ツールポータル内のツールは公開しており、数字で考える入口としてどなたでもお試しいただけます。月次の場では、スタッフと一緒に試算結果を見ながら、会社ごとの実行方針まで整理します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "記帳代行から自計化へ移行するメリットは？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "意思決定の速度が上がることです。月次の数字が早く見えることで、支出・値上げ・採用・投資について、その場で必要売上と打ち手を整理しやすくなります。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "どこまで“自動化”できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "銀行/カード/売上・仕入のデータ受信、経費ワークフロー、証憑保存、定型仕訳、請求・回収消込などが対象です。最終チェックは人が担保し、例外処理はルール化してエラーを減らします。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "初回相談はどこから申し込めますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "お問い合わせフォームで相談内容の「経営助言」を選び、検討したい支出や判断をお知らせください。電話でもお問い合わせいただけます。初回相談の費用・所要時間・準備資料は、お申し込み前にフォームまたは電話でご確認ください。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "コスト（料金）はどのように決まりますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "規模・対象範囲（自動化・管理会計・伴走頻度）で変動します。初回相談後に提案書と見積をご提示します。"
-              }
-            }
-          ]
+          "@type": "AccountingService",
+          "name": "税理士法人松本会計事務所 神戸事務所",
+          "telephone": "+81-78-242-2177",
+          "address": {
+            "@type": "PostalAddress",
+            "postalCode": "651-0086",
+            "addressRegion": "兵庫県",
+            "addressLocality": "神戸市中央区",
+            "streetAddress": "磯上通八丁目1-1 テッケンビル7階",
+            "addressCountry": "JP"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "月次決算に基づく経営判断支援",
+      "provider": {
+        "@id": "https://www.matsumoto-kaikei.or.jp/#office"
+      },
+      "url": "https://takatrp.github.io/matsumoto-kaikei-keiei-handan/",
+      "description": "採用、値上げ、経理の自動化を御社の数字で考える。境港・神戸の税理士法人松本会計事務所が、TKCのクラウド会計と独自開発のツールを使い、毎月の面談で経営判断を支援します。顧問契約をご検討の方は初回面談無料。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "初回の面談に費用はかかりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "顧問契約をご検討の方の初回面談は無料です。御社の状況やご要望を伺い、支援内容とお見積りをご提案します。単発のご相談については、内容をお知らせのうえ、事前に費用をご確認ください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "すでに顧問税理士がいても相談できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。税理士の変更をお考えの段階でもご相談いただけます。今の会計業務や面談で感じている課題、これから税理士に期待することをお聞かせください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "経理の経験が浅くても、自社で入力できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "契約後の最初の3か月間に、会計システムの設定から領収書の整理、日々の処理、試算表の見方までお伝えします。銀行やカードの明細も取り込み、手入力を減らします。日々の記帳と内容の確認は御社にお願いしています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "記帳をすべてお任せできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "月次の数字をタイムリーに経営に使うため、当事務所では自社で記帳する「自計化」を基本とし、記帳代行のみのご依頼は原則お受けしていません。現在は記帳を外部に委託している場合も、自計化への移行からご相談いただけます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "設備投資や資金繰りについても相談できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。設備投資では、導入によって増える利益や削減できる費用から、投資額を回収するまでの期間を試算します。借入を利用する場合は、返済を続けながら手元に資金を残せるかも確認します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "顧問料はどのように決まりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "会社の規模や業種、会計システムの導入範囲、必要な支援の内容によって異なります。初回面談でご要望を伺ったうえで、契約前に個別のお見積りをご提示します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "遠方からも面談を申し込めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "初回面談はオンラインでも、境港・神戸の各事務所へのご来所でも承ります。ご希望の方法と所在地をお問い合わせ時にお知らせください。ご契約後の訪問については、所在地や支援内容に応じてご相談いたします。"
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
+  <script>
+    // Keep preview and local test views out of the original LP's GA4 property.
+    if (location.hostname === 'takatrp.github.io') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-XX3J7H4NF1');
+      const ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-XX3J7H4NF1';
+      document.head.append(ga);
+    }
+  </script>
+  <script defer src="assets/decision.js"></script>
 </head>
-
-<body>
-    <a class="skip-link" href="#main-content">本文へスキップ</a>
-    <div id="scroll-progress" aria-hidden="true"></div>
-
-    <header id="site-header">
-        <div class="container inner">
-            <a class="logo" href="https://www.matsumoto-kaikei.or.jp/" target="_blank" rel="noopener"
-                aria-label="税理士法人松本会計 公式サイトへ">
-                <img class="mark" src="ロゴ.jpg" onerror="this.src='https://placehold.co/50x50?text=Logo'"
-                    alt="税理士法人松本会計 ロゴ">
-                <img class="word" src="松本会計.png" onerror="this.style.display='none'" alt="税理士法人松本会計 ワードマーク">
-            </a>
-
-            <nav id="site-nav" aria-label="グローバルナビ">
-                <a href="#sale-kit-value">打ち手整理</a>
-                <a href="#ai-funnel">体験ツール</a>
-                <a href="#automation">自動化</a>
-                <a href="#process">伴走</a>
-                <a href="#results">実績</a>
-                <a href="#faq">FAQ</a>
-                <a href="https://www.matsumoto-kaikei.or.jp/" target="_blank" rel="noopener" class="external-link">公式サイト
-                    <svg viewBox="0 0 24 24" class="ico-ext" aria-hidden="true">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                    </svg>
-                </a>
-                <a href="#contact" class="btn btn-sm btn-primary">相談する</a>
-            </nav>
-
-            <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
-                <span class="hamburger-box">
-                    <span class="hamburger-inner"></span>
-                </span>
-            </button>
-        </div>
-    </header>
-
-    <div id="nav-backdrop" class="backdrop" aria-hidden="true"></div>
-
-    <div class="mobile-cta" role="region" aria-label="固定アクション">
-        <a class="btn btn-primary btn-block" href="https://www.matsumoto-kaikei.or.jp/form/masatomi/inquiry"
-            target="_blank" rel="noopener" data-cta="mobile-contact">経営判断支援について相談する</a>
+<body id="top">
+  <a class="skip" href="#main-content">本文へ移動</a>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite"><symbol id="i-right" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol><symbol id="i-rewind" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1.25 7"/></symbol><symbol id="i-call" viewBox="0 0 24 24"><path d="M8 3.5 6 2a2 2 0 0 0-2.7.4L2.2 4c-1.5 2.1.5 8 5.1 12.6 4.6 4.6 10.7 6.6 12.7 5.1l1.5-1.1a2 2 0 0 0 .4-2.7L18.5 14a1.7 1.7 0 0 0-2.2-.3l-2.5 1.5a15 15 0 0 1-5-5L10.3 8a1.8 1.8 0 0 0-.3-2.3L8 3.5Z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M13 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9zm0 0v7h7M8 13h8m-8 4h5"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M7 10h6m-3-3v6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol></svg>
+  <header class="masthead" id="site-header">
+    <div class="mast-inner">
+      <a class="brand" href="#top" aria-label="税理士法人松本会計事務所 ページ上部へ"><img class="mark" src="assets/mark.png" alt="" width="224" height="224"><img class="word" src="松本会計.png" alt="税理士法人松本会計事務所" width="580" height="134"></a>
+      <nav class="nav" id="site-nav" aria-label="メインメニュー">
+        <a href="#sale-kit-value">試算体験</a>
+        <a href="#process">松本会計の特長</a>
+        <a href="#ai-funnel">独自ツール</a>
+        <a href="#results">支援実績</a>
+        <a href="#faq">よくある質問</a>
+        <a class="nav-external" href="https://www.matsumoto-kaikei.or.jp/" target="_blank" rel="noopener" data-cta="nav-official">公式サイト<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+      </nav>
+      <a href="#contact" class="header-cta" data-cta="header-contact"><span class="wide">初回面談のご相談</span><span class="short">相談する</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"><i></i><i></i></button>
     </div>
-
-    <main id="main-content">
-        <section class="hero">
-            <div class="container hero-wrap">
-                <div class="hero-content fade-in-up">
-                    <h1 class="hero-title">
-                        <span class="hero-title-sub">松本会計の経営判断支援</span>
-                        <span class="hero-title-line"><span class="hero-title-phrase">会計を、報告で</span><span class="hero-title-phrase">終わらせない。</span></span>
-                        <span class="hero-title-line">月次の数字を、<span class="text-gradient">次の一手</span>に変える。</span>
-                    </h1>
-                    <div class="hero-desc">
-                        <p>支出、採用、値上げ、設備投資。まず「売上に直すといくらか」を明らかにし、<strong>単価・数量・自動化</strong>のどこで回収するかを整理します。</p>
-                        <p>自計化、変動損益計算書、独自ツール、月次の対話。松本会計は、数字が早く見える体制づくりから、実行・検証まで伴走します。</p>
-                    </div>
-                    <div class="cta-row">
-                        <a class="btn btn-primary btn-lg" href="https://takatrp.github.io/convert-to-sales/" target="_blank" rel="noopener" data-cta="hero-convert-to-sales">支出を売上に直してみる
-                            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </a>
-                        <a class="btn btn-outline btn-lg" href="#contact" data-cta="hero-contact">経営判断支援について相談する</a>
-                    </div>
-                    <a class="hero-aux-link" href="https://takatrp.github.io/tool-portal/?start=1" target="_blank" rel="noopener" data-cta="hero-tool-portal">公開ツールポータルを見る →</a>
-                </div>
-
-                <div class="hero-media fade-in-up delay-100">
-                    <div class="media-frame video-frame">
-                        <video class="hero-video" autoplay muted loop playsinline poster="hero3.jpg">
-                            <source src="LPヒーロー画像用動画作成.mp4" type="video/mp4">
-                            <img src="hero3.jpg" onerror="this.src='https://placehold.co/800x600?text=Hero+Image'"
-                                alt="松本会計：必要売上を打ち手まで落とし込む経営判断支援イメージ" width="1920" height="1080">
-                        </video>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="portal-features" class="section-padding">
-            <div class="container">
-                <div class="portal-features-grid fade-in-up">
-                    <div class="p-feature-card">
-                        <div class="pf-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-                        </div>
-                        <span class="pf-step">STEP 01</span>
-                        <h3>必要売上が見える</h3>
-                        <p>支出・投資・固定費増を、<br>限界利益率から「必要売上」に<br>即座に換算します。</p>
-                    </div>
-                    <div class="p-feature-card">
-                        <div class="pf-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-                        </div>
-                        <span class="pf-step">STEP 02</span>
-                        <h3>打ち手が絞れる</h3>
-                        <p>単価・数量・自動化の3方向で、<br>どこから回収するかを<br>数字で整理できます。</p>
-                    </div>
-                    <div class="p-feature-card">
-                        <div class="pf-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-2a6 6 0 0 1 6-6"/><path d="M14 4l6 3-6 3z"/><path d="M14 7v10a3 3 0 0 1-3 3H4"/></svg>
-                        </div>
-                        <span class="pf-step">STEP 03</span>
-                        <h3>行動に落ちる</h3>
-                        <p>月次の対話の中で、<br>最初の一歩と確認ポイントまで<br>明確にしていきます。</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="tool-system" class="section-padding bg-light">
-            <div class="container">
-                <div class="section-header fade-in-up">
-                    <span class="section-subtitle">Why We Build</span>
-                    <h2>経営助言を、<br>担当者個人の経験だけに委ねない。</h2>
-                </div>
-
-                <div class="tool-system-copy fade-in-up delay-100">
-                    <p>経営者に必要なのは、数字の説明だけではありません。</p>
-                    <ul class="decision-questions">
-                        <li>「この支出を回収するには、いくら売上が必要か」</li>
-                        <li>「値上げと数量増加のどちらを選ぶか」</li>
-                        <li>「どの業務を自動化し、生まれた時間をどこへ使うか」</li>
-                    </ul>
-                    <p>松本会計では、こうした判断の進め方を独自ツールへ落とし込んでいます。顧問先とは共用ツールを見ながら対話し、スタッフは所内ツールで論点や前提を確認します。</p>
-                    <p>誰が担当しても同じ観点から問いかけられるよう、所長や担当者の知識と経験を、組織で使える仕組みに変えています。</p>
-                    <p>ツールが経営判断を代行するわけではありません。経営者と税理士が同じ数字を見て、より良い対話をするための共通言語です。</p>
-                </div>
-
-                <ul class="tool-system-values fade-in-up delay-100" aria-label="独自ツールの価値">
-                    <li>20以上の独自ツール</li>
-                    <li>顧問先と同じ画面で対話</li>
-                    <li>所内の判断・説明品質を標準化</li>
-                    <li>月次で実行と結果を確認</li>
-                </ul>
-
-                <div class="tool-system-grid fade-in-up delay-100">
-                    <article class="portal-role-card">
-                        <span class="portal-role-badge">顧問先と使う</span>
-                        <h3>共用ツールポータル</h3>
-                        <p>経営者と担当者が、同じ数字と同じ画面を見ながら判断するための入口です。</p>
-                        <ul class="portal-role-list">
-                            <li>支出・投資を必要売上へ換算</li>
-                            <li>値上げ、採用、自動化を数字で検討</li>
-                            <li>単価・数量・自動化から打ち手を整理</li>
-                            <li>次の一歩と確認ポイントを決定</li>
-                        </ul>
-                        <a class="btn btn-primary" href="https://takatrp.github.io/tool-portal/?start=1" target="_blank" rel="noopener" data-cta="tool-system-public-portal">公開ツールを見る</a>
-                    </article>
-
-                    <article class="portal-role-card portal-role-card--internal">
-                        <span class="portal-role-badge">スタッフが使う</span>
-                        <h3>スタッフポータル</h3>
-                        <p>面談前の論点整理と、税務・会計・経営助言の品質を組織で揃えるための所内基盤です。</p>
-                        <ul class="portal-role-list">
-                            <li>面談前に論点と前提を整理</li>
-                            <li>税務・会計の試算を標準化</li>
-                            <li>担当者ごとの説明差を縮小</li>
-                            <li>活用事例を所内で共有</li>
-                        </ul>
-                        <p class="portal-role-note">所内利用を前提としているため、このLPからのリンクは設けていません。</p>
-                    </article>
-                </div>
-
-                <div class="tool-system-conclusion fade-in-up delay-100">
-                    <strong>共通の数字と共通の問いで、月次の対話を組織的に再現する。</strong>
-                    <p>共用ポータルは顧問先との対話を、スタッフポータルは所内の準備と品質を支えます。二つを分けることで、使いやすさと専門性を両立しています。</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="sale-kit-value" class="section-padding">
-            <div class="container">
-                <div class="section-header fade-in-up">
-                    <span class="section-subtitle">Action Design</span>
-                    <h2>必要売上を出した後、<br>どう動くかまで整理できます</h2>
-                    <p class="lead">
-                        松本会計では、必要売上の把握だけで終わらない
-                        「打ち手整理」の考え方とツールを公開しています。<br>
-                        まずは実際に触りながら、数字を行動に変える流れを体験できます。
-                    </p>
-                </div>
-
-                <div class="grid grid-3 fade-in-up delay-100">
-                    <div class="approach-card">
-                        <div class="card-num" aria-hidden="true">01</div>
-                        <h3>売上換算する</h3>
-                        <p>毎月の費用増を限界利益率から必要売上へ換算し、判断の出発点を揃えます。</p>
-                    </div>
-                    <div class="approach-card">
-                        <div class="card-num" aria-hidden="true">02</div>
-                        <h3>打ち手を比較する</h3>
-                        <p>その売上を、単価・数量・自動化のどこで回収するかを整理。感覚ではなく、数字で方向を決めます。</p>
-                    </div>
-                    <div class="approach-card">
-                        <div class="card-num" aria-hidden="true">03</div>
-                        <h3>次の一手を決める</h3>
-                        <p>最初の一歩、やめること、確認指標まで落とし込み、月次の対話の中で実行と検証につなげます。</p>
-                    </div>
-                </div>
-
-                <div class="assumption-card fade-in-up delay-200">
-                    <h3>生きた数字を、経営の意思決定に活かすために</h3>
-                    <p>
-                        打ち手を決めるうえで重要なのは、最新の<strong>限界利益率</strong>です。<br>
-                        松本会計では、その数字を早く正確に把握するため、数字が後追いになる記帳代行ではなく、<strong>自計化と早期の月次決算</strong>を推奨しています。<br><br>
-                        その要となるのが、株式会社TKCの戦略財務情報システム、「FXクラウド」シリーズです。<br>
-                        変動損益計算書をベースにしたこのシステムは、限界利益率を把握しやすく、<strong>必要売上や打ち手の整理に直結</strong>します。<br><br>
-                        もちろん、導入から定着まで私たちが伴走します。<br>
-                        ただし、数字を経営の武器に変えるには、日々の入力や証憑整理など、<strong>会社様ご自身の取り組みも欠かせません</strong>。<br>
-                        私たちと二人三脚で、<strong>「次の一手」がすぐ決まる体制づくり</strong>に取り組みませんか？
-                    </p>
-                </div>
-
-                <div class="screens-container fade-in-up delay-200" style="margin-top:48px;">
-                    <p class="lead text-center" style="margin-bottom:24px;">
-                        ツールポータルでは、こうした考え方を実際に触れます。<br>
-                        月次の場では、試算結果を見ながら会社ごとの打ち手に落とし込みます。
-                    </p>
-                    <div class="screens-scroll-wrapper">
-                        <div class="screens-track">
-                            <figure class="screen">
-                                <img src="iPhoneモック1.png"
-                                    onerror="this.src='https://placehold.co/260x500?text=Screen+1'"
-                                    alt="支出を必要売上へ換算する画面"
-                                    loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="screen">
-                                <img src="iPhoneモック3.png"
-                                    onerror="this.src='https://placehold.co/260x500?text=Screen+2'"
-                                    alt="単価・数量・自動化の3方向で打ち手を比較する画面"
-                                    loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="screen">
-                                <img src="iPhoneモック4.png"
-                                    onerror="this.src='https://placehold.co/260x500?text=Screen+3'"
-                                    alt="最初の一歩と確認ポイントを整理する画面"
-                                    loading="lazy" decoding="async">
-                            </figure>
-                            <figure class="screen">
-                                <img src="iPhoneモック0.png"
-                                    onerror="this.src='https://placehold.co/260x500?text=Screen+4'"
-                                    alt="公開ツールポータルの利用イメージ"
-                                    loading="lazy" decoding="async">
-                            </figure>
-                        </div>
-                    </div>
-                    <div class="scroll-hint">SCROLL &rarr;</div>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="ai-funnel" class="section-padding">
-            <div class="container">
-                <div class="section-header text-center fade-in-up">
-                    <span class="section-subtitle">Free Tools</span>
-                    <h2>まずは、数字で考える体験から</h2>
-                    <p class="lead">
-                        変動損益、自動化、価格改定。<br>
-                        松本会計が大切にしている「数字で判断する感覚」を、無料ツールで体験できます。<br>
-                        <small class="note">※ 入力値はブラウザ内で計算され、当ページでは保存しません。</small>
-                    </p>
-                </div>
-
-                <div class="tool-cards grid grid-3 fade-in-up delay-100">
-                    <a href="https://takatrp.github.io/hendou_PL_LP/" target="_blank" rel="noopener" class="tool-card">
-                        <h3>ボールで学ぶ<br>変動損益計算書</h3>
-                        <p>どの要素に手を加えれば「限界利益＞固定費」となるかを、直感的に学べます。</p>
-                        <span class="link-text">試してみる
-                            <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </span>
-                    </a>
-                    <a href="https://takatrp.github.io/jidouka-kouka-LP/" target="_blank" rel="noopener"
-                        class="tool-card">
-                        <h3>自動化効果<br>試算ツール</h3>
-                        <p>経理業務の自動化によって、どれだけの時間とコストを削減できるか試算します。</p>
-                        <span class="link-text">試してみる
-                            <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </span>
-                    </a>
-                    <a href="https://takatrp.github.io/price-up-down-LP/" target="_blank" rel="noopener"
-                        class="tool-card">
-                        <h3>価格改定<br>検討ツール</h3>
-                        <p>値上げ・値下げが利益にどう影響するかをシミュレーションできます。</p>
-                        <span class="link-text">試してみる
-                            <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </span>
-                    </a>
-                </div>
-
-                <div class="demo-gif-wrap fade-in-up delay-200">
-                    <p style="margin-bottom:20px; color:var(--text-sub);">
-                        基礎の理解と感覚づくりは無料ツールで。<br>
-                        その先の「では何をするか」は、松本会計の伴走の中で整理していきます。
-                    </p>
-                    <div class="cta-row" style="justify-content:center; margin-bottom:28px;">
-                        <a class="btn btn-primary" href="https://takatrp.github.io/tool-portal/?start=1" target="_blank" rel="noopener" data-cta="free-tools-portal">無料ツールを試す</a>
-                        <a class="btn btn-outline" href="#contact" data-cta="free-tools-contact">次の一手を一緒に整理する</a>
-                    </div>
-                    <figure class="demo-frame">
-                        <img src="変動PL.gif" onerror="this.src='https://placehold.co/600x400?text=Demo+GIF'"
-                            alt="“ボールで学ぶ変動損益計算書”の動作イメージ" loading="lazy" decoding="async">
-                    </figure>
-                    <figcaption>“ボールで学ぶ変動損益計算書” の操作イメージ</figcaption>
-                </div>
-            </div>
-        </section>
-
-        <section id="automation" class="section-padding section-dark">
-            <div class="container">
-                <div class="automation-grid">
-                    <div class="automation-content fade-in-up">
-                        <span class="section-subtitle text-accent">Automation</span>
-                        <h2 class="text-white">自動化は、<br>コスト削減だけでなく<span style="white-space:nowrap;">“打ち手”</span>です。</h2>
-                        <p class="text-white-opacity">
-                            価格を上げるか、数量を増やすか、それとも自動化で時間を生み出すか。<br>
-                            松本会計では、自動化を単なる効率化ではなく、<br>
-                            <strong>回収に必要な時間を生み出すための打ち手</strong>として位置づけます。<br>
-                            証憑保存、銀行データ受信、給与計算、販売管理、レジ連携まで整備し、
-                            “入力”から“連携”へ変えていきます。
-                        </p>
-                        <div class="stat-box" aria-label="仕訳自動化率90％超の事例も">
-                            <div class="stat-label">仕訳自動化率</div>
-                            <div class="stat-value"><span class="stat-num" data-count="90">90</span><small>%</small><span class="stat-plus">超の事例も</span></div>
-                            <div class="stat-desc">証憑保存、銀行データ受信、販売管理などにより自動化した仕訳の割合です。導入範囲や運用状況により結果は異なります。</div>
-                        </div>
-                        <div class="cta-row">
-                            <a class="btn btn-accent" href="https://takatrp.github.io/jidouka-kouka-LP/"
-                                target="_blank" rel="noopener">自動化効果を試算する</a>
-                            <button class="btn btn-outline-white" id="open-pdf">自動化実績を見る (PDF)</button>
-                        </div>
-                    </div>
-                    <div class="automation-visual fade-in-up delay-100">
-                        <div class="circle-wrapper">
-                            <div class="auto-circle">
-                                <a href="https://www.matsumoto-kaikei.or.jp/tkc-tds" target="_blank" rel="noopener"
-                                    class="orbit-item item-1">証憑（スキャナ・スマホ）</a>
-                                <a href="https://www.matsumoto-kaikei.or.jp/tkc-FinTech" target="_blank" rel="noopener"
-                                    class="orbit-item item-2">銀行・クレジットカード</a>
-                                <a href="https://www.tkc.jp/file.jsp?id=166750" target="_blank" rel="noopener"
-                                    class="orbit-item item-3">販売管理</a>
-                                <a href="https://www.tkc.jp/fx/#:~:text=%E3%81%97%E3%81%8F%E3%81%AF%E3%81%93%E3%81%A1%E3%82%89-,%E5%A3%B2%E4%B8%8A%E4%BB%95%E8%A8%B3%E3%81%AE%E5%85%A5%E5%8A%9B%E6%A5%AD%E5%8B%99%E3%82%92%E5%A4%A7%E5%B9%85%E3%81%AB%E7%9C%81%E5%8A%9B%E5%8C%96,-%E3%82%BF%E3%83%96%E3%83%AC%E3%83%83%E3%83%88POS%E3%83%AC%E3%82%B8"
-                                    target="_blank" rel="noopener" class="orbit-item item-4">レジ連携</a>
-                                <a href="https://www.matsumoto-kaikei.or.jp/tkc-system012" target="_blank"
-                                    rel="noopener" class="orbit-item item-5">給与計算</a>
-                            </div>
-                            <a href="https://www.matsumoto-kaikei.or.jp/tkc-fxcloud" target="_blank" rel="noopener"
-                                class="center-logo">
-                                <img src="FXCロゴ.png" onerror="this.src='https://placehold.co/100x40?text=FXC'"
-                                    alt="FXCロゴ">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="approach" class="section-padding">
-            <div class="container">
-                <div class="section-header text-center fade-in-up">
-                    <span class="section-subtitle">Model Case</span>
-                    <h2>数字から、次の判断へ</h2>
-                </div>
-                <div class="model-case fade-in-up delay-100">
-                    <span class="model-case-label">架空のモデルケース・実際の顧問先事例ではありません</span>
-                    <h3>月10万円の固定費増を、どう負担するか</h3>
-                    <p>限界利益率40％、既存の取引が月100件の会社を想定。追加費用を売上だけで賄うなら、月25万円の売上増が目安です（10万円 ÷ 40％）。</p>
-                    <div class="model-case-options" aria-label="打ち手の試算比較">
-                        <div class="model-case-option">
-                            <h4>案A：既存取引の価格を見直す</h4>
-                            <p>1件あたり1,000円の値上げ × 月100件 ＝ 月10万円の利益増。件数と変動費が変わらない場合の試算です。</p>
-                        </div>
-                        <div class="model-case-option">
-                            <h4>案B：新しい売上をつくる</h4>
-                            <p>月25万円の追加売上 × 限界利益率40％ ＝ 月10万円の限界利益増。追加の固定費が生じない場合の試算です。</p>
-                        </div>
-                    </div>
-                    <div class="model-case-decision">
-                        <p><strong>選ぶ行動：</strong>まず価格改定案を検討し、対象取引と説明方法を決める。同時に、作業の自動化で費用増を抑えられないか確認します。</p>
-                        <p><strong>翌月の確認：</strong>改定後の単価、取引件数、限界利益、追加費用を照合し、想定との差があれば方針を見直します。</p>
-                    </div>
-                    <p class="note-text">売上換算は最初の目安です。設備投資などの判断では、回収期間や資金繰りも含めて検討します。</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="process" class="section-padding bg-light">
-            <div class="container">
-                <div class="section-header fade-in-up">
-                    <span class="section-subtitle">Process</span>
-                    <h2>伴走プロセス</h2>
-                </div>
-
-                <div class="process-timeline fade-in-up delay-100">
-                    <div class="process-item">
-                        <div class="proc-marker">1</div>
-                        <div class="proc-content">
-                            <h3>月次体制の整備</h3>
-                            <p>自計化、入力ルール、証憑整理、データ連携などを整え、早く正確に数字が見える状態を目指します。</p>
-                        </div>
-                    </div>
-                    <div class="process-item">
-                        <div class="proc-marker">2</div>
-                        <div class="proc-content">
-                            <h3>現状把握</h3>
-                            <p>会計データとヒアリングで、何が利益を圧迫しているかを整理します。</p>
-                        </div>
-                    </div>
-                    <div class="process-item">
-                        <div class="proc-marker">3</div>
-                        <div class="proc-content">
-                            <h3>必要売上の整理</h3>
-                            <p>支出・投資・固定費増を、限界利益率から必要売上へ換算します。</p>
-                        </div>
-                    </div>
-                    <div class="process-item">
-                        <div class="proc-marker">4</div>
-                        <div class="proc-content">
-                            <h3>打ち手の整理</h3>
-                            <p>単価・数量・自動化のどこで回収するかを、数字で整理します。</p>
-                        </div>
-                    </div>
-                    <div class="process-item">
-                        <div class="proc-marker">5</div>
-                        <div class="proc-content">
-                            <h3>実行方針の明確化</h3>
-                            <p>最初の一歩、確認指標、優先順位を明確にし、経営判断を前進させます。</p>
-                        </div>
-                    </div>
-                    <div class="process-item">
-                        <div class="proc-marker">6</div>
-                        <div class="proc-content">
-                            <h3>月次で検証・修正</h3>
-                            <p>巡回監査と継続MASの対話の中で、実行結果を確認し、打ち手を磨き込みます。</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="results" class="section-padding">
-            <div class="container">
-                <div class="section-header text-center fade-in-up">
-                    <span class="section-subtitle">Results</span>
-                    <h2>実績</h2>
-                </div>
-                <div class="results-container fade-in-up delay-100">
-                    <div class="result-card main-result">
-                        <div class="result-head">
-                            <h3>自計化関与先の黒字申告割合</h3>
-                            <span class="badge-highlight">約1.73倍</span>
-                        </div>
-                        <div class="chart-wrap">
-                            <div class="bar-group">
-                                <div class="bar-label">当事務所（自計化関与先）</div>
-                                <div class="bar-area">
-                                    <div class="bar primary" style="--target-width: 63.3%;">
-                                        <span class="bar-val">63.3%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bar-label">全国（国税庁・令和6年度）</div>
-                                <div class="bar-area">
-                                    <div class="bar secondary" style="--target-width: 36.5%;">
-                                        <span class="bar-val">36.5%</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="result-note">
-                            ※ 当事務所：令和7年5月～令和8年4月申告分の自計化関与先63.3％。全国：<a href="https://www.nta.go.jp/information/release/kokuzeicho/2025/hojin_shinkoku/pdf/hojin_shinkoku.pdf" target="_blank" rel="noopener">国税庁「令和6事務年度 法人税等の申告（課税）事績の概要」別表2</a>の黒字申告割合36.5％。63.3÷36.5≒1.73の参考比較です。集計期間と業種・企業規模等の構成が異なり、支援の効果を示す比較ではありません。
-                        </p>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="faq" class="section-padding bg-light">
-            <div class="container max-w-md">
-                <div class="section-header text-center fade-in-up">
-                    <span class="section-subtitle">FAQ</span>
-                    <h2>よくある質問</h2>
-                </div>
-                <div class="accordion fade-in-up delay-100">
-                    <details class="acc-item">
-                        <summary class="acc-head">必要売上を出した後、結局どう動けばいいか分からないのですが？<span class="icon" aria-hidden="true"></span></summary>
-                        <div class="acc-body">
-                            <div class="inner">
-                                松本会計では、必要売上の把握だけで終わらせず、
-                                その回収方法を「単価」「数量」「自動化」の3方向から整理し、
-                                実行の優先順位まで一緒に考えます。
-                            </div>
-                        </div>
-                    </details>
-                    <details class="acc-item">
-                        <summary class="acc-head">打ち手整理の支援は、どんな会社でもすぐに受けられますか？<span class="icon" aria-hidden="true"></span></summary>
-                        <div class="acc-body">
-                            <div class="inner">
-                                この支援を十分に活かすには、最新の限界利益率が見えていることが重要です。
-                                そのため、記帳代行のままではなく、自計化や月次決算の早期化が前提になります。
-                                松本会計でも体制づくりを支援しますが、会社側でも入力や運用整備に取り組んでいただくことで、
-                                より実効性の高い支援になります。
-                            </div>
-                        </div>
-                    </details>
-                    <details class="acc-item">
-                        <summary class="acc-head">こうしたツールは誰でも使えますか？<span class="icon" aria-hidden="true"></span></summary>
-                        <div class="acc-body">
-                            <div class="inner">
-                                はい。松本会計ツールポータル内のツールは公開しており、数字で考える入口としてどなたでもお試しいただけます。
-                                月次の場では、スタッフと一緒に試算結果を見ながら、会社ごとの実行方針まで整理します。
-                            </div>
-                        </div>
-                    </details>
-                    <details class="acc-item">
-                        <summary class="acc-head">記帳代行から自計化へ移行するメリットは？<span class="icon" aria-hidden="true"></span></summary>
-                        <div class="acc-body">
-                            <div class="inner">
-                                意思決定の速度が上がることです。月次の数字が早く見えることで、
-                                支出・値上げ・採用・投資について、その場で必要売上と打ち手を整理しやすくなります。
-                            </div>
-                        </div>
-                    </details>
-                    <details class="acc-item">
-                        <summary class="acc-head">どこまで“自動化”できますか？<span class="icon" aria-hidden="true"></span></summary>
-                        <div class="acc-body">
-                            <div class="inner">
-                                銀行/カード/売上・仕入のデータ受信、経費ワークフロー、証憑保存、定型仕訳、請求・回収消込などが対象です。
-                                最終チェックは人が担保し、例外処理はルール化してエラーを減らします。
-                            </div>
-                        </div>
-                    </details>
-                    <details class="acc-item">
-                        <summary class="acc-head">初回相談はどこから申し込めますか？<span class="icon" aria-hidden="true"></span></summary>
-                        <div class="acc-body">
-                            <div class="inner">
-                                お問い合わせフォームで相談内容の「経営助言」を選び、検討したい支出や判断をお知らせください。
-                                電話でもお問い合わせいただけます。初回相談の費用・所要時間・準備資料は、お申し込み前にフォームまたは電話でご確認ください。
-                            </div>
-                        </div>
-                    </details>
-                    <details class="acc-item">
-                        <summary class="acc-head">コスト（料金）はどのように決まりますか？<span class="icon" aria-hidden="true"></span></summary>
-                        <div class="acc-body">
-                            <div class="inner">
-                                規模・対象範囲（自動化・管理会計・伴走頻度）で変動します。
-                                初回相談後に提案書と見積をご提示します。
-                            </div>
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section-padding">
-            <div class="container max-w-md">
-                <div class="contact-card fade-in-up">
-                    <h2>必要売上の先まで、整理したい方へ</h2>
-                    <p>
-                        支出や投資を「売上に直すといくらか」で終わらせず、<br>
-                        その回収方法や優先順位まで一緒に整理したい方はご相談ください。<br>
-                        ただし、その支援を活かすには、自計化や月次決算の早期化など、<br>
-                        会社側での体制整備も重要になります。<br>
-                        オンライン／来所どちらも対応可能です。
-                    </p>
-                    <p>フォームの相談内容は「経営助言」をお選びください。初回相談の費用・所要時間・準備資料は、お申し込み前にフォームまたは電話でご確認いただけます。</p>
-                    <a class="btn btn-accent btn-lg btn-wide" href="https://www.matsumoto-kaikei.or.jp/form/masatomi/inquiry"
-                        target="_blank" rel="noopener" data-cta="contact-contract">次の一手を一緒に整理する
-                        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </a>
-                    <div class="contact-info">
-                        <p>電話：境港 <a href="tel:0859446195">0859-44-6195</a> ／ 神戸 <a
-                                href="tel:0782422177">078-242-2177</a></p>
-                        <p><a href="https://www.matsumoto-kaikei.or.jp/" target="_blank"
-                                rel="noopener">www.matsumoto-kaikei.or.jp</a></p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="credit">Copyright (c) 2026 <a href="https://www.matsumoto-kaikei.or.jp/" target="_blank"
-                    rel="noopener">税理士法人松本会計事務所</a>. All Rights Reserved.</div>
+  </header>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="promise">
+      <img class="seascape" src="assets/beacon.webp" alt="" width="1921" height="819" fetchpriority="high">
+      <div class="shade"></div>
+      <svg class="waves" viewBox="0 0 1300 220" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="current"><stop stop-color="#00a6ea" stop-opacity="0"/><stop offset=".27" stop-color="#56ddff" stop-opacity=".48"/><stop offset=".72" stop-color="#63ebff"/><stop offset="1" stop-color="#47acff" stop-opacity=".25"/></linearGradient>
+          <path id="signal" d="M0 189C439 235 502 67 779 108S1142 162 1330 23"/>
+        </defs>
+        <g class="threads"></g>
+        <use href="#signal" stroke="url(#current)" stroke-opacity=".8"/>
+        <use href="#signal" class="pulse" stroke="url(#current)" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="3 1480"/>
+      </svg>
+      <div class="wrap hero-text">
+        <p class="hero-label">境港・神戸　松本会計の経営判断支援</p>
+        <h1 id="promise"><span>月次の数字を、</span><span>経営の次の一手に<span class="stop">。</span></span></h1>
+        <p class="lead">もう一人雇えるか。値上げは何％が妥当か。<br>クラウド会計と独自開発のツールを使い、<br>毎月の面談で、御社の数字から一緒に考えます。</p>
+        <div class="hero-links">
+          <a href="#contact" class="btn light" data-cta="hero-contact">初回面談を申し込む<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+          <a href="#sale-kit-value" class="try" data-cta="hero-simulation"><span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></span>試算してみる</a>
         </div>
-    </footer>
+        <p class="hero-foot">顧問契約の初回面談は無料<span></span>オンライン・来所対応</p>
+      </div>
+      <div class="ports" aria-hidden="true" lang="en">SAKAIMINATO <i></i> KOBE</div>
+    </section>
 
-    <div id="lightbox" aria-hidden="true">
-        <button class="lb-nav lb-prev" aria-label="前の画像">
-            <svg viewBox="0 0 24 24">
-                <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-        <div class="lb-content">
-            <img src="" alt="拡大表示">
+    <section class="simulation" id="sale-kit-value" aria-label="経営判断の試算体験">
+      <nav id="portal-features" class="wrap topics" aria-label="試算するテーマを選択"><a href="#case-cost" id="topic-cost" class="topic" data-case="cost" data-cta="scenario-cost">
+      <svg class="topic-ic" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 42v-4a11 11 0 0 1 11-11h7a11 11 0 0 1 11 11v4ZM27 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"/><path class="accent" d="M38 12v14m-7-7h14"/></svg>
+      <span class="topic-label"><span>採用・固定費</span><strong>人を増やすと、必要な売上は？</strong></span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#case-price" id="topic-price" class="topic" data-case="price" data-cta="scenario-price">
+      <svg class="topic-ic" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 6h18l20 20a3 3 0 0 1 0 4L30 43a3 3 0 0 1-4 0L5 22V6Z"/><circle cx="14" cy="14" r="3"/><path class="accent" d="m20 21 3.5 3.5L29 19m-5.5 5.5L18 30m1-5 5 5m-7-3 5 5"/></svg>
+      <span class="topic-label"><span>価格改定</span><strong>値上げで販売数が減ったら？</strong></span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#case-auto" id="topic-auto" class="topic" data-case="auto" data-cta="scenario-auto">
+      <svg class="topic-ic" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="23" cy="24" r="17"/><path d="M23 13v11l8 4"/><path class="accent" d="M35 5l.1 9 9-.1M35 14a16 16 0 0 0-12-7M13 42v-9H4m9 0a15 15 0 0 0 11 8"/></svg>
+      <span class="topic-label"><span>経理の自動化</span><strong>入力時間をどこまで減らせる？</strong></span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a></nav>
+      <div id="approach" class="demo">
+        <div class="wrap demo-inner">
+          <div class="sim-heading"><p class="eyebrow" lang="en">Simulation</p><span>モデルケースで試算する</span></div>
+          <noscript><p>条件を変えて試算するには、JavaScriptを有効にしてください。下記は初期値での計算例です。</p>
+          <style>.topics,.mobile-options,.reset,.chart,.legend,.gallery-controls,.enlarge span,.menu,.waves{display:none!important}</style></noscript>
+          
+      <article class="case" id="case-cost" aria-labelledby="h-cost" data-mode="cost" >
+        <div class="inputs">
+          <h2 id="h-cost">固定費の増加を補うには、<br>いくら売上が必要？</h2>
+          <p class="case-lead">採用なら、給与に会社負担の社会保険料などを加えます。</p>
+          <div class="control">
+           <div class="field"><label for="n-cost">毎月増える固定費</label>
+             <span class="input"><input id="n-cost" type="number" min="1" max="100" step="1" inputmode="numeric" value="10" autocomplete="off" aria-label="毎月増える固定費（万円）"><span>万円</span></span>
+           </div>
+           <input id="r-cost" type="range" min="1" max="100" step="1" value="10" aria-label="毎月増える固定費（万円）を調整">
+           <div class="limits" aria-hidden="true"><span>1万円</span><span>100万円</span></div>
+         </div><div class="control">
+           <div class="field"><label for="n-rate">限界利益率</label>
+             <span class="input"><input id="n-rate" type="number" min="1" max="100" step="1" inputmode="numeric" value="40" autocomplete="off" aria-label="限界利益率（%）"><span>%</span></span>
+           </div>
+           <input id="r-rate" type="range" min="1" max="100" step="1" value="40" aria-label="限界利益率（%）を調整">
+           <div class="limits" aria-hidden="true"><span>1%</span><span>100%</span></div>
+         </div>
+          <div class="aux"><details><summary><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>限界利益率とは？</summary><p>売上のうち、仕入れなどの変動費を差し引いた分が限界利益です。売上100万円、変動費60万円なら限界利益率は40％です。</p></details>
+          <button class="reset" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-rewind"/></svg>初期値に戻す</button></div>
         </div>
-        <button class="lb-nav lb-next" aria-label="次の画像">
-            <svg viewBox="0 0 24 24">
-                <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-        <button class="lb-close" aria-label="閉じる">×</button>
+        <div class="output">
+          <p class="out-label">必要な追加売上（月額）</p>
+          <div class="out-live" aria-live="polite" aria-atomic="true">
+            <div class="total"><span class="amount">25</span><span class="unit">万円</span></div>
+            <p class="formula">固定費の増加額 ÷ 限界利益率</p>
+            <div class="chart" aria-hidden="true"><i></i></div>
+            <div class="legend"><span></span><span></span></div>
+            <p class="assumptions"></p>
+          </div>
+          <div class="discussion">
+            <h3>松本会計との面談では</h3>
+            <p class="talk">売上を増やす方法と、既存の取引価格を見直す方法を比べます。</p>
+          </div>
+          <div class="trial-actions">
+            <a href="#contact" class="trial-contact" data-cta="trial-cost-contact">この試算について相談する<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+            <a class="more" href="https://takatrp.github.io/convert-to-sales/" target="_blank" rel="noopener" data-cta="hero-convert-to-sales">売上換算ツールで詳しく試す<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="case-price" aria-labelledby="h-price" data-mode="price" hidden>
+        <div class="inputs">
+          <h2 id="h-price">値上げ後、どこまで販売数が<br>減っても利益を保てる？</h2>
+          <p class="case-lead">現在の利益を維持できる販売数の目安を計算します。</p>
+          <div class="control">
+           <div class="field"><label for="n-raise">値上げ率</label>
+             <span class="input"><input id="n-raise" type="number" min="1" max="50" step="1" inputmode="numeric" value="5" autocomplete="off" aria-label="値上げ率（%）"><span>%</span></span>
+           </div>
+           <input id="r-raise" type="range" min="1" max="50" step="1" value="5" aria-label="値上げ率（%）を調整">
+           <div class="limits" aria-hidden="true"><span>1%</span><span>50%</span></div>
+         </div><div class="control">
+           <div class="field"><label for="n-margin">現在の限界利益率</label>
+             <span class="input"><input id="n-margin" type="number" min="1" max="100" step="1" inputmode="numeric" value="40" autocomplete="off" aria-label="現在の限界利益率（%）"><span>%</span></span>
+           </div>
+           <input id="r-margin" type="range" min="1" max="100" step="1" value="40" aria-label="現在の限界利益率（%）を調整">
+           <div class="limits" aria-hidden="true"><span>1%</span><span>100%</span></div>
+         </div>
+          <div class="aux"><details><summary><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>現在の限界利益率とは？</summary><p>値上げ前の売上に対し、仕入れなどの変動費を差し引いた金額が占める割合です。値上げ前の単価が1,000円、変動費が600円なら40％です。</p></details>
+          <button class="reset" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-rewind"/></svg>初期値に戻す</button></div>
+        </div>
+        <div class="output">
+          <p class="out-label">利益を維持できる販売数の減少幅</p>
+          <div class="out-live" aria-live="polite" aria-atomic="true">
+            <div class="total"><span class="amount">11.1</span><span class="unit">%まで</span></div>
+            <p class="formula">値上げ率 ÷（現在の限界利益率 ＋ 値上げ率）</p>
+            <div class="chart" aria-hidden="true"><i></i></div>
+            <div class="legend"><span></span><span></span></div>
+            <p class="assumptions"></p>
+          </div>
+          <div class="discussion">
+            <h3>松本会計との面談では</h3>
+            <p class="talk">取引先ごとに受注が減る可能性を見積もり、どの商品から、いつ価格を改定するかを考えます。</p>
+          </div>
+          <div class="trial-actions">
+            <a href="#contact" class="trial-contact" data-cta="trial-price-contact">この試算について相談する<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+            <a class="more" href="https://takatrp.github.io/price-up-down-LP/" target="_blank" rel="noopener" data-cta="price-tool">価格改定検討ツールで詳しく試す<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="case-auto" aria-labelledby="h-auto" data-mode="auto" hidden>
+        <div class="inputs">
+          <h2 id="h-auto">経理を自動化すると、<br>何時間をほかに使える？</h2>
+          <p class="case-lead">仕訳1行あたりの作業が2分短くなると仮定して、月に生まれる時間を試算します。</p>
+          <div class="control">
+           <div class="field"><label for="n-entries">毎月の仕訳行数</label>
+             <span class="input"><input id="n-entries" type="number" min="10" max="5000" step="1" inputmode="numeric" value="600" autocomplete="off" aria-label="毎月の仕訳行数（行）"><span>行</span></span>
+           </div>
+           <input id="r-entries" type="range" min="10" max="5000" step="1" value="600" aria-label="毎月の仕訳行数（行）を調整">
+           <div class="limits" aria-hidden="true"><span>10行</span><span>5,000行</span></div>
+         </div><div class="control">
+           <div class="field"><label for="n-share">新たに自動化する割合</label>
+             <span class="input"><input id="n-share" type="number" min="0" max="100" step="1" inputmode="numeric" value="70" autocomplete="off" aria-label="新たに自動化する割合（%）"><span>%</span></span>
+           </div>
+           <input id="r-share" type="range" min="0" max="100" step="1" value="70" aria-label="新たに自動化する割合（%）を調整">
+           <div class="limits" aria-hidden="true"><span>0%</span><span>100%</span></div>
+         </div>
+          <div class="aux"><details><summary><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>自動化する割合とは？</summary><p>仕訳のうち、銀行明細の取り込みや販売管理データとの連携などで、新たに手入力を減らせる行数の割合です。</p></details>
+          <button class="reset" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-rewind"/></svg>初期値に戻す</button></div>
+        </div>
+        <div class="output">
+          <p class="out-label">短縮できる入力時間（月間）</p>
+          <div class="out-live" aria-live="polite" aria-atomic="true">
+            <div class="total"><span class="amount">14</span><span class="unit">時間</span></div>
+            <p class="formula">仕訳行数 × 自動化する割合 × 2分</p>
+            <div class="chart" aria-hidden="true"><i></i></div>
+            <div class="legend"><span></span><span></span></div>
+            <p class="assumptions"></p>
+          </div>
+          <div class="discussion">
+            <h3>松本会計との面談では</h3>
+            <p class="talk">手入力が多い作業を洗い出し、連携の費用と確認にかかる時間を比べます。生まれた時間を何に使うかも決めます。</p>
+          </div>
+          <div class="trial-actions">
+            <a href="#contact" class="trial-contact" data-cta="trial-auto-contact">この試算について相談する<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+            <a class="more" href="https://takatrp.github.io/jidouka-kouka-LP/" target="_blank" rel="noopener" data-cta="automation-tool">自動化効果試算ツールで詳しく試す<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+      </article>
+          <p class="privacy"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>試算はこの画面内で行い、入力値は保存・送信しません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section service" id="process">
+      <div class="wrap cols">
+        <div class="story">
+          <p class="eyebrow" lang="en">Our approach</p>
+          <h2>数字を見ながら、<br>来月やることを決める。</h2>
+          <p>売上は伸びたのに、利益が減っている。そんなとき、仕入価格が上がったのか、利益の薄い商品の割合が増えたのかで、取るべき対策は変わります。</p>
+          <p>松本会計では、経営者と担当者が同じ画面を見ながら、現場で起きたことと数字の変化を照らし合わせます。</p>
+          <a class="more" href="#contact" data-cta="approach-contact">自社の課題を相談する<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+        </div>
+        <div class="portrait">
+          <picture>
+            <source media="(max-width: 560px)" srcset="hero-mk-mobile.webp">
+            <img src="hero-mk-desktop.webp" alt="事務所での面談の様子" loading="lazy" width="1920" height="1080">
+          </picture>
+          <a class="caption-link" href="https://www.matsumoto-kaikei.or.jp/greeting" target="_blank" rel="noopener" data-cta="profile">所長あいさつ<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+        </div>
+      </div>
+      <ol class="wrap steps" id="tool-system">
+        <li><span>01</span><h3>毎月の数字を早くつかむ</h3><p>TKCの「FXクラウド」シリーズに銀行や販売管理のデータを連携。御社で日々の記帳ができるよう、導入から操作まで支援します。</p></li>
+        <li><span>02</span><h3>利益が残る条件を比べる</h3><p>月次巡回監査で帳簿を確認。変動損益計算書をもとに、値上げ幅や販売数を変えて、どの方法なら利益を確保できるか試算します。</p></li>
+        <li><span>03</span><h3>翌月、結果を確かめる</h3><p>たとえば値上げなら、対象商品と時期を決めます。翌月は単価・販売数・限界利益を見て、継続するか見直すかを話し合います。</p></li>
+      </ol>
+    </section>
+
+    <section class="toolbox section" id="ai-funnel">
+      <div class="wrap cols">
+        <div class="toolstory">
+          <p class="eyebrow" lang="en">Original tools</p>
+          <h2>経営者の問いから生まれた、<br><span class="em">20</span>以上の独自ツール。</h2>
+          <p>「新しく人を雇うと、売上はあといくら必要ですか？」そんなご相談にその場でお応えできるよう、松本会計は条件を変えながら試算できるツールを開発しています。</p>
+          <p>スタッフも所内専用のツールで、面談前に試算の前提や確認事項を整理します。経営者と話す時間を、具体的な選択肢の検討に使うためです。</p>
+          <div class="links">
+            <a class="btn light" href="https://takatrp.github.io/tool-portal/?start=1" target="_blank" rel="noopener" data-cta="free-tools-portal">公開ツールを無料で試す<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+            <a class="more" href="https://takatrp.github.io/hendou_PL_LP/" target="_blank" rel="noopener" data-cta="pl-tool">ボールで学ぶ変動損益計算書<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+            <a class="more" href="https://takatrp.github.io/sale-kit/" target="_blank" rel="noopener" data-cta="action-tool">打ち手検討ツール<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+        <div class="gallery" role="region" aria-label="独自ツールの画面例">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="examples" aria-live="polite" aria-atomic="true"><figure class="example" >
+          <button class="enlarge" aria-label="支出を売上に換算の画面を拡大" type="button">
+            <img src="assets/tool-1.webp" width="570" height="1154" alt="松本会計の支出を売上に換算の操作画面" loading="lazy">
+            <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption><a class="more" href="https://takatrp.github.io/convert-to-sales/" target="_blank" rel="noopener" data-cta="example-1">支出を売上に換算<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><span>固定費が増えたとき、同じ利益を残すために必要な売上を試算します。</span></figcaption>
+        </figure><figure class="example" hidden>
+          <button class="enlarge" aria-label="価格改定を検討の画面を拡大" type="button">
+            <img src="assets/tool-3.webp" width="570" height="1154" alt="松本会計の価格改定を検討の操作画面" loading="lazy">
+            <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption><a class="more" href="https://takatrp.github.io/price-up-down-LP/" target="_blank" rel="noopener" data-cta="example-3">価格改定を検討<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><span>単価や販売数を変えて、利益がどう動くかを確かめます。</span></figcaption>
+        </figure><figure class="example" hidden>
+          <button class="enlarge" aria-label="人件費を見える化の画面を拡大" type="button">
+            <img src="assets/tool-4.webp" width="570" height="1154" alt="松本会計の人件費を見える化の操作画面" loading="lazy">
+            <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption><a class="more" href="https://takatrp.github.io/time-unit-cost/" target="_blank" rel="noopener" data-cta="example-4">人件費を見える化<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><span>年収や勤務日数から、会社が負担する時間あたりの人件費を計算します。</span></figcaption>
+        </figure><figure class="example" hidden>
+          <button class="enlarge" aria-label="ツールポータルの画面を拡大" type="button">
+            <img src="assets/tool-0.webp" width="570" height="1154" alt="松本会計のツールポータルの操作画面" loading="lazy">
+            <span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-zoom"/></svg></span>
+          </button>
+          <figcaption><a class="more" href="https://takatrp.github.io/tool-portal/?start=1" target="_blank" rel="noopener" data-cta="example-0">ツールポータル<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><span>経営の課題から、試したいツールを選べます。</span></figcaption>
+        </figure></div>
+          <div class="gallery-controls">
+            <button type="button" class="prev" aria-label="前のツール"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></button>
+            <span class="position"><b>01</b><i></i>04</span>
+            <button type="button" class="next" aria-label="次のツール"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results" id="results">
+      <div class="wrap">
+        <p class="eyebrow" lang="en">Results</p>
+        <h2>数字で見る、松本会計の支援。</h2>
+        <div class="records">
+          <article id="automation">
+            <h3>仕訳の自動化率<span>業種別の事例</span></h3>
+            <p>領収書の読み取りや銀行明細の取り込み、販売管理との連携により、手入力を減らした事例です。</p>
+            <div class="records-chart"><div class="record"><span>イベント業</span><b>93.65<small>%</small></b><div class="rail" aria-hidden="true"><i style="--size:93.65%"></i></div><span>619行 / 661行</span></div><div class="record"><span>飲食業</span><b>72.40<small>%</small></b><div class="rail" aria-hidden="true"><i style="--size:72.4%"></i></div><span>181行 / 250行</span></div><div class="record"><span>水産食料品製造業</span><b>53.74<small>%</small></b><div class="rail" aria-hidden="true"><i style="--size:53.74%"></i></div><span>718行 / 1,336行</span></div></div>
+            <p class="note">2025年9月の当事務所調査から3社を抜粋。自動化した仕訳行数を全仕訳行数で割った割合です。業務内容や利用範囲によって異なります。</p>
+            <a class="more" href="自動化実例集.pdf" target="_blank" rel="noopener" data-cta="case-report"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>自動化実例集を見る（PDF）<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+          </article>
+          <article class="profit">
+            <h3>自計化関与先の黒字申告割合</h3>
+            <p>当事務所の顧問先のうち、自社で記帳している企業の黒字申告割合です。</p>
+            <div class="profit-chart">
+              <div class="donut" aria-hidden="true"></div>
+              <div class="rate"><strong>63.3<small>%</small></strong><span>松本会計の自計化関与先</span><small>2025年5月～2026年4月申告分</small></div>
+            </div>
+            <p class="note">全国の黒字申告割合は36.5％（令和6事務年度）。集計期間や業種、企業規模の構成が異なるため、支援の効果を直接比較することはできません。</p>
+            <a class="more" href="https://www.nta.go.jp/information/release/kokuzeicho/2025/hojin_shinkoku/pdf/hojin_shinkoku.pdf#page=4" target="_blank" rel="noopener" data-cta="nta">国税庁の統計を見る（PDF）<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+          </article>
+        </div>
+        <details class="integrations"><summary>経理の自動化に使う主なシステム<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+          <div><a class="more" href="https://www.matsumoto-kaikei.or.jp/tkc-fxcloud" target="_blank" rel="noopener">FXクラウドシリーズ<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><a class="more" href="https://www.matsumoto-kaikei.or.jp/tkc-tds" target="_blank" rel="noopener">証憑保存<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><a class="more" href="https://www.matsumoto-kaikei.or.jp/tkc-FinTech" target="_blank" rel="noopener">銀行・カード明細<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><a class="more" href="https://www.tkc.jp/file.jsp?id=166750" target="_blank" rel="noopener">販売管理（PDF）<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><a class="more" href="https://www.tkc.jp/fx/" target="_blank" rel="noopener">レジ連携<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><a class="more" href="https://www.matsumoto-kaikei.or.jp/tkc-system012" target="_blank" rel="noopener">給与・勤怠<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="wrap faq-wrap">
+        <div><p class="eyebrow" lang="en">FAQ</p><h2>よくあるご質問</h2></div>
+        <div class="questions"><details><summary><span aria-hidden="true">Q</span>初回の面談に費用はかかりますか？<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>顧問契約をご検討の方の初回面談は無料です。御社の状況やご要望を伺い、支援内容とお見積りをご提案します。単発のご相談については、内容をお知らせのうえ、事前に費用をご確認ください。</p><a class="more" href="https://www.matsumoto-kaikei.or.jp/flow" target="_blank" rel="noopener">顧問契約の流れ<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a></div></details><details><summary><span aria-hidden="true">Q</span>すでに顧問税理士がいても相談できますか？<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>はい。税理士の変更をお考えの段階でもご相談いただけます。今の会計業務や面談で感じている課題、これから税理士に期待することをお聞かせください。</p></div></details><details><summary><span aria-hidden="true">Q</span>経理の経験が浅くても、自社で入力できますか？<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>契約後の最初の3か月間に、会計システムの設定から領収書の整理、日々の処理、試算表の見方までお伝えします。銀行やカードの明細も取り込み、手入力を減らします。日々の記帳と内容の確認は御社にお願いしています。</p></div></details><details><summary><span aria-hidden="true">Q</span>記帳をすべてお任せできますか？<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>月次の数字をタイムリーに経営に使うため、当事務所では自社で記帳する「自計化」を基本とし、記帳代行のみのご依頼は原則お受けしていません。現在は記帳を外部に委託している場合も、自計化への移行からご相談いただけます。</p></div></details><details><summary><span aria-hidden="true">Q</span>設備投資や資金繰りについても相談できますか？<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>はい。設備投資では、導入によって増える利益や削減できる費用から、投資額を回収するまでの期間を試算します。借入を利用する場合は、返済を続けながら手元に資金を残せるかも確認します。</p></div></details><details><summary><span aria-hidden="true">Q</span>顧問料はどのように決まりますか？<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>会社の規模や業種、会計システムの導入範囲、必要な支援の内容によって異なります。初回面談でご要望を伺ったうえで、契約前に個別のお見積りをご提示します。</p><a class="more" href="https://www.matsumoto-kaikei.or.jp/fee" target="_blank" rel="noopener">料金案内<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a></div></details><details><summary><span aria-hidden="true">Q</span>遠方からも面談を申し込めますか？<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>初回面談はオンラインでも、境港・神戸の各事務所へのご来所でも承ります。ご希望の方法と所在地をお問い合わせ時にお知らせください。ご契約後の訪問については、所在地や支援内容に応じてご相談いたします。</p></div></details></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-wrap">
+        <div><p class="eyebrow" lang="en">Contact</p>
+          <h2>今、迷っていることを<br>ひとつ、お聞かせください。</h2>
+          <p>「今の利益で、もう一人雇えるか」<br>「月次決算をもっと早くできないか」<br>まずは御社の現状を伺います。</p>
+        </div>
+        <div class="apply">
+          <h3>顧問契約をご検討の方は初回面談無料</h3>
+          <p>オンラインまたは境港・神戸の事務所にて</p>
+          <div class="memo" hidden>
+            <h4>フォームに使える相談文の例</h4>
+            <p class="sample"></p>
+            <button type="button" class="copy-sample"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>相談文をコピー</button>
+            <span class="feedback" role="status"></span>
+          </div>
+          <a class="btn light request" href="https://www.matsumoto-kaikei.or.jp/form/masatomi/inquiry" target="_blank" rel="noopener" data-cta="contact-contract"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>初回面談を申し込む<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+          <p class="instructions">公式フォームの「お問合せ内容」で「経営助言」を選び、詳細欄にご相談内容をお書きください。</p>
+          <div class="offices">
+            <a href="tel:0859446195" data-cta="tel-sakaiminato"><span>境港事務所</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-call"/></svg>0859-44-6195</a>
+            <a href="tel:0782422177" data-cta="tel-kobe"><span>神戸事務所</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-call"/></svg>078-242-2177</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-in">
+      <a class="brand" href="https://www.matsumoto-kaikei.or.jp/" target="_blank" rel="noopener" data-cta="footer-home"><img class="mark" src="assets/mark.png" alt="" width="224" height="224"><img class="word" src="松本会計.png" alt="税理士法人松本会計事務所" width="580" height="134"></a>
+      <nav aria-label="事務所について"><a class="more" href="https://www.matsumoto-kaikei.or.jp/office" target="_blank" rel="noopener">事務所概要・アクセス<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><a class="more" href="https://www.matsumoto-kaikei.or.jp/flow" target="_blank" rel="noopener">顧問契約の流れ<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a><a class="more" href="https://www.matsumoto-kaikei.or.jp/" target="_blank" rel="noopener">公式サイト<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a></nav>
+      <a href="#top" class="to-top" aria-label="ページ上部へ"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a>
     </div>
-
-    <div id="pdfbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="自動化 実例集">
-        <div class="panel">
-            <header>
-                <div class="title">自動化 実例集（PDF）</div>
-                <button class="close" id="pdf-close">閉じる</button>
-            </header>
-            <div class="iframe-wrap">
-                <iframe id="pdf-frame" title="自動化 実例集（PDF）" src="" allow="autoplay" loading="lazy"></iframe>
-            </div>
-            <div class="fallback">
-                表示されない場合は <a class="underline-link" href="自動化実例集.pdf" target="_blank" rel="noopener">こちら</a> を開いてください。
-            </div>
-        </div>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            /* ---------- Mobile nav ---------- */
-            const navToggle = document.querySelector('.nav-toggle');
-            const nav = document.getElementById('site-nav');
-            const backdrop = document.getElementById('nav-backdrop');
-            const body = document.body;
-
-            function toggleMenu() {
-                const isOpen = nav.classList.contains('open');
-                nav.classList.toggle('open', !isOpen);
-                navToggle.classList.toggle('active', !isOpen);
-                backdrop.classList.toggle('show', !isOpen);
-                body.style.overflow = isOpen ? '' : 'hidden';
-                navToggle.setAttribute('aria-expanded', String(!isOpen));
-                navToggle.setAttribute('aria-label', isOpen ? 'メニューを開く' : 'メニューを閉じる');
-            }
-
-            navToggle.addEventListener('click', toggleMenu);
-            backdrop.addEventListener('click', toggleMenu);
-
-            nav.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    if (nav.classList.contains('open')) toggleMenu();
-                });
-            });
-
-            /* ---------- Header state & scroll progress ---------- */
-            const header = document.getElementById('site-header');
-            const progress = document.getElementById('scroll-progress');
-
-            function onScroll() {
-                header.classList.toggle('scrolled', window.scrollY > 8);
-                const max = document.documentElement.scrollHeight - window.innerHeight;
-                progress.style.width = max > 0 ? (window.scrollY / max * 100) + '%' : '0%';
-            }
-            window.addEventListener('scroll', onScroll, { passive: true });
-            onScroll();
-
-            /* ---------- Scroll reveal ---------- */
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { root: null, rootMargin: '0px 0px -8%', threshold: 0.1 });
-
-            document.querySelectorAll('.fade-in-up').forEach(el => {
-                observer.observe(el);
-            });
-
-            /* ---------- Scroll spy (active nav link) ---------- */
-            const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]:not(.btn)'));
-            const spyTargets = navLinks
-                .map(link => document.getElementById(link.getAttribute('href').slice(1)))
-                .filter(Boolean);
-
-            if ('IntersectionObserver' in window && spyTargets.length) {
-                const spy = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            navLinks.forEach(l =>
-                                l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
-                        }
-                    });
-                }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-                spyTargets.forEach(sec => spy.observe(sec));
-            }
-
-            /* ---------- Stat count-up ---------- */
-            const statNum = document.querySelector('.stat-num');
-            if (statNum) {
-                const target = parseInt(statNum.dataset.count, 10) || 0;
-                if (prefersReducedMotion) {
-                    statNum.textContent = target;
-                } else {
-                    const counter = new IntersectionObserver((entries, obs) => {
-                        entries.forEach(entry => {
-                            if (!entry.isIntersecting) return;
-                            obs.unobserve(entry.target);
-                            const duration = 1400;
-                            const start = performance.now();
-                            function tick(now) {
-                                const p = Math.min((now - start) / duration, 1);
-                                const eased = 1 - Math.pow(1 - p, 3);
-                                statNum.textContent = Math.round(target * eased);
-                                if (p < 1) requestAnimationFrame(tick);
-                            }
-                            requestAnimationFrame(tick);
-                        });
-                    }, { threshold: 0.4 });
-                    counter.observe(statNum);
-                }
-            }
-
-            /* ---------- Lightbox ---------- */
-            const lightbox = document.getElementById('lightbox');
-            const lbImg = lightbox.querySelector('img');
-            const lbPrev = lightbox.querySelector('.lb-prev');
-            const lbNext = lightbox.querySelector('.lb-next');
-            const lbClose = lightbox.querySelector('.lb-close');
-
-            const screens = Array.from(document.querySelectorAll('.screen img'));
-            let currentIndex = -1;
-
-            function openLightbox(index) {
-                if (index < 0 || index >= screens.length) return;
-                currentIndex = index;
-                lbImg.src = screens[index].src;
-                lbImg.alt = screens[index].alt || '拡大表示';
-                lightbox.classList.add('open');
-                lightbox.setAttribute('aria-hidden', 'false');
-                body.style.overflow = 'hidden';
-            }
-
-            function closeLightbox() {
-                lightbox.classList.remove('open');
-                lightbox.setAttribute('aria-hidden', 'true');
-                body.style.overflow = '';
-                currentIndex = -1;
-            }
-
-            function nextImage(direction) {
-                if (currentIndex === -1) return;
-                let newIndex = currentIndex + direction;
-                if (newIndex < 0) newIndex = screens.length - 1;
-                if (newIndex >= screens.length) newIndex = 0;
-                openLightbox(newIndex);
-            }
-
-            screens.forEach((img, index) => {
-                img.addEventListener('click', () => openLightbox(index));
-            });
-
-            lbClose.addEventListener('click', closeLightbox);
-            lightbox.addEventListener('click', (e) => {
-                if (e.target === lightbox) closeLightbox();
-            });
-
-            lbPrev.addEventListener('click', (e) => { e.stopPropagation(); nextImage(-1); });
-            lbNext.addEventListener('click', (e) => { e.stopPropagation(); nextImage(1); });
-
-            /* ---------- PDF modal ---------- */
-            const pdfBtn = document.getElementById('open-pdf');
-            const pdfBox = document.getElementById('pdfbox');
-            const pdfClose = document.getElementById('pdf-close');
-            const pdfFrame = document.getElementById('pdf-frame');
-
-            if (pdfBtn && pdfBox) {
-                pdfBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    pdfFrame.src = '自動化実例集.pdf';
-                    pdfBox.classList.add('open');
-                    pdfBox.setAttribute('aria-hidden', 'false');
-                });
-
-                pdfClose.addEventListener('click', () => {
-                    pdfBox.classList.remove('open');
-                    pdfBox.setAttribute('aria-hidden', 'true');
-                    pdfFrame.src = '';
-                });
-
-                pdfBox.addEventListener('click', (e) => {
-                    if (e.target === pdfBox) pdfClose.click();
-                });
-            }
-
-            /* ---------- Keyboard ---------- */
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    if (lightbox.classList.contains('open')) { closeLightbox(); return; }
-                    if (pdfBox && pdfBox.classList.contains('open')) { pdfClose.click(); return; }
-                    if (nav.classList.contains('open')) { toggleMenu(); return; }
-                }
-                if (!lightbox.classList.contains('open')) return;
-                if (e.key === 'ArrowLeft') nextImage(-1);
-                if (e.key === 'ArrowRight') nextImage(1);
-            });
-        });
-    </script>
-    <script>
-        document.querySelectorAll('[data-cta]').forEach((link) => {
-            link.addEventListener('click', () => {
-                if (typeof gtag === 'function') {
-                    gtag('event', 'cta_click', {
-                        cta_id: link.dataset.cta,
-                        link_url: link.href || location.href,
-                        page_role: 'decision_lp'
-                    });
-                }
-            }, { passive: true });
-        });
-    </script>
+    <div class="wrap credit"><span>© 税理士法人松本会計事務所</span><span>SAKAIMINATO &amp; KOBE　/　SINCE 1985</span></div>
+  </footer>
+  <dialog aria-label="操作画面の拡大表示" id="preview">
+    <button type="button" aria-label="拡大表示を閉じる" autofocus><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+    <img alt="ツールの操作画面">
+  </dialog>
 </body>
-
 </html>
