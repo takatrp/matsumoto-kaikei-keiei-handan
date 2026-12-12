@@ -331,7 +331,7 @@
       }
     }, { threshold:0 });
     const targets = [
-      '.sim-heading','.output','.story','.portrait','.steps li','.toolstory',
+      '.sim-heading','.output','.bakery-story','.bakery-stage','.bakery-actions','.story','.portrait','.steps li','.toolstory',
       '.gallery','.results .eyebrow','.results h2','.record','.donut',
       '.faq-wrap>div:first-child','.questions details','.contact-wrap>div:first-child'
     ];

@@ -178,9 +178,9 @@ details[open]>summary>.ic { transform:rotate(45deg) }
 .enlarge { position:relative; width:clamp(181px,15.2vw,247px); cursor:zoom-in; filter:drop-shadow(6px 14px 22px #02132875) }
 .enlarge img { width:100%; object-fit:contain }
 .enlarge>span { display:grid; place-items:center; position:absolute; bottom:4%; right:-5%; width:39px; height:39px; background:white; color:var(--ink); border-radius:50%; box-shadow:0 3px 13px #0a283e50 }
-figcaption { margin-top:20px; max-width:360px }
-figcaption .more { color:white!important; font-size:18px }
-figcaption span { display:block; font-size:14px; color:#d1e4ec; min-height:3.9em; line-height:1.8; margin-top:5px }
+.gallery figcaption { margin-top:20px; max-width:360px }
+.gallery figcaption .more { color:white!important; font-size:18px }
+.gallery figcaption span { display:block; font-size:14px; color:#d1e4ec; min-height:3.9em; line-height:1.8; margin-top:5px }
 .gallery-controls { margin-top:15px; gap:19px }
 .prev,.next,.to-top { width:44px; height:44px; display:grid; place-items:center; border:1px solid #ffffff82; border-radius:50%; transition:color .25s,background .25s }
 .prev .ic,.to-top .ic { transform:rotate(180deg) }
@@ -429,8 +429,8 @@ body:has(dialog[open]) { overflow:hidden }
   .links .btn { margin-right:0 }
   .gallery { margin-top:10px }
   .enlarge { width:min(50vw,202px) }
-  figcaption { margin-top:15px }
-  figcaption .more { font-size:16px }
+  .gallery figcaption { margin-top:15px }
+  .gallery figcaption .more { font-size:16px }
   .halo { width:106% }
   .records { margin-top:30px }
   .records h3 { font-size:18px; margin-bottom:10px }
@@ -686,4 +686,134 @@ body:has(dialog[open]) { overflow:hidden }
   .scene-toggle { top:32px; bottom:auto; right:calc(6% - 6px) }
   .scene-toggle svg { width:28px; height:28px; padding:7px }
   .hero-links,.hero-foot { animation-delay:.12s }
+}
+
+
+/* The bakery vignette is a live illustration. Only the separate game records plays. */
+.bakery {
+  padding-block:clamp(66px,6.5vw,112px); color:#fff; background:radial-gradient(ellipse at 82% 70%,#0c4855 0%,transparent 58%),#06233e;
+}
+.bakery-layout {
+  display:grid; grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);
+  align-items:center; gap:32px clamp(38px,5.2vw,84px);
+}
+.bakery-story { align-self:end }
+.order-break { display:none }
+@media (min-width:1031px) { .order-break { display:block } }
+.bakery-story .eyebrow,.bakery-story h2 span { color:var(--aqua) }
+.bakery-story .eyebrow:before { background:currentColor }
+.bakery-story p:not(.eyebrow) { margin-top:17px; line-height:1.95; font-size:clamp(16px,1.14vw,18px); letter-spacing:.012em; color:#e7f3f9; text-wrap:pretty }
+.bakery-story p:not(.eyebrow) + p { margin-top:11px }
+@media (min-width:861px) and (max-width:1030px) { .bakery-story h2 + p { text-wrap:balance } }
+.bakery-stage {
+  grid-area:1 / 2 / 3 / 3; background:#101d31; border:1px solid #accce04d;
+  border-radius:10px; overflow:hidden; box-shadow:0 20px 50px #02152745;
+}
+.bakery-stage figcaption {
+  display:flex; align-items:center; min-height:60px; padding:6px 10px 6px 20px;
+  gap:10px; font-size:clamp(17px,1.36vw,21px); font-weight:700; letter-spacing:.08em;
+}
+#bakery-motion { margin-left:auto; display:grid; place-items:center; height:44px; width:44px; position:relative; color:#e4f0f7; border-radius:50% }
+#bakery-motion:before { content:""; position:absolute; inset:5px; border-radius:inherit; border:1px solid #9db4ce80 }
+#bakery-motion:hover:before { background:#fff2 }
+#bakery-motion:focus-visible { outline-offset:-3px }
+#bakery-motion:not(.paused) .play,#bakery-motion.paused .pause { display:none }
+.bakery-window { aspect-ratio:320 / 135; overflow:hidden }
+.bakery-window canvas,.bakery-window img { width:100%; height:100%; display:block; object-fit:cover }
+.bakery-window canvas { image-rendering:pixelated }
+.bakery-modes { display:grid; grid-template-columns:1fr 1fr; padding:22px 0 24px; margin:0; list-style:none }
+.bakery-modes li { display:grid; grid-template-columns:auto auto; justify-content:center; align-items:center; column-gap:clamp(10px,1.2vw,20px); line-height:1.6; color:#c8d8e9; font-size:clamp(14px,1vw,16px) }
+.bakery-modes li+li { border-left:1px solid #7da4c74a }
+.bakery-modes li>span:first-child { grid-row:1/3; color:#ffd58c; font:600 clamp(20px,1.8vw,27px)/1 var(--latin) }
+.bakery-modes li+li>span:first-child { color:var(--aqua) }
+.bakery-modes strong { display:block; font-size:clamp(16px,1.19vw,19px); letter-spacing:.02em; margin-bottom:3px; color:#fff }
+.bakery-actions { display:flex; align-items:center; gap:14px clamp(21px,2.1vw,34px); flex-wrap:wrap; align-self:start }
+.bakery-actions .btn { gap:16px; padding-inline:20px }
+#watch-bakery { display:inline-flex; align-items:center; gap:9px; line-height:1.5; font-size:15px; font-weight:600; letter-spacing:.02em; min-height:44px }
+#watch-bakery span { font:500 13px/1.4 var(--sans); color:#c3dbe9 }
+#watch-bakery:hover { color:var(--aqua) }
+#watch-bakery svg { color:var(--aqua) }
+#bakery-film {
+  width:94vw; width:min(1120px,94vw,calc((100dvh - 160px)*16/9)); max-height:100dvh;
+  color:white; background:#0a2038; border-radius:8px; overscroll-behavior:contain;
+}
+#bakery-film[open] { display:block }
+#bakery-film::backdrop { background:rgba(1,13,28,.92) }
+.film-heading,.film-foot { width:100%; display:flex; align-items:center; justify-content:space-between; padding:8px 16px 8px 22px; gap:10px }
+.film-heading h2 { font:600 clamp(16px,1.5vw,21px)/1.5 var(--sans); letter-spacing:.035em }
+.film-heading h2 span { margin-left:14px; color:var(--aqua); font-size:14px }
+#bakery-film button { position:static; color:white; background:#ffffff14; box-shadow:none; flex:none }
+#bakery-film button:focus-visible { outline-offset:1px }
+#bakery-film video { background:black; display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain }
+.film-foot { padding-block:13px; flex-wrap:wrap }
+.film-direct { color:#d3ecee; font-size:14px; text-decoration:underline; text-underline-offset:4px; line-height:44px }
+.film-foot .btn { min-height:46px; padding:10px 18px; gap:14px; font-size:15px }
+@media (min-width:1031px) and (max-width:1240px) {
+  .mast-inner { column-gap:18px; padding-inline:3.2% }
+  .nav { gap:clamp(13px,1.35vw,17px) }
+  .header-cta { gap:13px; padding-inline:16px }
+}
+@media (max-width:1290px) {
+  .bakery-actions { column-gap:17px }
+  .bakery-actions .btn { gap:10px; padding:14px 16px; font-size:15px; min-height:55px }
+  #watch-bakery { font-size:14px; gap:7px }
+  #watch-bakery svg { width:29px; height:29px }
+  .bakery-modes li { column-gap:10px }
+}
+@media (min-width:861px) and (max-width:1100px) {
+  .bakery-layout { gap:24px 30px }
+  .bakery-actions { gap:12px }
+  .bakery-actions .btn { padding-inline:12px; font-size:14px; gap:8px; letter-spacing:.025em }
+  #watch-bakery { display:grid; grid-template-columns:auto auto; gap:0 9px }
+  #watch-bakery svg { grid-row:1 / 3 }
+}
+@media (max-width:860px) {
+  .bakery-layout { max-width:550px; grid-template-columns:minmax(0,1fr); gap:23px }
+  .bakery-stage { grid-area:auto }
+  .bakery-actions { justify-content:center; gap:12px 24px }
+}
+@media (max-width:650px) {
+  .bakery { padding-block:40px 35px }
+  .bakery-story .eyebrow { margin-bottom:12px }
+  .bakery-story p:not(.eyebrow) { font-size:16px; line-height:1.75; margin-top:12px; letter-spacing:normal }
+  .bakery-story p:not(.eyebrow) + p { margin-top:8px }
+  .bakery-layout { gap:20px }
+  .bakery-stage figcaption { padding:4px 6px 4px 14px; min-height:52px; gap:7px; font-size:16px }
+  .bakery-stage figcaption>svg { width:25px }
+  .bakery-modes { padding:15px 0 }
+  .bakery-modes li { gap:1px 7px; font-size:13px; text-align:center }
+  .bakery-modes li>span:first-child { grid-row:auto; font-size:15px }
+  .bakery-modes li>span:last-child { grid-column:1 / -1 }
+  .bakery-modes strong { font-size:14px; letter-spacing:0; margin:0 }
+  .film-heading,.film-foot { padding:7px 9px 7px 14px; gap:6px }
+  .film-heading h2 span { display:none }
+  .film-foot .btn { gap:6px; padding-inline:10px; font-size:14px }
+  .film-direct { font-size:13px }
+}
+@media (max-width:525px) {
+  .bakery-actions { gap:7px }
+  .bakery-actions .btn { width:100%; justify-content:center; gap:20px; font-size:16px }
+  #watch-bakery { font-size:15px; gap:10px }
+}
+@media (max-width:365px) {
+  .bakery-modes { padding-block:11px }
+  .bakery-modes li { font-size:12px; gap:2px 4px }
+  .bakery-modes strong { font-size:13px }
+  .film-foot { justify-content:center; flex-direction:column-reverse }
+}
+@media (max-height:530px) and (orientation:landscape) {
+  #bakery-film { width:100%; max-width:100%; height:100dvh; border-radius:0; background:#000 }
+  #bakery-film video { margin:auto; height:100dvh }
+  #bakery-film .film-heading { position:absolute; width:auto; z-index:1; inset:5px max(5px,env(safe-area-inset-right)) auto auto; padding:0 }
+  #bakery-film button { background:#10253fcc }
+  .film-heading h2,.film-foot { display:none }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .bakery-story.arrived,.bakery-actions.arrived,.bakery-stage.arrived { animation:rise-in .65s var(--ease) backwards }
+  .bakery-stage.arrived { animation-delay:.07s }
+}
+@media print {
+  .bakery { background:white; color:var(--ink) }
+  .bakery-story h2 span,.bakery-story p:not(.eyebrow),.bakery-story .eyebrow { color:inherit }
+  #bakery-motion,#watch-bakery,dialog[open] { display:none!important }
 }
