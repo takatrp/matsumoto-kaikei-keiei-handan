@@ -35,7 +35,7 @@
   const compact = matchMedia('(max-width:1030px)');
   compact.addEventListener('change', () => setMenu(false));
 
-  // A single, quiet light trail on the water. Only the short pulse animates.
+  // Fine lines on the water move together as a single SVG layer.
   const ribbon = $('.threads');
   for (let j = 0; j < 18; j++) {
     const curve = document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -236,4 +236,114 @@
       });
     }
   },{passive:true});
+
+  // Scroll is never intercepted. Batch geometry reads before visual updates.
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const hero = $('.hero');
+  const sea = $('.seascape');
+  const photo = $('img', sea);
+  const progress = $('.reading-progress');
+  const links = [...$$('a[href^="#"]',nav),headerButton];
+  const sections = links.map(link => $(link.hash));
+  const clamp = n => Math.max(0,Math.min(1,n));
+  let current = -1, frame = 0, dirty = true;
+  let arrivalObserver;
+  let lastTravel, lastPosition;
+
+  // Place the glow on the lantern at (1486, 253) in the original 1921×819
+  // photo. Mirror object-fit:cover, including the responsive crop on phones.
+  function lampPosition() {
+    const [x,y] = getComputedStyle(photo).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+    const w = sea.clientWidth, h = sea.clientHeight;
+    const width = Number(photo.getAttribute("width")), height = Number(photo.getAttribute("height"));
+    const s = Math.max(w / width, h / height);
+    return [(w - width*s)*x + 1486*s, (h - height*s)*y + 253*s];
+  }
+
+  function paint() {
+    frame = 0;
+    const height = document.documentElement.clientHeight;
+    const distance = document.documentElement.scrollHeight - height;
+    const mark = header.offsetHeight + height * .22;
+    const atEnd = distance > 0 && window.scrollY >= distance - 1;
+    const active = atEnd ? sections.length - 1 : sections.reduce((last, section, i) =>
+      section.getBoundingClientRect().top <= mark ? i : last, -1);
+    const moving = motion.matches;
+    let travel, position, lamp;
+    if (moving) {
+      const coast = hero.getBoundingClientRect();
+      const tools = gallery.getBoundingClientRect();
+      travel = clamp((header.offsetHeight - coast.top) / coast.height);
+      position = clamp((height - tools.top) / (height + tools.height));
+      if (dirty) lamp = lampPosition();
+    }
+    dirty = false;
+    if (active !== current) {
+      if (current >= 0) links[current].removeAttribute('aria-current');
+      if (active >= 0) links[active].setAttribute('aria-current','location');
+      current = active;
+    }
+    if (!moving) return;
+    if (lamp && lamp.every(Number.isFinite)) {
+      sea.style.setProperty('--lamp-x',lamp[0]+'px');
+      sea.style.setProperty('--lamp-y',lamp[1]+'px');
+      sea.classList.add('aligned');
+    }
+    progress.style.setProperty('--read',String(clamp(window.scrollY / Math.max(distance,1))));
+    if (travel !== lastTravel) {
+      hero.style.setProperty('--travel',travel.toFixed(5));
+      lastTravel = travel;
+    }
+    if (position !== lastPosition) {
+      gallery.style.setProperty('--orbit',(-72 + 152*position).toFixed(3)+'deg');
+      gallery.style.setProperty('--lift',((.5-position)*26).toFixed(2)+'px');
+      lastPosition = position;
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+  function measure() {
+    dirty = true;
+    schedule();
+  }
+
+  // Content defaults to visible. Run each entrance at most once, and avoid
+  // delaying readers on a small screen or on return to a previous section.
+  function watchEntrances() {
+    if (arrivalObserver) arrivalObserver.disconnect();
+    for (const item of $$('.arrived')) item.classList.remove('arrived');
+    measure();
+    if (!motion.matches || !('IntersectionObserver' in window)) return;
+    arrivalObserver = new IntersectionObserver(entries => {
+      let steps = 0, bars = 0, rows = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const item = entry.target;
+        arrivalObserver.unobserve(item);
+        let delay = 0;
+        if (item.matches('.steps li')) delay = steps++ * 105;
+        if (item.matches('.record')) delay = bars++ * 105;
+        if (item.matches('.questions details')) delay = rows++ * 40;
+        if (delay) item.style.setProperty('--delay', Math.min(210,delay) + 'ms');
+        item.classList.add('arrived');
+      }
+    }, { threshold:0 });
+    const targets = [
+      '.sim-heading','.output','.story','.portrait','.steps li','.toolstory',
+      '.gallery','.results .eyebrow','.results h2','.record','.donut',
+      '.faq-wrap>div:first-child','.questions details','.contact-wrap>div:first-child'
+    ];
+    for (const target of $$(targets.join(','))) arrivalObserver.observe(target);
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',measure,{passive:true});
+  window.addEventListener('pageshow',measure);
+  motion.addEventListener('change',watchEntrances);
+  if ('ResizeObserver' in window) {
+    const layout = new ResizeObserver(measure);
+    layout.observe(document.body);
+    layout.observe(sea);
+  }
+  watchEntrances();
 })();

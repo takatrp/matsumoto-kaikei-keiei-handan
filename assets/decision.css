@@ -1,5 +1,6 @@
 :root {
   --ink:#092743;
+  --ease:cubic-bezier(.18,.72,.2,1);
   --body:#314d61;
   --muted:#546d7d;
   --teal:#006f79;
@@ -56,7 +57,8 @@ svg { display:block }
 .menu,.short { display:none }
 .hero { position:relative; display:grid; align-items:center; isolation:isolate; color:white; background:#071e40; overflow:hidden; min-height:clamp(590px,45.5vw,772px) }
 .seascape,.shade,.waves { position:absolute; pointer-events:none; z-index:-1 }
-.seascape { inset:0; height:100%; width:100%; object-fit:cover; object-position:73% 47% }
+.seascape { inset:0; height:100%; width:100%; object-position:73% 47% }
+.seascape img { width:100%; height:100%; object-fit:cover; object-position:inherit }
 .shade { inset:0; background:linear-gradient(90deg,rgba(2,21,47,.8) 0,rgba(3,24,51,.61) 29%,rgba(3,24,52,.18) 52%,transparent 78%),linear-gradient(0deg,#02193677,transparent 35%) }
 .waves { width:92%; height:34%; right:-2%; bottom:-3%; fill:none; opacity:.88 }
 .pulse { animation:flow 4.7s cubic-bezier(.4,.25,.6,.8) 1 both }
@@ -148,6 +150,7 @@ details[open]>summary>.ic { transform:rotate(45deg) }
 .story>p:not(.eyebrow),.toolstory>p:not(.eyebrow),.contact h2+p { margin-top:20px; color:var(--body); font-size:clamp(15px,1.12vw,17px); line-height:2; letter-spacing:.018em }
 .story>.more { margin-top:20px; border-bottom:1px solid #09969b; padding-bottom:3px; gap:24px }
 .portrait { position:relative }
+.portrait picture { display:block; overflow:hidden }
 .portrait:before { content:""; position:absolute; inset:7% -4.3% -6% 12%; background:#e7f3f5; z-index:-1 }
 .portrait img { object-fit:cover; aspect-ratio:1.36; object-position:68% center; width:100% }
 .caption-link { display:flex; align-items:center; gap:13px; position:absolute; bottom:0; left:0; padding:13px 23px; color:white; background:var(--ink); font-size:14px; font-weight:600 }
@@ -205,7 +208,7 @@ body:has(dialog[open]) { overflow:hidden }
 .record span:last-child { font-size:12px; text-align:right; font-weight:500; color:var(--muted) }
 .rail { height:8px }
 .profit-chart { gap:clamp(20px,2vw,40px); justify-content:flex-start }
-.donut { flex:none; width:34%; aspect-ratio:1; border-radius:50%; background:conic-gradient(#006b84,#00b6ac 63.3%,#e0ecef 63.3%); display:grid; place-items:center }
+.donut { flex:none; width:34%; aspect-ratio:1; border-radius:50%; background:conic-gradient(#006b84,#00b6ac var(--arc,63.3%),#e0ecef var(--arc,63.3%)); display:grid; place-items:center }
 .donut:before { content:""; width:79%; aspect-ratio:1; border-radius:50%; background:white }
 .rate { display:grid; align-content:center; line-height:1.85; font-size:15px; font-weight:600 }
 .rate strong { font-size:clamp(51px,4.8vw,78px); font-weight:400; line-height:1.1; color:var(--marine); letter-spacing:-.05em; margin-bottom:10px }
@@ -480,7 +483,13 @@ body:has(dialog[open]) { overflow:hidden }
 }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
-  .hero-text { animation:rising .75s ease-out both }
+  .hero-label,.hero-text h1>span,.hero-text .lead,.hero-links,.hero-foot {
+    animation:rise-in .68s var(--ease) backwards;
+  }
+  .hero-text h1>span:first-child { animation-delay:.055s }
+  .hero-text h1>span:last-child { animation-delay:.13s }
+  .hero-text .lead { animation-delay:.19s }
+  .hero-links,.hero-foot { animation-delay:.24s }
   .case,.example { animation:rising .36s ease-out both }
   @keyframes rising { from{opacity:.5; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
 }
@@ -520,4 +529,109 @@ body:has(dialog[open]) { overflow:hidden }
   .hero-foot { font-size:10px }
   .hero-links .btn { min-height:48px }
   .contact h2+p { font-size:13px }
+}
+
+/* Scroll effects are progressive enhancements. Text remains visible without JS. */
+@property --arc {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:63.3%;
+}
+.nav a[aria-current="location"] { color:var(--teal) }
+@media(min-width:1031px) {
+  .nav a[aria-current="location"]:before { transform:scaleX(1) }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .reading-progress {
+    position:absolute; height:2px; left:0; right:0; bottom:0;
+    background:linear-gradient(90deg,#006f80,#17bcb9 85%,#75e8d8);
+    transform:scaleX(var(--read,0)); transform-origin:left;
+    pointer-events:none;
+  }
+  /* The photograph and the lamp move together; text and buttons stay on the page. */
+  .seascape {
+    transform:translate3d(0,calc(var(--travel,0) * 13%),0) scale(calc(1 + var(--travel,0) * .042));
+  }
+  .lantern {
+    position:absolute; top:var(--lamp-y); left:var(--lamp-x);
+    display:block; width:0; height:0; opacity:0;
+  }
+  .seascape.aligned .lantern { opacity:1 }
+  .lantern:before,.lantern:after { content:""; position:absolute; pointer-events:none }
+  .lantern:before {
+    right:0; top:0; width:clamp(235px,54vw,1050px); aspect-ratio:4;
+    background:conic-gradient(from 270deg at right center,
+      #ffecbea8 0deg, #ffe2ab32 2deg, transparent 4deg 356deg, #ffe7be2e 358deg, #ffecbea8);
+    mask-image:linear-gradient(90deg,transparent,#000 92%);
+    transform-origin:right center;
+    transform:translateY(-50%) rotate(calc(-2.5deg + var(--travel,0) * 6deg));
+    opacity:calc(.42 + var(--travel,0) * .55);
+  }
+  .lantern:after {
+    width:clamp(84px,10vw,215px); aspect-ratio:1; transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,#fff8cc99,#ffd77b47 35%,transparent);
+    animation:light-on 2.4s ease-out both;
+  }
+  .waves {
+    transform-origin:70% 50%;
+    transform:translate3d(calc(var(--travel,0) * 3%),calc(var(--travel,0) * -22%),0)
+      rotate(calc(var(--travel,0) * -2.5deg));
+  }
+  .halo {
+    transform:translate(-50%,-50%) rotate(var(--orbit,0deg));
+  }
+  .halo i {
+    position:absolute; width:7px; height:7px; top:50%; left:0; border-radius:50%;
+    background:#9ef3f2; box-shadow:0 0 0 5px #63dae720,0 0 20px #6cf9ffad;
+    transform:translate(-50%,-50%);
+  }
+  .halo i:nth-child(2) { width:5px; height:5px; top:50%; left:86%; opacity:.77 }
+  .halo i:nth-child(3) { width:4px; height:4px; top:112%; left:50%; opacity:.86 }
+  .gallery .enlarge img {
+    transform:translateY(var(--lift,0px));
+  }
+  /* Run an entrance just once, only on arrival, with the final layout reserved. */
+  .arrived:is(.sim-heading,.story,.steps li,.toolstory,.results h2,.questions details,
+    .faq-wrap>div:first-child,.contact-wrap>div:first-child) {
+    animation:rise-in .68s var(--ease) var(--delay,0s) backwards;
+  }
+  .eyebrow.arrived:before,.arrived>.eyebrow:before,.steps li.arrived:before {
+    transform-origin:left; animation:draw-in .76s var(--ease) var(--delay,0s) backwards;
+  }
+  .portrait.arrived picture img { animation:portrait-in 1s var(--ease) backwards }
+  .portrait.arrived .caption-link { animation:rise-in .56s var(--ease) .14s backwards }
+  .gallery.arrived .examples { animation:display-tool .8s var(--ease) backwards }
+  .output.arrived .chart i,.record.arrived .rail i {
+    transform-origin:left; animation:draw-in .92s var(--ease) var(--delay,0s) backwards;
+  }
+  .donut.arrived { animation:sweep-in 1.15s var(--ease) backwards }
+  /* Show focused controls immediately without restarting the entrance on blur. */
+  .arrived:focus-within,.arrived:focus-within .caption-link,
+  .arrived:focus-within .examples,.output.arrived:focus-within .chart i,
+  .hero-links:focus-within { opacity:1!important; transform:none!important }
+  @keyframes rise-in {
+    from { opacity:.08; transform:translate3d(0,22px,0) }
+    to { opacity:1; transform:none }
+  }
+  @keyframes draw-in { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+  @keyframes sweep-in { from { --arc:0% } to { --arc:63.3% } }
+  @keyframes light-on {
+    0% { opacity:0; transform:translate(-50%,-50%) scale(.7) }
+    40% { opacity:1; transform:translate(-50%,-50%) scale(1.15) }
+    100% { opacity:.64; transform:translate(-50%,-50%) scale(1) }
+  }
+  @keyframes portrait-in {
+    from { opacity:.28; transform:scale(1.066) }
+    to { opacity:1; transform:none }
+  }
+  @keyframes display-tool {
+    from { opacity:.2; transform:translateY(24px) scale(.965) }
+    to { opacity:1; transform:none }
+  }
+}
+@media screen and (max-width:650px) and (prefers-reduced-motion:no-preference) {
+  .seascape { transform:translate3d(0,calc(var(--travel,0) * 5%),0) scale(calc(1 + var(--travel,0) * .025)) }
+  .waves { transform:translate3d(0,calc(var(--travel,0) * -13%),0) }
+  .lantern:before { width:80vw }
+  .hero-links,.hero-foot { animation-delay:.12s }
 }
