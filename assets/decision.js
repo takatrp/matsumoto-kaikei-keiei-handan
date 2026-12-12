@@ -250,14 +250,14 @@
   let arrivalObserver;
   let lastTravel, lastPosition;
 
-  // Place the glow on the lantern at (1486, 253) in the original 1921×819
+  // Place the glow on the glass centre at (1486, 248.5) in the original 1921×819
   // photo. Mirror object-fit:cover, including the responsive crop on phones.
   function lampPosition() {
     const [x,y] = getComputedStyle(photo).objectPosition.split(' ').map(v=>parseFloat(v)/100);
     const w = sea.clientWidth, h = sea.clientHeight;
     const width = Number(photo.getAttribute("width")), height = Number(photo.getAttribute("height"));
     const s = Math.max(w / width, h / height);
-    return [(w - width*s)*x + 1486*s, (h - height*s)*y + 253*s, s];
+    return [(w - width*s)*x + 1486*s, (h - height*s)*y + 248.5*s, s];
   }
 
   function paint() {
@@ -403,33 +403,28 @@
     };
   }
 
-  // A horizontal turn viewed in perspective. Project the direction of the
-  // light onto the photograph, then let the compositor interpolate the poses.
+  // Rotate in the horizontal (x,z) plane only. The signed x projection
+  // changes sides at the front and rear, without pitching the beam on screen.
   function revolvingLight() {
     const beam = [], bloom = [], lens = [], glass = [];
     const duration = 10000;
     const steps = 180, tau = 2*Math.PI;
-    const pitch = 6.4*Math.PI/180;
     for (let i = 0; i <= steps; i++) {
       const azimuth = tau*i/steps;
       const side = Math.cos(azimuth);
       const front = Math.sin(azimuth);
-      const vertical = front*Math.sin(pitch);
-      const depth = front*Math.cos(pitch);
-      const projection = 1/(1 - .36*depth);
-      const length = Math.hypot(side,vertical)*projection;
-      // Unwrap the angle, so the interpolation never reverses at the right edge.
-      const turn = -Math.atan2(vertical,side) - (i > steps/2 ? tau : 0);
+      const projection = 1/(1 - .36*front);
+      const signedLength = side*projection;
       // The far side is hidden by the lantern room. Near the viewer the
       // foreshortened cone dissolves into a brief soft glow at the lens.
       const behind = clamp(-front*4);
-      const visible = front < 0 ? clamp((Math.abs(side)-.07)/.22) : 1;
-      const offset = 33*behind/Math.max(.18,Math.abs(side));
       const shine = Math.pow(Math.max(0,front),34);
+      const visible = front < 0 ? clamp((Math.abs(side)-.07)/.22) : 1-shine;
+      const offsetX = -33*behind*side/Math.max(.18,Math.abs(side));
       const spread = projection*(1+.42*shine);
       beam.push({
-        transform:'translate('+(-side*offset)+'px,'+(vertical*offset)+'px) rotate('+turn+'rad) scale('+length+','+spread+')',
-        opacity:(.86+.12*front-.28*behind)*visible*(1-.95*shine)
+        transform:'translateX('+offsetX+'px) scale('+signedLength+','+spread+')',
+        opacity:(.86+.12*front-.28*behind)*visible
       });
       bloom.push({
         transform:'translateX('+(-side*17)+'px) scale('+(.78+.24*front+.92*shine)+')',

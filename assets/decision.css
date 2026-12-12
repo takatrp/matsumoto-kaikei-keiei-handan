@@ -561,12 +561,12 @@ body:has(dialog[open]) { overflow:hidden }
   .lantern { width:0; height:0; opacity:0 }
   .seascape.aligned .lantern { opacity:1 }
   .seascape.aligned .tide {
-    display:block; transform:scale(var(--scene-scale)) translate(-1206px,282px);
+    display:block; transform:scale(var(--scene-scale)) translate(-1206px,286.5px);
   }
   .lantern:before,.glass,.beam,.bloom,.lens { position:absolute; pointer-events:none }
   /* Feather a patch of dusk sky over the stationary light in the photograph. */
   .lantern:before {
-    content:""; right:31px; top:-57px; width:1100px; height:183px;
+    content:""; right:31px; top:-52.5px; width:1100px; height:183px;
     clip-path:polygon(0 0,100% 0,100% 41%,98% 44%,98% 100%,0 100%);
     background:radial-gradient(ellipse 76px 55px at 101% 34%,#ffd997ad,transparent),
       linear-gradient(0deg,#799dc53d,transparent 52%,#00449441),
@@ -577,18 +577,18 @@ body:has(dialog[open]) { overflow:hidden }
     mask-composite:intersect;
   }
   .glass {
-    left:-30px; top:-25px; width:60px; height:41px;
+    left:-30px; top:-20.5px; width:60px; height:41px;
     border-radius:50% / 12%; opacity:0;
     background:linear-gradient(90deg,#95461273,#b36f2eac,#84461d75);
   }
   .beam {
     right:0; top:-130px; width:1180px; height:260px;
-    transform-origin:100% 50%; rotate:calc(var(--travel,0) * 1.6deg);
+    transform-origin:100% 50%;
     background:conic-gradient(from 270deg at 104% 50%,
       #fff9dc 0deg, #ffe2a9fa 1deg, #ffb170a3 2.1deg, #ffb88320 4deg, transparent 6deg 354deg,
       #ffb88320 356deg, #ffb170a3 357.9deg, #ffe2a9fa 359deg, #fff9dc);
     mask-image:linear-gradient(90deg,transparent,#0004 34%,#000b 68%,#000 95%);
-    transform:rotate(-3deg); filter:blur(5px);
+    filter:blur(5px);
   }
   .bloom {
     left:-142px; top:-142px; width:284px; height:284px;
