@@ -57,12 +57,11 @@ svg { display:block }
 .menu,.short { display:none }
 .hero { position:relative; display:grid; align-items:center; isolation:isolate; color:white; background:#071e40; overflow:hidden; min-height:clamp(590px,45.5vw,772px) }
 .seascape,.shade,.waves { position:absolute; pointer-events:none; z-index:-1 }
-.seascape { inset:0; height:100%; width:100%; object-position:73% 47% }
+.seascape { inset:0; height:100%; width:100%; object-position:73% 47%; overflow:hidden }
 .seascape img { width:100%; height:100%; object-fit:cover; object-position:inherit }
+.tide,.scene-toggle,.pulse { display:none }
 .shade { inset:0; background:linear-gradient(90deg,rgba(2,21,47,.8) 0,rgba(3,24,51,.61) 29%,rgba(3,24,52,.18) 52%,transparent 78%),linear-gradient(0deg,#02193677,transparent 35%) }
 .waves { width:92%; height:34%; right:-2%; bottom:-3%; fill:none; opacity:.88 }
-.pulse { animation:flow 4.7s cubic-bezier(.4,.25,.6,.8) 1 both }
-@keyframes flow { from{stroke-dashoffset:100} to{stroke-dashoffset:-1380} }
 .hero-text { padding:clamp(62px,5vw,102px) 0 clamp(63px,5.3vw,100px); position:relative }
 .hero-label,.eyebrow { gap:15px; font-weight:600 }
 .hero-label { font-size:clamp(14px,1.06vw,17px); letter-spacing:.18em; color:#f6ffff; margin-bottom:clamp(20px,1.6vw,27px) }
@@ -375,21 +374,21 @@ body:has(dialog[open]) { overflow:hidden }
   .header-cta { height:37px; line-height:1; gap:8px; padding:0 12px; font-size:12px; white-space:nowrap; border-radius:4px }
   .menu i { width:20px }
   .hero { min-height:0; display:block; background:linear-gradient(125deg,#041835,#082e5e 84%) }
-  .seascape { top:auto; bottom:0; height:clamp(310px,89vw,424px); object-position:76% center; mask-image:linear-gradient(transparent,#000 22%) }
-  .shade { background:linear-gradient(180deg,#041b39 0%,#05224a66 36%,transparent 57%,rgba(3,23,50,.05) 70%,rgba(2,17,39,.97) 95%),linear-gradient(90deg,#031831a8 0,#04193266 46%,transparent 78%) }
+  .seascape { top:auto; bottom:clamp(43px,12vw,63px); height:clamp(310px,89vw,424px); object-position:76% center; mask-image:linear-gradient(transparent,#000 22% 90%,transparent) }
+  .shade { background:linear-gradient(180deg,#041b39 0%,#05224a66 36%,transparent 57%,rgba(3,23,50,.03) 77%,rgba(2,17,39,.97) 95%),linear-gradient(90deg,#031831a8 0,#04193240 46%,transparent 78%) }
   .hero-text { padding:43px 0 29px }
   .hero-label { margin-bottom:17px; font-size:12px; letter-spacing:.15em; gap:12px }
   .hero-label:before { width:28px }
   h1 { font-size:clamp(27px,8.95vw,54px); line-height:1.49; letter-spacing:.02em }
   .lead { font-size:clamp(13px,3.55vw,17px); margin-top:17px; line-height:1.95; letter-spacing:.008em; font-weight:500; text-shadow:0 2px 6px #012045 }
-  .hero-links { margin-top:clamp(164px,46vw,230px); gap:clamp(12px,4vw,21px) }
+  .hero-links { margin-top:clamp(195px,54vw,276px); gap:clamp(12px,4vw,21px) }
   .hero-links .btn { font-size:14px; gap:12px; padding:14px 15px; min-height:52px; letter-spacing:.025em }
-  .try { font-size:13px; gap:7px; letter-spacing:0 }
+  .try { font-size:13px; gap:7px; letter-spacing:0; text-shadow:0 1px 5px #001329 }
   .try span { width:26px; height:26px }
   .try .ic { width:14px; height:14px }
   .hero-foot { margin-top:13px; gap:9px; font-size:clamp(10px,2.8vw,13px); letter-spacing:0 }
   .ports { display:none }
-  .waves { height:18%; width:128%; right:-3%; bottom:12%; opacity:.75 }
+  .waves { height:18%; width:128%; right:-3%; bottom:14%; opacity:.75 }
   .topics { width:100% }
   .topic { padding:20px 0 22px; flex-direction:column; gap:9px }
   .topic-label span { font-size:clamp(12px,3.35vw,15px); letter-spacing:.01em }
@@ -460,6 +459,8 @@ body:has(dialog[open]) { overflow:hidden }
   .credit span+span { margin-top:6px; font-size:9px }
 }
 @media(max-width:380px) {
+  .hero-label { font-size:clamp(10px,3.15vw,12px); gap:8px; letter-spacing:.08em }
+  .hero-label:before { width:clamp(12px,calc(30vw - 84px),28px) }
   .hero-links { gap:13px }
   .hero-links .btn { gap:8px; font-size:13px; padding-inline:12px }
   .hero-foot { font-size:10px }
@@ -552,31 +553,67 @@ body:has(dialog[open]) { overflow:hidden }
   .seascape {
     transform:translate3d(0,calc(var(--travel,0) * 13%),0) scale(calc(1 + var(--travel,0) * .042));
   }
-  .lantern {
+  /* Use the same source coordinates as the photo for the beam and reflections. */
+  .lantern,.tide {
     position:absolute; top:var(--lamp-y); left:var(--lamp-x);
-    display:block; width:0; height:0; opacity:0;
+    transform-origin:0 0; transform:scale(var(--scene-scale,1));
   }
+  .lantern { width:0; height:0; opacity:0 }
   .seascape.aligned .lantern { opacity:1 }
-  .lantern:before,.lantern:after { content:""; position:absolute; pointer-events:none }
+  .seascape.aligned .tide {
+    display:block; transform:scale(var(--scene-scale)) translate(-1206px,282px);
+  }
+  .lantern:before,.lantern:after { content:""; position:absolute }
+  /* Feather a patch of dusk sky over the stationary light in the photograph. */
   .lantern:before {
-    right:0; top:0; width:clamp(235px,54vw,1050px); aspect-ratio:4;
-    background:conic-gradient(from 270deg at right center,
-      #ffecbea8 0deg, #ffe2ab32 2deg, transparent 4deg 356deg, #ffe7be2e 358deg, #ffecbea8);
-    mask-image:linear-gradient(90deg,transparent,#000 92%);
-    transform-origin:right center;
-    transform:translateY(-50%) rotate(calc(-2.5deg + var(--travel,0) * 6deg));
-    opacity:calc(.42 + var(--travel,0) * .55);
+    right:30px; top:-57px; width:1100px; height:183px;
+    clip-path:polygon(0 0,100% 0,100% 41%,98% 44%,98% 100%,0 100%);
+    background:linear-gradient(0deg,#799dc53d,transparent 52%,#00449441),
+      linear-gradient(90deg,#03357b,#07448b 32%,#09539f 56%,#105fa9 68%,#1f77b9 80%,#318ac5 89%,#528fc2 96%,#80a4bf);
+    mask-image:linear-gradient(transparent,#000 30% 54%,transparent),
+      linear-gradient(90deg,transparent,#000 52% 97.5%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-composite:intersect;
+  }
+  .beam {
+    position:absolute; right:0; top:-130px; width:1180px; height:260px;
+    transform-origin:100% 50%; rotate:calc(var(--travel,0) * 2.8deg);
+    background:conic-gradient(from 270deg at 103% 50%,
+      #fff8d3 0deg, #ffdfa5fa 1.04deg, #ffa9699b 2.1deg, #ffb88320 4deg, transparent 6deg 354deg,
+      #ffb88320 356deg, #ffa9699b 357.9deg, #ffdfa5fa 358.96deg, #fff8d3);
+    mask-image:linear-gradient(90deg,transparent,#0004 34%,#000a 68%,#000 92%);
+    filter:blur(5px);
+    animation:sweep 8.8s ease-in-out -1.7s infinite;
   }
   .lantern:after {
-    width:clamp(84px,10vw,215px); aspect-ratio:1; transform:translate(-50%,-50%);
-    background:radial-gradient(closest-side,#fff8cc99,#ffd77b47 35%,transparent);
-    animation:light-on 2.4s ease-out both;
+    left:-114px; top:-114px; width:228px; height:228px;
+    background:radial-gradient(closest-side,#ffffe9ee,#fff0ae9c 15%,#ffcc6035 37%,transparent);
+    animation:lamp-glow 8.8s ease-in-out -1.7s infinite;
   }
   .waves {
     transform-origin:70% 50%;
     transform:translate3d(calc(var(--travel,0) * 3%),calc(var(--travel,0) * -22%),0)
       rotate(calc(var(--travel,0) * -2.5deg));
   }
+  .swell,.threads { transform-origin:60% 58% }
+  .swell { animation:swell 6.7s ease-in-out -2s infinite }
+  .threads { animation:undertow 5.1s ease-in-out -1s infinite }
+  .pulse { display:block; animation:flow 6.4s linear infinite }
+  .beam,.lantern:after,.swell,.threads,.pulse { animation-play-state:var(--scene-play,paused) }
+  .scene-toggle {
+    position:absolute; bottom:calc(6% - 17px); right:calc(5% - 5px);
+    display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+    color:white; background:transparent;
+  }
+  .scene-toggle svg {
+    width:32px; height:32px; border-radius:50%; padding:8px; fill:currentColor;
+    background:#061e3d5c; border:1px solid #ffffff80;
+    transition:background .2s, border-color .2s;
+  }
+  .scene-toggle:is(:hover,:focus-visible) svg { background:#072a4dca; border-color:white }
+  .scene-toggle .play,.scene-toggle.paused .pause { display:none }
+  .scene-toggle.paused .play { display:block }
+  .hero:has(.scene-toggle:not([hidden])) .ports { right:calc(5% + 50px) }
   .halo {
     transform:translate(-50%,-50%) rotate(var(--orbit,0deg));
   }
@@ -615,11 +652,25 @@ body:has(dialog[open]) { overflow:hidden }
   }
   @keyframes draw-in { from { transform:scaleX(0) } to { transform:scaleX(1) } }
   @keyframes sweep-in { from { --arc:0% } to { --arc:63.3% } }
-  @keyframes light-on {
-    0% { opacity:0; transform:translate(-50%,-50%) scale(.7) }
-    40% { opacity:1; transform:translate(-50%,-50%) scale(1.15) }
-    100% { opacity:.64; transform:translate(-50%,-50%) scale(1) }
+  @keyframes sweep {
+    0%,100% { opacity:.76; transform:rotate(2.4deg) scale(.83,.84) }
+    50% { opacity:1; transform:rotate(-10deg) scale(1.04,1.16) }
   }
+  @keyframes lamp-glow {
+    0%,100% { opacity:.55; transform:scale(.78) }
+    24% { opacity:.92; transform:scale(1.1) }
+    50% { opacity:.65; transform:scale(.98) }
+    76% { opacity:1; transform:scale(1.2) }
+  }
+  @keyframes swell {
+    0%,100% { transform:translate(-15px,6px) skewY(-.7deg) }
+    50% { transform:translate(17px,-8px) skewY(.7deg) }
+  }
+  @keyframes undertow {
+    0%,100% { transform:translate(16px,-5px) scaleY(1.14) }
+    50% { transform:translate(-12px,4px) scaleY(.81) }
+  }
+  @keyframes flow { from{stroke-dashoffset:65} to{stroke-dashoffset:-1418} }
   @keyframes portrait-in {
     from { opacity:.28; transform:scale(1.066) }
     to { opacity:1; transform:none }
@@ -632,6 +683,7 @@ body:has(dialog[open]) { overflow:hidden }
 @media screen and (max-width:650px) and (prefers-reduced-motion:no-preference) {
   .seascape { transform:translate3d(0,calc(var(--travel,0) * 5%),0) scale(calc(1 + var(--travel,0) * .025)) }
   .waves { transform:translate3d(0,calc(var(--travel,0) * -13%),0) }
-  .lantern:before { width:80vw }
+  .scene-toggle { top:32px; bottom:auto; right:calc(6% - 6px) }
+  .scene-toggle svg { width:28px; height:28px; padding:7px }
   .hero-links,.hero-foot { animation-delay:.12s }
 }

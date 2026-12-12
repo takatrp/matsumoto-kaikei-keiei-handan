@@ -172,7 +172,8 @@
     <section class="hero" aria-labelledby="promise">
       <div class="seascape" aria-hidden="true">
         <img src="assets/beacon.webp" alt="" width="1921" height="819" fetchpriority="high">
-        <span class="lantern"></span>
+        <span class="lantern"><span class="beam"></span></span>
+        <canvas class="tide" width="1200" height="284"></canvas>
       </div>
       <div class="shade"></div>
       <svg class="waves" viewBox="0 0 1300 220" preserveAspectRatio="none" aria-hidden="true">
@@ -180,9 +181,11 @@
           <linearGradient id="current"><stop stop-color="#00a6ea" stop-opacity="0"/><stop offset=".27" stop-color="#56ddff" stop-opacity=".48"/><stop offset=".72" stop-color="#63ebff"/><stop offset="1" stop-color="#47acff" stop-opacity=".25"/></linearGradient>
           <path id="signal" d="M0 189C439 235 502 67 779 108S1142 162 1330 23"/>
         </defs>
-        <g class="threads"></g>
-        <use href="#signal" stroke="url(#current)" stroke-opacity=".8"/>
-        <use href="#signal" class="pulse" stroke="url(#current)" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="3 1480"/>
+        <g class="swell">
+          <g class="threads"></g>
+          <use href="#signal" stroke="url(#current)" stroke-opacity=".8"/>
+          <use href="#signal" class="pulse" stroke="url(#current)" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="3 1480"/>
+        </g>
       </svg>
       <div class="wrap hero-text">
         <p class="hero-label">境港・神戸　松本会計の経営判断支援</p>
@@ -195,6 +198,12 @@
         <p class="hero-foot">顧問契約の初回面談は無料<span></span>オンライン・来所対応</p>
       </div>
       <div class="ports" aria-hidden="true" lang="en">SAKAIMINATO <i></i> KOBE</div>
+      <button type="button" class="scene-toggle" aria-label="灯台と海のアニメーションを一時停止" hidden>
+        <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path class="pause" d="M4.5 3h3v12h-3zm6 0h3v12h-3z"/>
+          <path class="play" d="M5 2.5v13L15 9z"/>
+        </svg>
+      </button>
     </section>
 
     <section class="simulation" id="sale-kit-value" aria-label="経営判断の試算体験">

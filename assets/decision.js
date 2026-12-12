@@ -257,7 +257,7 @@
     const w = sea.clientWidth, h = sea.clientHeight;
     const width = Number(photo.getAttribute("width")), height = Number(photo.getAttribute("height"));
     const s = Math.max(w / width, h / height);
-    return [(w - width*s)*x + 1486*s, (h - height*s)*y + 253*s];
+    return [(w - width*s)*x + 1486*s, (h - height*s)*y + 253*s, s];
   }
 
   function paint() {
@@ -287,6 +287,7 @@
     if (lamp && lamp.every(Number.isFinite)) {
       sea.style.setProperty('--lamp-x',lamp[0]+'px');
       sea.style.setProperty('--lamp-y',lamp[1]+'px');
+      sea.style.setProperty('--scene-scale',String(lamp[2]));
       sea.classList.add('aligned');
     }
     progress.style.setProperty('--read',String(clamp(window.scrollY / Math.max(distance,1))));
@@ -346,4 +347,104 @@
     layout.observe(sea);
   }
   watchEntrances();
+
+  // The harbour is drawn in source coordinates, starting at (280, 535).
+  // A few hundred moving highlights follow short waves and the longer swell.
+  // Nothing samples or distorts the photograph, horizon, tower or rocks.
+  function makeTide(surface) {
+    const ctx = surface.getContext('2d');
+    if (!ctx) return null;
+    const {width, height} = surface;
+    const shore = new Path2D('M0 0 H1152 L1150 25 H1096 V41 L1060 57 L1031 88 L994 104 L953 117 L916 147 L885 162 L953 173 L1070 197 L1122 220 L1200 234 V284 H0 Z');
+    ctx.clip(shore);
+    const strokes = ['#abdeff','#001738','#ffcc85','#fff6cf','#052049'].map(color=>{
+      const strip = document.createElement('canvas');
+      strip.width = 64;
+      strip.height = 8;
+      const brush = strip.getContext('2d');
+      brush.scale(32,4);
+      const tint = brush.createRadialGradient(1,1,0,1,1,1);
+      tint.addColorStop(0,color);
+      tint.addColorStop(.38,color+'cf');
+      tint.addColorStop(1,color+'00');
+      brush.fillStyle = tint;
+      brush.fillRect(0,0,2,2);
+      return strip;
+    });
+    const waves = Array.from({length:830},(_,i)=>{
+      const warm = i < 425;
+      const depth = Math.random();
+      const y = height * depth * (.24 + .76*depth);
+      const x = warm
+        ? 900 - 36*depth + (Math.random()-Math.random()) * (55 + 134*depth)
+        : Math.random() * width;
+      const ink = warm ? 2 + (i % 3) : i % 2;
+      const size = (warm ? .48 : .35) + depth * depth;
+      return {x, y, ink, size, start:Math.random()*Math.PI*2,
+        length:(warm ? 4+Math.random()*50 : 18+Math.random()*111)*size,
+        thickness:(1.8+Math.random()*5.8)*size,
+        strength:(warm ? .96 : .43)*Math.min(1, y/17, x/110),
+        speed:1.5 + Math.random()*2.6};
+    });
+    return seconds=>{
+      ctx.clearRect(0,0,width,height);
+      for (const w of waves) {
+        const swell = Math.sin(w.y*.09 - seconds*1.82 + w.x*.016);
+        const phase = w.start + seconds*w.speed + .75*swell;
+        const crest = .5 + .5*Math.sin(phase);
+        const alpha = w.strength * crest * crest * (w.ink===4 ? .72 : 1);
+        if (alpha < .025) continue;
+        const length = w.length * (.51 + .62*crest);
+        const x = w.x + w.size*(7.5*Math.cos(phase*.55) + 10*swell);
+        const y = w.y + w.size*(4.5*swell - 1.7*Math.cos(phase));
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(strokes[w.ink],x-length/2,y,length,w.thickness);
+      }
+    };
+  }
+
+  // One switch controls the CSS light, the SVG lines and the reflection clock.
+  const toggle = $('.scene-toggle');
+  let onScreen = !('IntersectionObserver' in window);
+  let paused = false, running = false, tideFrame = 0, previousTime = 0, seconds = 0;
+  let drawTide;
+  function advanceTide(now) {
+    if (!running) return;
+    const elapsed = now - previousTime;
+    if (!previousTime || elapsed >= 1000/30 - 1) {
+      if (previousTime) seconds += Math.min(elapsed,100)/1000;
+      previousTime = now;
+      drawTide(seconds);
+    }
+    tideFrame = requestAnimationFrame(advanceTide);
+  }
+  function updateHarbour() {
+    toggle.hidden = !motion.matches;
+    const next = motion.matches && onScreen && !document.hidden && !paused;
+    if (next === running) return;
+    running = next;
+    hero.style.setProperty('--scene-play',running ? 'running' : 'paused');
+    cancelAnimationFrame(tideFrame);
+    if (running) {
+      previousTime = 0;
+      if (!drawTide) drawTide = makeTide($('.tide',sea));
+      if (drawTide) tideFrame = requestAnimationFrame(advanceTide);
+    }
+  }
+  toggle.addEventListener('click',()=>{
+    paused = !paused;
+    toggle.classList.toggle('paused',paused);
+    toggle.setAttribute('aria-label',paused ? '灯台と海のアニメーションを再生' : '灯台と海のアニメーションを一時停止');
+    updateHarbour();
+  });
+  if ('IntersectionObserver' in window) {
+    const horizon = new IntersectionObserver(entries=>{
+      onScreen = entries[entries.length - 1].isIntersecting;
+      updateHarbour();
+    });
+    horizon.observe(hero);
+  }
+  document.addEventListener('visibilitychange',updateHarbour);
+  motion.addEventListener('change',updateHarbour);
+  updateHarbour();
 })();
