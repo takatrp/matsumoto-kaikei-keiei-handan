@@ -403,11 +403,54 @@
     };
   }
 
-  // One switch controls the CSS light, the SVG lines and the reflection clock.
+  // A horizontal turn viewed in perspective. Project the direction of the
+  // light onto the photograph, then let the compositor interpolate the poses.
+  function revolvingLight() {
+    const beam = [], bloom = [], lens = [], glass = [];
+    const duration = 10000;
+    const steps = 180, tau = 2*Math.PI;
+    const pitch = 6.4*Math.PI/180;
+    for (let i = 0; i <= steps; i++) {
+      const azimuth = tau*i/steps;
+      const side = Math.cos(azimuth);
+      const front = Math.sin(azimuth);
+      const vertical = front*Math.sin(pitch);
+      const depth = front*Math.cos(pitch);
+      const projection = 1/(1 - .36*depth);
+      const length = Math.hypot(side,vertical)*projection;
+      // Unwrap the angle, so the interpolation never reverses at the right edge.
+      const turn = -Math.atan2(vertical,side) - (i > steps/2 ? tau : 0);
+      // The far side is hidden by the lantern room. Near the viewer the
+      // foreshortened cone dissolves into a brief soft glow at the lens.
+      const behind = clamp(-front*4);
+      const visible = front < 0 ? clamp((Math.abs(side)-.07)/.22) : 1;
+      const offset = 33*behind/Math.max(.18,Math.abs(side));
+      const shine = Math.pow(Math.max(0,front),34);
+      const spread = projection*(1+.42*shine);
+      beam.push({
+        transform:'translate('+(-side*offset)+'px,'+(vertical*offset)+'px) rotate('+turn+'rad) scale('+length+','+spread+')',
+        opacity:(.86+.12*front-.28*behind)*visible*(1-.95*shine)
+      });
+      bloom.push({
+        transform:'translateX('+(-side*17)+'px) scale('+(.78+.24*front+.92*shine)+')',
+        opacity:.48+.23*front+.29*shine
+      });
+      lens.push({
+        transform:'translateX('+(-side*27)+'px) scale('+(.63+.37*shine)+')',
+        opacity:shine*.94
+      });
+      glass.push({opacity:.8*clamp(-front)});
+    }
+    const timing = {duration,delay:-640,iterations:Infinity,easing:'linear'};
+    return Object.entries({beam,bloom,lens,glass}).map(([name,frames])=>
+      $('.'+name,sea).animate(frames,timing));
+  }
+
+  // Pause the light layers, the SVG lines and the reflection clock together.
   const toggle = $('.scene-toggle');
   let onScreen = !('IntersectionObserver' in window);
   let paused = false, running = false, tideFrame = 0, previousTime = 0, seconds = 0;
-  let drawTide;
+  let drawTide, lights = [];
   function advanceTide(now) {
     if (!running) return;
     const elapsed = now - previousTime;
@@ -420,10 +463,16 @@
   }
   function updateHarbour() {
     toggle.hidden = !motion.matches;
+    if (!motion.matches && lights.length) {
+      for (const layer of lights) layer.cancel();
+      lights = [];
+    }
     const next = motion.matches && onScreen && !document.hidden && !paused;
     if (next === running) return;
     running = next;
     hero.style.setProperty('--scene-play',running ? 'running' : 'paused');
+    if (running && !lights.length && typeof sea.animate === 'function') lights = revolvingLight();
+    for (const layer of lights) running ? layer.play() : layer.pause();
     cancelAnimationFrame(tideFrame);
     if (running) {
       previousTime = 0;

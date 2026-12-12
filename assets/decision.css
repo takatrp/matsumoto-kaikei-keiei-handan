@@ -563,32 +563,42 @@ body:has(dialog[open]) { overflow:hidden }
   .seascape.aligned .tide {
     display:block; transform:scale(var(--scene-scale)) translate(-1206px,282px);
   }
-  .lantern:before,.lantern:after { content:""; position:absolute }
+  .lantern:before,.glass,.beam,.bloom,.lens { position:absolute; pointer-events:none }
   /* Feather a patch of dusk sky over the stationary light in the photograph. */
   .lantern:before {
-    right:30px; top:-57px; width:1100px; height:183px;
+    content:""; right:31px; top:-57px; width:1100px; height:183px;
     clip-path:polygon(0 0,100% 0,100% 41%,98% 44%,98% 100%,0 100%);
-    background:linear-gradient(0deg,#799dc53d,transparent 52%,#00449441),
-      linear-gradient(90deg,#03357b,#07448b 32%,#09539f 56%,#105fa9 68%,#1f77b9 80%,#318ac5 89%,#528fc2 96%,#80a4bf);
+    background:radial-gradient(ellipse 76px 55px at 101% 34%,#ffd997ad,transparent),
+      linear-gradient(0deg,#799dc53d,transparent 52%,#00449441),
+      linear-gradient(90deg,#03357b,#07448b 32%,#09539f 56%,#105fa9 68%,#1f77b9 80%,#318ac5 89%,#6f9cc4);
     mask-image:linear-gradient(transparent,#000 30% 54%,transparent),
-      linear-gradient(90deg,transparent,#000 52% 97.5%,transparent);
+      linear-gradient(90deg,transparent,#000 52% 99.6%,transparent);
     -webkit-mask-composite:source-in;
     mask-composite:intersect;
   }
-  .beam {
-    position:absolute; right:0; top:-130px; width:1180px; height:260px;
-    transform-origin:100% 50%; rotate:calc(var(--travel,0) * 2.8deg);
-    background:conic-gradient(from 270deg at 103% 50%,
-      #fff8d3 0deg, #ffdfa5fa 1.04deg, #ffa9699b 2.1deg, #ffb88320 4deg, transparent 6deg 354deg,
-      #ffb88320 356deg, #ffa9699b 357.9deg, #ffdfa5fa 358.96deg, #fff8d3);
-    mask-image:linear-gradient(90deg,transparent,#0004 34%,#000a 68%,#000 92%);
-    filter:blur(5px);
-    animation:sweep 8.8s ease-in-out -1.7s infinite;
+  .glass {
+    left:-30px; top:-25px; width:60px; height:41px;
+    border-radius:50% / 12%; opacity:0;
+    background:linear-gradient(90deg,#95461273,#b36f2eac,#84461d75);
   }
-  .lantern:after {
-    left:-114px; top:-114px; width:228px; height:228px;
-    background:radial-gradient(closest-side,#ffffe9ee,#fff0ae9c 15%,#ffcc6035 37%,transparent);
-    animation:lamp-glow 8.8s ease-in-out -1.7s infinite;
+  .beam {
+    right:0; top:-130px; width:1180px; height:260px;
+    transform-origin:100% 50%; rotate:calc(var(--travel,0) * 1.6deg);
+    background:conic-gradient(from 270deg at 104% 50%,
+      #fff9dc 0deg, #ffe2a9fa 1deg, #ffb170a3 2.1deg, #ffb88320 4deg, transparent 6deg 354deg,
+      #ffb88320 356deg, #ffb170a3 357.9deg, #ffe2a9fa 359deg, #fff9dc);
+    mask-image:linear-gradient(90deg,transparent,#0004 34%,#000b 68%,#000 95%);
+    transform:rotate(-3deg); filter:blur(5px);
+  }
+  .bloom {
+    left:-142px; top:-142px; width:284px; height:284px;
+    background:radial-gradient(closest-side,#fffff6 1%,#fffacae8 8%,#ffd27291 20%,#ffb7592b 44%,transparent);
+    opacity:.48;
+  }
+  .lens {
+    left:-270px; top:-100px; width:540px; height:200px; opacity:0;
+    background:radial-gradient(ellipse 48% 2.5%,#fffdecdf,#ffe7a94d 33%,transparent),
+      radial-gradient(ellipse 18% 48%,#fffffe 5%,#fff8bcaf 25%,#ffc57233 56%,transparent);
   }
   .waves {
     transform-origin:70% 50%;
@@ -599,7 +609,7 @@ body:has(dialog[open]) { overflow:hidden }
   .swell { animation:swell 6.7s ease-in-out -2s infinite }
   .threads { animation:undertow 5.1s ease-in-out -1s infinite }
   .pulse { display:block; animation:flow 6.4s linear infinite }
-  .beam,.lantern:after,.swell,.threads,.pulse { animation-play-state:var(--scene-play,paused) }
+  .swell,.threads,.pulse { animation-play-state:var(--scene-play,paused) }
   .scene-toggle {
     position:absolute; bottom:calc(6% - 17px); right:calc(5% - 5px);
     display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
@@ -652,16 +662,6 @@ body:has(dialog[open]) { overflow:hidden }
   }
   @keyframes draw-in { from { transform:scaleX(0) } to { transform:scaleX(1) } }
   @keyframes sweep-in { from { --arc:0% } to { --arc:63.3% } }
-  @keyframes sweep {
-    0%,100% { opacity:.76; transform:rotate(2.4deg) scale(.83,.84) }
-    50% { opacity:1; transform:rotate(-10deg) scale(1.04,1.16) }
-  }
-  @keyframes lamp-glow {
-    0%,100% { opacity:.55; transform:scale(.78) }
-    24% { opacity:.92; transform:scale(1.1) }
-    50% { opacity:.65; transform:scale(.98) }
-    76% { opacity:1; transform:scale(1.2) }
-  }
   @keyframes swell {
     0%,100% { transform:translate(-15px,6px) skewY(-.7deg) }
     50% { transform:translate(17px,-8px) skewY(.7deg) }
