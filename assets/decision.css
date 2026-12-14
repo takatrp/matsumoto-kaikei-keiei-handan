@@ -149,6 +149,7 @@ details[open]>summary>.ic { transform:rotate(45deg) }
 .section { padding-block:clamp(84px,7.7vw,135px) }
 .service .cols { grid-template-columns:.95fr 1.05fr }
 .story>p:not(.eyebrow),.toolstory>p:not(.eyebrow),.contact h2~p { margin-top:20px; color:var(--body); font-size:clamp(15px,1.12vw,17px); line-height:2; letter-spacing:.018em }
+.story .approach-line strong { font-size:1.13em; color:var(--teal) }
 .story>.more { margin-top:20px; border-bottom:1px solid #09969b; padding-bottom:3px; gap:24px }
 .portrait { position:relative }
 .portrait picture { display:block; overflow:hidden }
