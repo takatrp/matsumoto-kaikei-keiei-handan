@@ -770,8 +770,9 @@ body:has(dialog[open]) { overflow:hidden }
 .bakery-window { aspect-ratio:320 / 135; overflow:hidden }
 .bakery-window canvas,.bakery-window img { width:100%; height:100%; display:block; object-fit:cover }
 .bakery-window canvas { image-rendering:pixelated }
-.bakery-modes { display:grid; grid-template-columns:1fr 1fr; padding:22px 0 24px; margin:0; list-style:none }
+.bakery-modes { display:grid; align-items:start; grid-template-columns:1fr 1fr; padding:22px 0 24px; margin:0; list-style:none }
 .bakery-modes li { display:grid; grid-template-columns:auto auto; justify-content:center; align-items:center; column-gap:clamp(10px,1.2vw,20px); line-height:1.6; color:#c8d8e9; font-size:clamp(14px,1vw,16px) }
+.bakery-modes li:first-child>span:last-child { word-break:keep-all; overflow-wrap:anywhere }
 .bakery-modes li+li { border-left:1px solid #7da4c74a }
 .bakery-modes li>span:first-child { grid-row:1/3; color:#ffd58c; font:600 clamp(20px,1.8vw,27px)/1 var(--latin) }
 .bakery-modes li+li>span:first-child { color:var(--aqua) }
