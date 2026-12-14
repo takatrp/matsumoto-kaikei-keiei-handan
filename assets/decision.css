@@ -71,6 +71,7 @@ h1 { font-size:clamp(54px,4.78vw,82px); line-height:1.36; letter-spacing:.045em;
 h1 > span { display:block }
 .stop { color:var(--aqua) }
 .lead { margin-top:clamp(20px,1.8vw,31px); font-size:clamp(16px,1.22vw,21px); font-weight:500; line-height:1.94; letter-spacing:.06em; color:#f5f9ff }
+.lead>span { display:inline-block }
 .hero-links { margin-top:clamp(28px,2.5vw,45px); gap:36px }
 .try { white-space:nowrap; gap:12px; letter-spacing:.04em; font-size:15px; font-weight:600; padding:6px 0 }
 .try span { width:34px; height:34px; display:grid; place-items:center; border:1px solid #ffffffad; border-radius:50% }
@@ -216,6 +217,11 @@ details[open]>summary>.ic { transform:rotate(45deg) }
 .toolbox .eyebrow,.contact .eyebrow,.em { color:var(--aqua) }
 .toolbox .eyebrow:before,.contact .eyebrow:before { background:var(--aqua) }
 .toolstory>p:not(.eyebrow),.contact h2~p { color:#e0ecf5 }
+.toolstory h2 { text-wrap:balance }
+@media (min-width:801px) {
+  .toolstory { container-type:inline-size }
+  .toolstory h2 { font-size:min(2.8vw,40px); font-size:min(7.2cqi,42px) }
+}
 .em { font-size:1.5em; letter-spacing:-.05em; margin-right:.15em; font-weight:400; line-height:1 }
 .links { align-items:flex-start; flex-wrap:wrap; column-gap:24px; margin-top:30px }
 .links .btn { margin-right:30%; margin-bottom:12px }
@@ -257,11 +263,12 @@ body:has(dialog[open]) { overflow:hidden }
 .record span:last-child { font-size:12px; text-align:right; font-weight:500; color:var(--muted) }
 .rail { height:8px }
 .profit-chart { gap:clamp(20px,2vw,40px); justify-content:flex-start }
-.donut { flex:none; width:34%; aspect-ratio:1; border-radius:50%; background:conic-gradient(#006b84,#00b6ac var(--arc,63.3%),#e0ecef var(--arc,63.3%)); display:grid; place-items:center }
+.donut { flex:none; width:34%; aspect-ratio:1; border-radius:50%; background:conic-gradient(#006b84,#00b6ac var(--arc),#e0ecef var(--arc)); display:grid; place-items:center }
 .donut:before { content:""; width:79%; aspect-ratio:1; border-radius:50%; background:white }
 .rate { display:grid; align-content:center; line-height:1.85; font-size:15px; font-weight:600 }
 .rate strong { font-size:clamp(51px,4.8vw,78px); font-weight:400; line-height:1.1; color:var(--marine); letter-spacing:-.05em; margin-bottom:10px }
 .rate strong small { font-size:.5em; margin-left:5px; color:inherit }
+.rate>small { word-break:keep-all; overflow-wrap:anywhere }
 .rate>small,.records .note { font-size:13px; color:var(--muted); line-height:1.85; font-weight:500 }
 .records .more { margin-top:16px }
 .integrations { border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); margin-top:52px }
@@ -575,6 +582,7 @@ body:has(dialog[open]) { overflow:hidden }
  .inputs h2 { letter-spacing:0 }
 }
 @media(max-width:355px) {
+  .profit-chart { gap:12px }
   .hero-links .try span { display:none }
   .hero-links .try { text-decoration:underline; text-underline-offset:5px; }
   .hero-foot { font-size:10px }
@@ -586,7 +594,7 @@ body:has(dialog[open]) { overflow:hidden }
 @property --arc {
   syntax:"<percentage>";
   inherits:false;
-  initial-value:63.3%;
+  initial-value:0%;
 }
 .nav a[aria-current="location"] { color:var(--teal) }
 @media(min-width:1031px) {
@@ -711,7 +719,7 @@ body:has(dialog[open]) { overflow:hidden }
     to { opacity:1; transform:none }
   }
   @keyframes draw-in { from { transform:scaleX(0) } to { transform:scaleX(1) } }
-  @keyframes sweep-in { from { --arc:0% } to { --arc:63.3% } }
+  @keyframes sweep-in { from { --arc:0% } }
   @keyframes swell {
     0%,100% { transform:translate(-15px,6px) skewY(-.7deg) }
     50% { transform:translate(17px,-8px) skewY(.7deg) }
