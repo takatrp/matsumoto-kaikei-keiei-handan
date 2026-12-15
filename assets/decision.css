@@ -155,6 +155,44 @@ details[open]>summary>.ic { transform:rotate(45deg) }
 .legend span:before { display:inline-block; content:""; background:var(--teal); width:8px; height:8px; margin-right:6px; border-radius:1px }
 .legend span+span:before { background:#c4dce4 }
 .assumptions { font-size:12px; margin-top:9px; color:var(--muted) }
+.hourly {
+  margin-top:13px; padding:11px 18px 13px;
+  background:#e1f2f2; border-left:3px solid #00858a; border-radius:0 5px 5px 0;
+}
+.hourly-line { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:15px; font-weight:700 }
+.hourly output { color:var(--marine); font-size:14px; white-space:nowrap }
+.hourly strong,.savings-values strong { font-family:var(--latin); font-variant-numeric:tabular-nums; margin-right:5px }
+.hourly strong { font-size:25px; line-height:1.4 }
+.hourly p,.saving-note { color:var(--body); font-size:13px; line-height:1.75; text-wrap:pretty }
+.hourly p { margin-top:4px; text-wrap:balance }
+#case-auto .warning { margin-top:8px; padding:8px 12px }
+#case-auto .total { margin:6px 0 }
+#case-auto .amount,.monthly-saving strong { font-size:clamp(42px,4vw,58px); font-weight:500; letter-spacing:-.035em }
+#case-auto .chart { margin:15px 0 6px; height:11px }
+.labor-savings { border-top:1px solid var(--rule); margin-top:16px; padding-top:17px }
+.savings-values { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px 12px; align-items:center; margin:7px 0 }
+.monthly-saving { color:var(--marine); font-weight:700; font-size:20px; line-height:1.2; white-space:nowrap }
+.yearly-saving { color:var(--body); font-size:13px; font-weight:600; line-height:1.5; padding-left:16px; border-left:1px solid var(--rule) }
+.yearly-saving span { color:var(--ink); display:block; font-size:14px; white-space:nowrap }
+.yearly-saving strong { font-size:22px; letter-spacing:-.02em }
+.saving-note { margin-top:10px }
+.auto-details summary { color:var(--teal); font-size:13px; gap:6px; min-height:38px; margin-top:3px; width:fit-content }
+.auto-details .assumptions { margin:0 0 12px; font-size:13px; text-wrap:pretty }
+#case-auto .discussion { margin-top:6px; padding-top:14px }
+@media(max-width:650px) {
+  .hourly { padding:9px 12px 11px; margin-top:10px }
+  .hourly-line { font-size:14px }
+  .hourly strong { font-size:22px }
+  #case-auto .control { margin-top:15px }
+  .monthly-saving { font-size:17px }
+  .yearly-saving { padding-left:10px }
+  .yearly-saving strong { font-size:19px }
+}
+@media(max-width:480px), (min-width:801px) and (max-width:980px) {
+  .savings-values { flex-direction:column; align-items:flex-start; gap:5px; margin-bottom:5px }
+  .yearly-saving { display:flex; align-items:baseline; gap:9px; padding-left:0; border:none; font-size:14px }
+  .yearly-saving strong { font-size:19px }
+}
 .discussion { margin:19px 0 14px; padding-top:18px; border-top:1px solid var(--rule) }
 .discussion h3 { font-size:14px; color:var(--ink); margin-bottom:5px }
 .more { display:inline-flex; line-height:1.65; min-height:37px; font-size:14px; font-weight:600; gap:10px; color:var(--teal); letter-spacing:.02em }

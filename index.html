@@ -237,11 +237,11 @@
       <svg class="topic-ic" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 6h18l20 20a3 3 0 0 1 0 4L30 43a3 3 0 0 1-4 0L5 22V6Z"/><circle cx="14" cy="14" r="3"/><path class="accent" d="m20 21 3.5 3.5L29 19m-5.5 5.5L18 30m1-5 5 5m-7-3 5 5"/></svg>
       <span class="topic-label"><span>価格改定</span><strong>値上げで販売数が減ったら？</strong></span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><a href="#case-auto" id="topic-auto" class="topic" data-case="auto" data-cta="scenario-auto">
       <svg class="topic-ic" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="23" cy="24" r="17"/><path d="M23 13v11l8 4"/><path class="accent" d="M35 5l.1 9 9-.1M35 14a16 16 0 0 0-12-7M13 42v-9H4m9 0a15 15 0 0 0 11 8"/></svg>
-      <span class="topic-label"><span>経理の自動化</span><strong>月に何時間短縮できる？</strong></span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a></nav>
+      <span class="topic-label"><span>経理の自動化</span><strong>短縮した時間を金額にすると？</strong></span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a></nav>
       <div id="approach" class="demo">
         <div class="wrap demo-inner">
           <div class="sim-heading"><p class="eyebrow" lang="en">Simulation</p><span>3つのケースで試算する</span></div>
-          <p class="case-lead sim-intro"><span>人を雇うときに必要な売上、</span><span>値上げ後も利益を保てる販売数、</span><span>経理で短縮できる時間が分かります。</span></p>
+          <p class="case-lead sim-intro"><span>人を雇うときに必要な売上、</span><span>値上げ後も利益を保てる販売数、</span><span>経理の自動化による効果が分かります。</span></p>
           <noscript><p>条件を変えて試算するには、JavaScriptを有効にしてください。下記は初期値での計算例です。</p>
           <style>.topics,.mobile-options,.reset,.chart,.legend,.gallery-controls,.enlarge span,.menu,.waves{display:none!important}</style></noscript>
           
@@ -326,7 +326,21 @@
       <article class="case" id="case-auto" aria-labelledby="h-auto" data-mode="auto" hidden>
         <div class="inputs">
           <h2 id="h-auto">経理を自動化すると、<br>月に何時間短縮できる？</h2>
-          <p class="case-lead">自動化で仕訳1行あたりの入力時間を2分短縮できると仮定します。</p>
+          <p class="case-lead"><span class="keep-term">仕訳1行につき2分の短縮を見込み、</span><span class="keep-term">空いた時間を人件費に換算します。</span></p>
+          <div class="control">
+            <div class="field"><label for="n-salary">入力担当者の年収</label>
+              <span class="input"><input id="n-salary" type="number" min="0" max="2000" step="1" inputmode="numeric" value="478" autocomplete="off" aria-label="入力担当者の年収（万円）" aria-describedby="hourly-note"><span>万円</span></span>
+            </div>
+            <input id="r-salary" type="range" min="0" max="2000" step="1" value="478" aria-label="入力担当者の年収（万円）を調整" aria-describedby="hourly-note">
+            <div class="limits" aria-hidden="true"><span>0万円</span><span>2,000万円</span></div>
+          </div>
+          <div class="hourly">
+            <div class="hourly-line">
+              <label for="hourly-cost">時間単価</label>
+              <output id="hourly-cost" for="n-salary r-salary"><strong>2,888</strong>円／時間</output>
+            </div>
+            <p id="hourly-note">社会保険料などの事業主負担（<span class="keep-term">年収の16％</span>）を自動で加算し、<span class="keep-term">年1,920時間</span>（月160時間）で割ります。</p>
+          </div>
           <div class="control">
            <div class="field"><label for="n-entries">毎月の仕訳行数</label>
              <span class="input"><input id="n-entries" type="number" min="10" max="5000" step="1" inputmode="numeric" value="600" autocomplete="off" aria-label="毎月の仕訳行数（行）"><span>行</span></span>
@@ -344,17 +358,29 @@
           <button class="reset" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-rewind"/></svg>初期値に戻す</button></div>
         </div>
         <div class="output">
-          <p class="out-label">短縮できる入力時間（月間）</p>
           <div class="out-live" aria-live="polite" aria-atomic="true">
+            <p class="out-label">短縮できる入力時間（月間）</p>
             <div class="total"><span class="amount">14</span><span class="unit">時間</span></div>
-            <p class="formula">仕訳行数 × 新たに自動化する割合 × 2分</p>
+            <p class="formula">新たに自動化する仕訳行数 × 2分</p>
             <div class="chart" aria-hidden="true"><i></i></div>
             <div class="legend"><span></span><span></span></div>
-            <p class="assumptions"></p>
+            <div class="labor-savings">
+              <p class="out-label">人件費削減相当額（月間）</p>
+              <div class="savings-values">
+                <p class="monthly-saving"><strong>40,432</strong>円</p>
+                <p class="yearly-saving">年間換算<span><strong>485,184</strong>円</span></p>
+              </div>
+              <p class="formula cost-formula">時間単価2,888円 × 14時間</p>
+            </div>
           </div>
+          <p class="saving-note">短縮した時間を人件費に換算した目安です。実際の人件費が同じ額だけ減るとは限りません。</p>
+          <details class="auto-details">
+            <summary><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>試算の前提と端数処理</summary>
+            <p class="assumptions"></p>
+          </details>
           <div class="discussion">
             <h3>松本会計との面談では</h3>
-            <p class="talk">手入力が多い作業を特定し、自動化の費用と導入後の確認にかかる時間を見積もります。空いた時間を何に使うかも一緒に決めます。</p>
+            <p class="talk">自動化にかかる費用と、導入後の確認に必要な時間を見積もります。空いた時間をどの仕事に使うかも一緒に考えます。</p>
           </div>
           <div class="trial-actions">
             <a href="#contact" class="trial-contact" data-cta="trial-auto-contact">この試算について相談する<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>

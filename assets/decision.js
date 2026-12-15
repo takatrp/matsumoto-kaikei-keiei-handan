@@ -46,6 +46,13 @@
     ribbon.append(curve);
   }
 
+  // Add the 16% employer cost in whole yen before rounding the hourly rate.
+  function hourlyCost(salaryInManYen) {
+    const salaryYen = salaryInManYen * 10000;
+    const annualHours = 160 * 12;
+    const employerCost = salaryYen * 16 / 100;
+    return Math.round((salaryYen + employerCost) / annualHours);
+  }
   // Use integer inputs. Round required sales UP to the next yen and the
   // maximum permissible sales volume decrease DOWN to the nearest 0.1%.
   const simulations = {
@@ -68,15 +75,20 @@
         assumptions: '値上げ前の販売数を100％とします。1個あたりの変動費と固定費の総額は変わらないと仮定し、販売数の減少率は小数第2位以下を切り捨てています。'
       };
     },
-    auto(entries, share) {
+    auto(salary, entries, share) {
       const rows = Math.floor(entries * share / 100);
       const minutes = rows * 2;
+      const hourly = hourlyCost(salary);
+      const monthly = hourly * minutes / 60;
       return {
         amount: format(Math.floor(minutes / 60)),
         unit: minutes % 60 ? '時間' + (minutes % 60) + '分' : '時間',
+        hourly: format(hourly),
+        monthly: format(Math.round(monthly)),
+        yearly: format(Math.round(monthly * 12)),
         percent: rows * 100 / entries,
         legends: ['自動化 ' + format(rows) + '行', '手入力 ' + format(entries-rows) + '行'],
-        assumptions: '短縮できる時間は目安です。自動化する行数は1行未満を切り捨て、初期設定や最終確認にかかる時間は含めていません。'
+        assumptions: '自動化する仕訳行数は、1行未満の端数を切り捨てます。初期設定や最終確認にかかる時間は含みません。時間単価は1円未満を四捨五入し、短縮時間は分単位で計算します。年間額は同じ効果が12か月続くと仮定し、四捨五入前の月額を12倍します。月額と年間額はそれぞれ1円未満を四捨五入して表示します。'
       };
     }
   };
@@ -86,7 +98,8 @@
   const sampleText = {
     cost: (cost, rate) => '固定費が月' + format(cost) + '万円増える場合を、限界利益率' + rate + '％と仮定して試算しました。今の利益を保つには、売上をあといくら増やせばよいでしょうか。値上げでどこまで補えるかも相談したいです。',
     price: (raise, margin) => raise + '％の値上げを検討しています。現在の限界利益率を' + margin + '％と仮定すると、販売数が減ったときに利益はどう変わるでしょうか。値上げの進め方も相談したいです。',
-    auto: (entries, share) => '毎月の仕訳' + format(entries) + '行のうち、' + share + '％を新たに自動化すると仮定して試算しました。当社ではどの作業を自動化できるか、導入にいくらかかるかを相談したいです。'
+    // Do not include the employee's salary or wage-derived values in the message.
+    auto: (_salary, entries, share) => '毎月の仕訳' + format(entries) + '行のうち、' + share + '％を新たに自動化した場合の短縮時間と人件費削減相当額を試算しました。当社ではどの作業を自動化できるか、導入費用に見合う効果があるかを相談したいです。'
   };
   $('.copy-sample').addEventListener('click', async () => {
     try {
@@ -117,6 +130,7 @@
     const num = control => $('input[type=number]',control);
     const range = control => $('input[type=range]',control);
     const result = $('.output', panel);
+    const hourlyDisplay = $('#hourly-cost strong', panel);
     const warning = document.createElement('p');
     warning.className = 'warning';
     warning.setAttribute('role','status');
@@ -124,27 +138,43 @@
     result.before(warning);
     function update() {
       memo.hidden = true;
-      const invalid = controls.find(c => num(c).value === '' || !num(c).validity.valid);
+      let invalid;
+      for (const c of controls) {
+        const field = num(c);
+        if (field.value === '' || !field.validity.valid) {
+          field.setAttribute('aria-invalid','true');
+          if (!invalid) invalid = c;
+          continue;
+        }
+        field.removeAttribute('aria-invalid');
+        const r = range(c);
+        r.value = field.value;
+        r.style.setProperty('--frac', (100*(r.valueAsNumber-Number(r.min))/(r.max-r.min))+'%');
+        r.setAttribute('aria-valuetext', format(r.valueAsNumber) + $('.input span',c).textContent);
+      }
       if (invalid) {
         const field = num(invalid);
-        field.setAttribute('aria-invalid','true');
-        warning.textContent = $('label',invalid).textContent + 'は、' + field.min + '～' + field.max + 'の整数で入力してください。';
+        if (hourlyDisplay) {
+          const salary = $('#n-salary', panel);
+          hourlyDisplay.textContent = field === salary ? '—' : format(hourlyCost(salary.valueAsNumber));
+          invalid.after(warning);
+        }
+        warning.textContent = $('label',invalid).textContent + 'は、' + field.min + '～' + format(Number(field.max)) + $('.input span',invalid).textContent + 'の整数で入力してください。';
         result.hidden = true;
         warning.hidden = false;
         return;
       }
       warning.hidden = true;
       result.hidden = false;
-      for (const c of controls) {
-        const r = range(c);
-        num(c).removeAttribute('aria-invalid');
-        r.value = num(c).value;
-        r.style.setProperty('--frac', (100*(r.valueAsNumber-Number(r.min))/(r.max-r.min))+'%');
-        r.setAttribute('aria-valuetext', format(r.valueAsNumber) + $('.input span',c).textContent);
-      }
       const data = simulations[panel.dataset.mode](...controls.map(c=>num(c).valueAsNumber));
       $('.amount', panel).textContent = data.amount;
       if (data.unit) $('.unit', panel).textContent = data.unit;
+      if (hourlyDisplay) {
+        hourlyDisplay.textContent = data.hourly;
+        $('.monthly-saving strong', panel).textContent = data.monthly;
+        $('.yearly-saving strong', panel).textContent = data.yearly;
+        $('.cost-formula', panel).textContent = '時間単価' + data.hourly + '円 × ' + data.amount + data.unit;
+      }
       $('.chart i', panel).style.setProperty('--size', data.percent + '%');
       $$('.legend span',panel).forEach((item,i) => { item.textContent = data.legends[i]; });
       $('.assumptions',panel).textContent = data.assumptions;
