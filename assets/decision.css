@@ -105,7 +105,7 @@ h2 { font-size:clamp(32px,2.76vw,46px); line-height:1.55; font-feature-settings:
 .case,.cols,.records,.faq-wrap,.contact-wrap { display:grid; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter) }
 .case { align-items:start; grid-template-columns: .97fr 1.03fr }
 .inputs { padding-top:4px }
-.inputs h2 { font-size:clamp(28px,2.35vw,40px); line-height:1.5 }
+.inputs h2 { font-size:clamp(28px,2.35vw,38px); line-height:1.5 }
 .case-lead { margin-top:16px; color:var(--body); font-size:15px; line-height:1.85 }
 .sim-intro { margin-bottom:31px; text-wrap:balance }
 @media(min-width:320px) { .sim-intro span { display:inline-block } }
@@ -131,7 +131,7 @@ details[open]>summary>.ic { transform:rotate(45deg) }
 .out-label { color:var(--ink); font-weight:700; letter-spacing:.04em; font-size:16px; gap:9px }
 .out-label:before { content:""; width:9px; height:9px; background:#00a0a2; border-radius:50%; box-shadow:0 0 0 4px #ddf5f5; margin:0 4px }
 .total { color:var(--marine); line-height:1.2; display:flex; align-items:baseline; gap:10px; margin:12px 0 8px }
-.amount,.rate strong,.record b,.position,.steps li span,.em,.offices a { font-family:var(--latin); font-variant-numeric:tabular-nums }
+.amount,.rate strong,.record b,.position,.steps li>span,.em,.offices a { font-family:var(--latin); font-variant-numeric:tabular-nums }
 .amount { font-size:clamp(46px,4.8vw,74px); font-weight:500; letter-spacing:-.04em }
 .unit { font-size:20px; font-weight:700; white-space:nowrap }
 .formula { font-size:13px; color:var(--muted) }
@@ -151,6 +151,9 @@ details[open]>summary>.ic { transform:rotate(45deg) }
 .service .cols { grid-template-columns:.95fr 1.05fr }
 .story>p:not(.eyebrow),.toolstory>p:not(.eyebrow),.contact h2~p { margin-top:20px; color:var(--body); font-size:clamp(15px,1.12vw,17px); line-height:2; letter-spacing:.018em }
 .story .approach-line strong { font-size:1.13em; color:var(--teal) }
+.keep-term { display:inline-block }
+.case-lead,.assumptions,.talk,.aux details p,.story p,.steps p,.plans dd,.toolstory p,
+.records p,.answer p,.contact h2~p,.apply p,.questions summary { text-wrap:balance }
 .story>.more { margin-top:20px; border-bottom:1px solid #09969b; padding-bottom:3px; gap:24px }
 .portrait { position:relative }
 .portrait picture { display:block; overflow:hidden }
@@ -161,7 +164,7 @@ details[open]>summary>.ic { transform:rotate(45deg) }
 .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:0; margin-top:clamp(66px,6.2vw,102px); gap:clamp(30px,4vw,70px) }
 .steps li { position:relative; padding-top:26px; border-top:1px solid #b4cad4 }
 .steps li:before { content:""; height:2px; width:34px; position:absolute; top:-1px; background:var(--teal) }
-.steps li span { line-height:1; font-size:17px; color:var(--teal); letter-spacing:.06em }
+.steps li>span { line-height:1; font-size:17px; color:var(--teal); letter-spacing:.06em }
 .steps li h3,.records h3 { font-size:clamp(19px,1.49vw,25px); line-height:1.6; letter-spacing:.025em }
 .steps li h3 { margin:12px 0 }
 .steps li p,.records p { color:var(--body); font-size:15px; line-height:1.95 }
@@ -199,6 +202,7 @@ details[open]>summary>.ic { transform:rotate(45deg) }
   .model { font-size:14px }
 }
 @media(max-width:650px) {
+  .model h3 { font-size:min(5.5vw,20px) }
   .model h3>span:first-child { display:block; font-size:13px; margin-bottom:6px }
   .model .note { font-size:12px }
   .model .plans { margin-block:18px; padding-block:18px }
@@ -206,11 +210,11 @@ details[open]>summary>.ic { transform:rotate(45deg) }
   .follow-up { grid-template-columns:1fr; gap:3px }
   .follow-up dd+dt { margin-top:10px }
 }
-@media(max-width:560px) {
+@media(max-width:680px) {
   .model .plans { grid-template-columns:1fr; gap:16px }
   .plans>div:first-child { padding-right:0 }
   .plans>div+div { border-left:0; padding-left:0 }
-  .plans dt { margin-bottom:4px; font-size:16px }
+  .plans dt { margin-bottom:4px; font-size:clamp(14px,4.5vw,16px) }
 }
 .toolbox,.contact { background:#06223f; color:white; overflow:hidden; isolation:isolate; position:relative }
 .toolbox { background:radial-gradient(ellipse 45% 90% at 78% 75%,#0d5061,#082e49 61%,#061f3b 100%) }
@@ -476,7 +480,7 @@ body:has(dialog[open]) { overflow:hidden }
   .legend { font-size:12px }
   .privacy { font-size:11px; margin-top:18px }
   .portrait:before { right:-3% }
-  .portrait img { aspect-ratio:1.34; object-position:60% 38% }
+  .portrait img { aspect-ratio:1.34; object-position:84% center }
   .caption-link { padding:10px 17px; font-size:12px }
   .story>p:not(.eyebrow),.toolstory>p:not(.eyebrow),.contact h2~p { margin-top:15px }
   .steps li { grid-template-columns:36px 1fr }
@@ -537,7 +541,7 @@ body:has(dialog[open]) { overflow:hidden }
   .apply h3 { font-size:14px }
   .questions summary { font-size:14px }
   .offices a { font-size:14px }
-  .hero-foot { gap:7px; letter-spacing:-.03em }
+  .hero-foot { gap:5px; letter-spacing:-.04em }
 }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
@@ -756,13 +760,12 @@ body:has(dialog[open]) { overflow:hidden }
   align-items:center; gap:32px clamp(38px,5.2vw,84px);
 }
 .bakery-story { align-self:end }
-.order-break { display:none }
-@media (min-width:1031px) { .order-break { display:block } }
+.order-break { display:block }
 .bakery-story .eyebrow,.bakery-story h2 span { color:var(--aqua) }
 .bakery-story .eyebrow:before { background:currentColor }
 .bakery-story p:not(.eyebrow) { margin-top:17px; line-height:1.95; font-size:clamp(16px,1.14vw,18px); letter-spacing:.012em; color:#e7f3f9; text-wrap:pretty }
 .bakery-story p:not(.eyebrow) + p { margin-top:11px }
-@media (min-width:861px) and (max-width:1030px) { .bakery-story h2 + p { text-wrap:balance } }
+.bakery-story h2 + p:not(.eyebrow) { text-wrap:balance }
 .bakery-stage {
   grid-area:1 / 2 / 3 / 3; background:#101d31; border:1px solid #accce04d;
   border-radius:10px; overflow:hidden; box-shadow:0 20px 50px #02152745;

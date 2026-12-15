@@ -55,8 +55,8 @@
         amount: format(yen / 10000, 4),
         percent: rate,
         legends: ['限界利益 ' + format(cost) + '万円', '変動費 ' + format((yen - cost * 10000) / 10000, 4) + '万円'],
-        assumptions: '追加売上の限界利益率が一定で、ほかの固定費は変わらない場合。必要売上は1円未満を切り上げています。',
-        talk: 'たとえば月100件の取引なら、1件あたり' + format(cost * 100) + '円の値上げでも月' + format(cost) + '万円を補えます。件数と変動費が変わらない前提で、新しい売上をつくる案と比べます。'
+        assumptions: '追加の売上に対する限界利益率は一定で、ほかの固定費は変わらないと仮定します。売上額は1円未満を切り上げています。',
+        talk: 'たとえば月100件の取引なら、1件あたり' + format(cost * 100) + '円の値上げで月' + format(cost) + '万円を補えます。取引件数と変動費が変わらない場合です。取引を増やす案と比べ、どちらが現実的かを考えます。'
       };
     },
     price(raise, margin) {
@@ -65,7 +65,7 @@
         amount: format(tenths / 10),
         percent: (1000 - tenths) / 10,
         legends: ['必要な販売数 ' + format((1000 - tenths) / 10) + '%', '減少幅 ' + format(tenths / 10) + '%'],
-        assumptions: '値上げ前の販売数を100％とし、1個あたりの変動費と固定費の総額は一定と仮定。減少幅は小数第2位以下を切り捨てています。'
+        assumptions: '値上げ前の販売数を100％とします。1個あたりの変動費と固定費の総額は変わらないと仮定し、販売数の減少率は小数第2位以下を切り捨てています。'
       };
     },
     auto(entries, share) {
@@ -76,7 +76,7 @@
         unit: minutes % 60 ? '時間' + (minutes % 60) + '分' : '時間',
         percent: rows * 100 / entries,
         legends: ['自動化 ' + format(rows) + '行', '手入力 ' + format(entries-rows) + '行'],
-        assumptions: '自動化する行数は1行未満切り捨て。初期設定や最終確認の時間は含みません。短縮時間は仮定に基づく目安です。'
+        assumptions: '短縮できる時間は目安です。自動化する行数は1行未満を切り捨て、初期設定や最終確認にかかる時間は含めていません。'
       };
     }
   };
@@ -84,9 +84,9 @@
   const message = $('.sample',memo);
   const feedback = $('.feedback',memo);
   const sampleText = {
-    cost: (cost, rate) => '毎月の固定費が' + format(cost) + '万円増える場合について、限界利益率を' + rate + '％と仮定して試算しました。必要な売上と、価格の見直しで補える金額について相談したいです。',
-    price: (raise, margin) => '現在の限界利益率を' + margin + '％と仮定して、' + raise + '％の値上げを検討しています。販売数が減った場合の利益への影響や、改定の進め方を相談したいです。',
-    auto: (entries, share) => '月' + format(entries) + '行の仕訳のうち、' + share + '％を新たに自動化する想定で試算しました。当社でどの作業を自動化できるか、導入費用とあわせて相談したいです。'
+    cost: (cost, rate) => '固定費が月' + format(cost) + '万円増える場合を、限界利益率' + rate + '％と仮定して試算しました。今の利益を保つには、売上をあといくら増やせばよいでしょうか。値上げでどこまで補えるかも相談したいです。',
+    price: (raise, margin) => raise + '％の値上げを検討しています。現在の限界利益率を' + margin + '％と仮定すると、販売数が減ったときに利益はどう変わるでしょうか。値上げの進め方も相談したいです。',
+    auto: (entries, share) => '毎月の仕訳' + format(entries) + '行のうち、' + share + '％を新たに自動化すると仮定して試算しました。当社ではどの作業を自動化できるか、導入にいくらかかるかを相談したいです。'
   };
   $('.copy-sample').addEventListener('click', async () => {
     try {
