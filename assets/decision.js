@@ -57,14 +57,21 @@
   // maximum permissible sales volume decrease DOWN to the nearest 0.1%.
   // The comparison and the calculator share a single whole-yen ceiling.
   const requiredSales = (cost, rate) => Math.ceil(cost * 1000000 / rate);
+  function formatSalesYen(yen) {
+    if (yen % 1000 === 0) return { amount: format(yen / 10000), unit: '万円' };
+    const man = Math.floor(yen / 10000);
+    const amount = (man ? format(man) + '万' : '') + format(yen % 10000);
+    return { amount, unit: '円' };
+  }
   const simulations = {
     cost(cost, rate) {
       const yen = requiredSales(cost, rate);
       const orders = Math.ceil(yen / 25000);
+      const variable = formatSalesYen(yen - cost * 10000);
       return {
-        amount: format(yen / 10000, 4),
+        ...formatSalesYen(yen),
         percent: rate,
-        legends: ['限界利益 ' + format(cost) + '万円', '変動費 ' + format((yen - cost * 10000) / 10000, 4) + '万円'],
+        legends: ['限界利益 ' + format(cost) + '万円', '変動費 ' + variable.amount + variable.unit],
         assumptions: '追加の売上に対する限界利益率は一定で、ほかの固定費は変わらないと仮定します。売上額は1円未満を切り上げています。',
         talk: '平均単価が2万5,000円なら、月にあと' + format(orders) + '件です。今の月100件を維持でき、変動費が変わらなければ、1件あたり' + format(cost * 100) + '円の値上げでも月' + format(cost) + '万円を補えます。'
       };
@@ -199,10 +206,12 @@
         for (const button of rates) {
           const preset = Number(button.dataset.rate);
           button.setAttribute('aria-pressed', String(preset === rate));
-          $('.rate-sales b', button).textContent = format(requiredSales(cost, preset) / 10000, 4);
+          const sales = formatSalesYen(requiredSales(cost, preset));
+          $('.rate-sales b', button).textContent = sales.amount;
+          $('.rate-unit', button).textContent = sales.unit;
         }
         $('.rate-summary', comparison).textContent =
-          '限界利益率' + rate + '％なら、月' + data.amount + '万円の売上増が必要です。';
+          '限界利益率' + rate + '％なら、月' + data.amount + data.unit + 'の売上増が必要です。';
       }
     }
     for (const c of controls) {
