@@ -214,6 +214,7 @@
         <p class="hero-label">境港・神戸　松本会計の経営判断支援</p>
         <h1 id="promise"><span>月次の数字を、</span><span>経営の次の一手に<span class="stop">。</span></span></h1>
         <p class="lead">もう一人雇えるか。値上げは何％が妥当か。<br><span>TKCのFXクラウドシリーズと</span><span>独自開発のツールを使い、</span><br>毎月の面談で御社の数字をもとに一緒に考えます。</p>
+        <a class="portal-link" href="https://takatrp.github.io/tool-portal/?start=1" target="_blank" rel="noopener" data-cta="hero-tool-portal">松本会計ツールポータル <span aria-hidden="true">→</span></a>
         <div class="hero-links">
           <a href="#contact" class="btn light" data-cta="hero-contact">初回面談を申し込む<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
           <a href="#sale-kit-value" class="try" data-cta="hero-simulation"><span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></span>試算してみる</a>
@@ -429,22 +430,43 @@
       <article class="wrap model" aria-labelledby="model-title">
         <h3 id="model-title"><span>モデルケース　</span>固定費が月10万円増えたら、<span class="keep">どう補うか</span></h3>
         <p class="note"><span class="keep">以下は架空の例です。</span><span class="keep">実際の顧問先の事例ではありません。</span></p>
-        <p class="premise">毎月の取引は100件、限界利益率は40％とします。値上げをせずに売上だけで補うなら、目安は<strong>月25万円</strong>の売上増です<span class="keep">（10万円 ÷ 40％）。</span></p>
+        <p class="premise">毎月の取引は<strong>100件</strong>。<span class="keep-term">1件あたりの限界利益は<strong>1万円</strong>です。</span></p>
+        <div class="per-order" role="group" aria-label="取引1件あたりの内訳">
+          <span>単価<strong>25,000円</strong></span>
+          <b>−</b>
+          <span>変動費<strong>15,000円</strong></span>
+          <b>＝</b>
+          <span>限界利益<strong>10,000円</strong></span>
+          <span class="margin-rate">限界利益率<strong>40％</strong></span>
+        </div>
+        <p class="comparison">今の営業利益を保つには、何をどれだけ変えればよいでしょうか。条件を<span class="keep">一つずつ</span>変えて、4つの案を比べます。</p>
         <dl class="plans">
           <div>
-            <dt><span>案A　</span>1件あたり1,000円の値上げ</dt>
-            <dd>1,000円 × 100件 ＝ <strong>月10万円</strong><br>取引件数と変動費が変わらなければ、値上げした分だけ限界利益が増えます。</dd>
+            <dt><span>案A　</span>単価を上げる</dt>
+            <dd>取引は月100件のまま、単価を<span class="keep">25,000円</span>から<span class="keep">26,000円</span>に上げます。</dd>
+            <dd class="plan-math">値上げ分1,000円 × 100件 ＝ <strong>月10万円</strong></dd>
           </div>
           <div>
-            <dt><span>案B　</span>売上を月25万円増やす</dt>
-            <dd>25万円 × 40％ ＝ <strong>月10万円</strong><br>今の価格で販売数を増やすと、増えた売上の40％が限界利益として残ります。ほかに固定費が増えないことが前提です。</dd>
+            <dt><span>案B　</span>取引件数を増やす</dt>
+            <dd>単価を変えずに月100件から110件に増やすと、売上は月25万円増えます。</dd>
+            <dd class="plan-math">限界利益10,000円 × 10件 ＝ <strong>月10万円</strong></dd>
+          </div>
+          <div>
+            <dt><span>案C　</span>1件あたりの変動費を下げる</dt>
+            <dd>仕入れ値を見直し、<span class="keep">変動費</span>を1件<span class="keep">15,000円</span>から<span class="keep">14,000円</span>に下げます。</dd>
+            <dd class="plan-math">削減額1,000円 × 100件 ＝ <strong>月10万円</strong></dd>
+          </div>
+          <div>
+            <dt><span>案D　</span>ほかの固定費を減らす</dt>
+            <dd>事務所の賃料を<span class="keep">月6万円</span>、機器の保守料を<span class="keep">月4万円</span>減らします。</dd>
+            <dd class="plan-math">削減額6万円 ＋ 4万円 ＝ <strong>月10万円</strong></dd>
           </div>
         </dl>
         <dl class="follow-up">
-          <dt>最初の対応</dt>
-          <dd>この会社がまず検討するのは値上げです。どの取引を対象にするか、取引先にどう説明するかを決めます。作業の自動化で費用の増加を抑えられるかも確認します。</dd>
+          <dt>面談での検討例</dt>
+          <dd>1,000円の値上げが難しいときは、<span class="keep">案Aと案D</span>の組み合わせも選択肢です。取引が<span class="keep">月100件</span>なら、<span class="keep">1件500円</span>の値上げで<span class="keep">月5万円</span>を補えます。残りの<span class="keep">5万円</span>はどの固定費を減らして補うか、一緒に考えます。</dd>
           <dt>翌月の確認</dt>
-          <dd>値上げ後の単価、取引件数、限界利益、追加でかかった費用を当初の見込みと比べ、差があれば方針を見直します。</dd>
+          <dd>値上げ後も<span class="keep">月100件</span>の取引が続いたか、固定費を<span class="keep">月5万円</span>減らせたかを<span class="keep">確認します。</span>営業利益が見込みを下回った場合は、原因を調べて対策を見直します。</dd>
         </dl>
         <p class="note">必要な売上額は判断の目安の一つです。設備投資を検討するときは、投資額の回収にかかる期間や資金繰りも確認します。</p>
       </article>
