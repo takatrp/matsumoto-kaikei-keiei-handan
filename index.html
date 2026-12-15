@@ -164,6 +164,7 @@
     }
   </script>
   <script defer src="assets/decision.js"></script>
+  <script defer src="assets/profit-model.js"></script>
   <script defer src="assets/bakery.js"></script>
 </head>
 <body id="top">
@@ -339,7 +340,7 @@
               <label for="hourly-cost">時間単価</label>
               <output id="hourly-cost" for="n-salary r-salary"><strong>2,888</strong>円／時間</output>
             </div>
-            <p id="hourly-note">社会保険料などの事業主負担（<span class="keep-term">年収の16％</span>）を自動で加算し、<span class="keep-term">年1,920時間</span>（月160時間）で割ります。</p>
+            <p id="hourly-note">社会保険料などの事業主負担<span class="keep-term">（年収の16％と仮定）</span>を加算し、<span class="keep-term">年1,920時間</span><span class="keep-term">（月160時間）</span>で割った数値です。</p>
           </div>
           <div class="control">
            <div class="field"><label for="n-entries">毎月の仕訳行数</label>
@@ -436,7 +437,7 @@
         <div class="story">
           <p class="eyebrow" lang="en">Our approach</p>
           <h2>数字を見ながら、<br>来月やることを決める。</h2>
-          <p class="approach-line"><strong>会計を、報告で終わらせない。</strong></p>
+          <p class="approach-line"><strong>会計を、過去の報告で終わらせない</strong></p>
           <p>売上は伸びたのに、利益が減った。仕入れ値が上がったときと、利益率の低い商品に売上が偏ったときでは、打つ手が変わります。</p>
           <p>御社で日々の取引を記帳すれば、その月のうちに売上や利益の速報値が分かります。松本会計が帳簿を確認するのは、原則として翌月です。面談では経営者と担当者が同じ画面を見ながら、現場での出来事を振り返り、数字が変わった理由を探ります。</p>
           <a class="more" href="#contact" data-cta="approach-contact">自社の課題を相談する<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
@@ -453,48 +454,99 @@
         <li><span>02</span><h3>利益が残る条件を比べる</h3><p>月次巡回監査で帳簿を確認します。費用を変動費と固定費に分けた「変動損益計算書」をもとに、どれだけ値上げし、いくつ売れば利益を確保できるかを試算します。</p></li>
         <li><span>03</span><h3>翌月に結果を確かめる</h3><p>何を始め、何をやめるかを決めます。たとえば、値上げする商品と時期を決めたら、翌月に確かめるのは単価・販売数・限界利益です。その結果を見て、価格を維持するか見直すかを話し合います。</p></li>
       </ol>
-      <article class="wrap model" aria-labelledby="model-title">
+      <article class="wrap model" aria-labelledby="model-title" data-step="4">
         <h3 id="model-title"><span>モデルケース　</span>固定費が月10万円増えたら、<span class="keep">どう補うか</span></h3>
-        <p class="note"><span class="keep">以下は架空の例です。</span><span class="keep">実際の顧問先の事例ではありません。</span></p>
-        <p class="premise">毎月の取引は<strong>100件</strong>。<span class="keep-term">1件あたりの限界利益は<strong>1万円</strong>です。</span></p>
-        <div class="per-order" role="group" aria-label="取引1件あたりの内訳">
-          <span>単価<strong>25,000円</strong></span>
-          <b>−</b>
-          <span>変動費<strong>15,000円</strong></span>
-          <b>＝</b>
-          <span>限界利益<strong>10,000円</strong></span>
-          <span class="margin-rate">限界利益率<strong>40％</strong></span>
+        <p class="premise">月20万円の経常利益を維持するには、何をどれだけ変えればよいでしょうか。</p>
+        <div class="pl-stage">
+          <div class="pl-sheet">
+            <table id="pl-table">
+              <caption><span>変動損益計算書</span><small>月額（万円）</small></caption>
+              <thead>
+                <tr><th scope="col">項目</th><th scope="col">現状</th><th scope="col">固定費増</th><th scope="col">対策後</th></tr>
+              </thead>
+              <tbody>
+                <tr data-line="sales"><th scope="row">売上高</th><td>250</td><td>250</td><td>275</td></tr>
+                <tr data-line="variable"><th scope="row">変動費</th><td>150</td><td>150</td><td>165</td></tr>
+                <tr data-line="margin"><th scope="row">限界利益</th><td>100</td><td>100</td><td>110</td></tr>
+                <tr data-line="rate"><th scope="row">限界利益率</th><td>40％</td><td>40％</td><td>40％</td></tr>
+                <tr data-line="fixed"><th scope="row">固定費</th><td>80</td><td>90</td><td>90</td></tr>
+                <tr data-line="profit"><th scope="row">経常利益</th><td>20</td><td>10</td><td>20</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pl-guide" role="group" aria-label="利益を維持する方法を考える手順">
+            <div class="pl-tools">
+              <span class="pl-counter">04 / 04　対策後</span>
+              <button type="button" class="pl-play" hidden>
+                <svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
+                  <path class="pl-pause" d="M6 4v12m8-12v12" stroke-width="3"/>
+                  <path class="pl-start" d="M5 3l11 7-11 7z" fill="currentColor" stroke="none"/>
+                  <use class="pl-replay" href="#i-rewind" width="20" height="20"/>
+                </svg>
+                <span>もう一度</span>
+              </button>
+            </div>
+            <div class="pl-stories">
+              <div data-story="1" aria-hidden="true">
+                <h4>今の経常利益は月20万円</h4>
+                <p>月の売上250万円から変動費150万円を引くと、限界利益は100万円。ここから固定費80万円を引くと、経常利益は20万円です。</p>
+              </div>
+              <div data-story="2" aria-hidden="true">
+                <h4>経常利益が半分に</h4>
+                <p>固定費が月10万円増え、80万円から90万円になりました。限界利益が変わらなければ、経常利益は20万円から10万円に減ります。</p>
+              </div>
+              <div data-story="3" aria-hidden="true">
+                <h4>限界利益はあといくら必要？</h4>
+                <p>固定費90万円を払い、経常利益を20万円残すには、限界利益が110万円必要です。今の100万円では10万円足りません。</p>
+              </div>
+              <div data-story="A" aria-hidden="true">
+                <h4>案A　単価を4％上げる</h4>
+                <p>取引件数と変動費が変わらなければ、売上250万円の4％にあたる10万円が、そのまま限界利益の増加分になります。</p>
+              </div>
+              <div data-story="B" aria-hidden="false">
+                <h4>案B　取引件数を10％増やす</h4>
+                <p>限界利益率は40％なので、売上を25万円増やすと限界利益が10万円増えます。単価が同じなら、月100件の取引を110件に増やします。</p>
+              </div>
+              <div data-story="C" aria-hidden="true">
+                <h4>案C　仕入れ値を下げる</h4>
+                <p>取引件数と単価はそのままで、仕入れ値を見直します。変動費が月150万円から140万円に下がれば、限界利益は110万円になります。</p>
+              </div>
+              <div data-story="D" aria-hidden="true">
+                <h4>案D　ほかの固定費を減らす</h4>
+                <p>事務所の賃料を月6万円、機器の保守料を月4万円減らすと、固定費は計80万円に戻ります。今の限界利益でも20万円が残ります。</p>
+              </div>
+            </div>
+            <div class="pl-breakdown" aria-hidden="true">
+              <div class="pl-bar-title"><span>限界利益</span><b>110万円</b></div>
+              <div class="pl-bar"><i></i><i></i></div>
+              <div class="pl-key"><span>固定費 <b>90万円</b></span><span><em>経常利益</em> <b>20万円</b></span></div>
+            </div>
+            <div class="pl-nav" role="group" aria-label="見たい段階を選ぶ" hidden>
+              <button type="button" data-index="1">現状</button>
+              <button type="button" data-index="2">固定費増</button>
+              <button type="button" data-index="3">逆算</button>
+              <button type="button" data-index="4" aria-current="step">対策後</button>
+            </div>
+          </div>
+          <div class="pl-options" hidden>
+            <h4>4つの対策を比べる</h4>
+            <p>案を選ぶと「対策後」の数字が変わります。</p>
+            <div class="plans" role="group" aria-label="対策を一つ選んで比較" aria-controls="pl-table">
+              <button type="button" data-plan="A" aria-pressed="false"><span>案A</span><b>単価を上げる</b><em>値上げ</em></button>
+              <button type="button" data-plan="B" aria-pressed="true"><span>案B</span><b>取引件数を増やす</b><em>件数増</em></button>
+              <button type="button" data-plan="C" aria-pressed="false"><span>案C</span><b>変動費を下げる</b><em>変動費減</em></button>
+              <button type="button" data-plan="D" aria-pressed="false"><span>案D</span><b>ほかの固定費を減らす</b><em>固定費減</em></button>
+            </div>
+          </div>
         </div>
-        <p class="comparison">今の営業利益を保つには、何をどれだけ変えればよいでしょうか。条件を<span class="keep">一つずつ</span>変えて、4つの案を比べます。</p>
-        <dl class="plans">
-          <div>
-            <dt><span>案A　</span>単価を上げる</dt>
-            <dd>取引は月100件のまま、単価を<span class="keep">25,000円</span>から<span class="keep">26,000円</span>に上げます。</dd>
-            <dd class="plan-math">値上げ分1,000円 × 100件 ＝ <strong>月10万円</strong></dd>
-          </div>
-          <div>
-            <dt><span>案B　</span>取引件数を増やす</dt>
-            <dd>単価を変えずに月100件から110件に増やすと、売上は月25万円増えます。</dd>
-            <dd class="plan-math">限界利益10,000円 × 10件 ＝ <strong>月10万円</strong></dd>
-          </div>
-          <div>
-            <dt><span>案C　</span>1件あたりの変動費を下げる</dt>
-            <dd>仕入れ値を見直し、<span class="keep">変動費</span>を1件<span class="keep">15,000円</span>から<span class="keep">14,000円</span>に下げます。</dd>
-            <dd class="plan-math">削減額1,000円 × 100件 ＝ <strong>月10万円</strong></dd>
-          </div>
-          <div>
-            <dt><span>案D　</span>ほかの固定費を減らす</dt>
-            <dd>事務所の賃料を<span class="keep">月6万円</span>、機器の保守料を<span class="keep">月4万円</span>減らします。</dd>
-            <dd class="plan-math">削減額6万円 ＋ 4万円 ＝ <strong>月10万円</strong></dd>
-          </div>
-        </dl>
+        <div class="pl-announce" role="status" aria-atomic="true"></div>
         <dl class="follow-up">
           <dt>面談での検討例</dt>
-          <dd>1,000円の値上げが難しいときは、<span class="keep">案Aと案D</span>の組み合わせも選択肢です。取引が<span class="keep">月100件</span>なら、<span class="keep">1件500円</span>の値上げで<span class="keep">月5万円</span>を補えます。残りの<span class="keep">5万円</span>はどの固定費を減らして補うか、一緒に考えます。</dd>
+          <dd>4％の値上げが難しければ、2％の値上げと固定費の見直しを組み合わせます。取引件数と変動費が変わらなければ、値上げで月5万円を補えます。残りの5万円をどの固定費から減らせるか、一緒に考えます。</dd>
           <dt>翌月の確認</dt>
-          <dd>値上げ後も<span class="keep">月100件</span>の取引が続いたか、固定費を<span class="keep">月5万円</span>減らせたかを<span class="keep">確認します。</span>営業利益が見込みを下回った場合は、原因を調べて対策を見直します。</dd>
+          <dd>値上げ後の取引件数や限界利益、固定費を見込みと比べます。経常利益が月20万円に届かなければ、原因を調べて対策を見直します。</dd>
         </dl>
-        <p class="note">必要な売上額は判断の目安の一つです。設備投資を検討するときは、投資額の回収にかかる期間や資金繰りも確認します。</p>
+        <p class="note">この例は架空のもので、営業外収益と営業外費用はともにゼロと仮定しています。設備投資を検討するときは、投資額の回収にかかる期間や資金繰りも確認します。</p>
       </article>
     </section>
 
