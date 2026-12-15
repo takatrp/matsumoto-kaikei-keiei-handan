@@ -70,7 +70,7 @@ h1,h2 { font-family:var(--serif); font-weight:700; letter-spacing:.035em; font-k
 h1 { font-size:clamp(54px,4.78vw,82px); line-height:1.36; letter-spacing:.045em; margin-left:-.05em; text-shadow:0 2px 20px #0117332e }
 h1 > span { display:block }
 .stop { color:var(--aqua) }
-.lead { margin-top:clamp(20px,1.8vw,31px); font-size:clamp(16px,1.22vw,21px); font-weight:500; line-height:1.94; letter-spacing:.06em; color:#f5f9ff }
+.lead { margin-top:clamp(20px,1.8vw,31px); font-size:clamp(16px,1.22vw,21px); font-weight:500; line-height:1.94; letter-spacing:.06em; --lead-color:#f5f9ff; color:var(--lead-color) }
 .lead>span { display:inline-block }
 .portal-link {
   position:absolute; top:clamp(22px,calc(5vw - 21px),64px); right:0;
@@ -1141,7 +1141,9 @@ body:has(dialog[open]) { overflow:hidden }
 .before-quote,.after-quote { margin-left:-.45em }
 .before-quote { font-size:clamp(16px,1.18vw,20px); color:#e1eef9 }
 .after-quote { font-size:clamp(18px,1.5vw,26px); font-weight:700; line-height:1.53; margin-top:5px; color:#fff }
-.after-quote span { display:inline-block }
+.after-quote>span { display:inline-block }
+.lead .nowrap { white-space:nowrap }
+.quote-joint { color:var(--lead-color) }
 .after-quote strong { color:#8cf3e7; font-size:1.15em; letter-spacing:0 }
 .hero-purpose { margin-top:17px; font-size:clamp(16px,1.09vw,18px); line-height:1.85; text-wrap:pretty }
 .hero-purpose span { font-weight:600 }
@@ -1159,8 +1161,8 @@ body:has(dialog[open]) { overflow:hidden }
 @media (min-width:651px) and (max-width:800px) {
   .hero-text { padding-block:56px 42px }
   .hero .lead { max-width:64% }
-  .hero .after-quote span { display:block }
-  .hero .after-quote span+span { margin-left:.45em }
+  .hero .after-quote>span { display:block }
+  .hero .after-quote>span+span { margin-left:.45em }
   .hero .hero-purpose { max-width:22em }
   .hero .seascape { object-position:75% center }
 }
@@ -1172,8 +1174,8 @@ body:has(dialog[open]) { overflow:hidden }
   .hero .lead { margin-top:16px; line-height:1.52; letter-spacing:0 }
   .hero .before-quote { font-size:clamp(14px,3.75vw,18px) }
   .hero .after-quote { margin-top:4px; font-size:clamp(16px,4.65vw,22px) }
-  .hero .after-quote span { display:block }
-  .hero .after-quote span+span { margin-left:.45em }
+  .hero .after-quote>span { display:block }
+  .hero .after-quote>span+span { margin-left:.45em }
   .hero-purpose { font-size:16px; margin-top:13px; line-height:1.64; max-width:31em; text-wrap:pretty }
   .hero-purpose br { display:none }
   .hero-purpose span { display:block; margin-bottom:5px; text-wrap:balance }
@@ -1251,6 +1253,6 @@ body:has(dialog[open]) { overflow:hidden }
 }
 @media print {
   .rate-comparison,.meeting-talk { break-inside:avoid }
-  .hero .hero-purpose,.hero .lead p,.hero h1 span,.hero .lead strong { color:var(--ink); text-shadow:none }
+  .hero .hero-purpose,.hero .lead p,.hero h1 span,.hero .lead strong,.hero .quote-joint { color:var(--ink); text-shadow:none }
   .hero .shade { display:none }
 }
