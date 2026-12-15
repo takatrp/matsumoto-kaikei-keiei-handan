@@ -35,17 +35,6 @@
   const compact = matchMedia('(max-width:1030px)');
   compact.addEventListener('change', () => setMenu(false));
 
-  // Fine lines on the water move together as a single SVG layer.
-  const ribbon = $('.threads');
-  for (let j = 0; j < 18; j++) {
-    const curve = document.createElementNS('http://www.w3.org/2000/svg','path');
-    curve.setAttribute('d', 'M0 ' + (194+j*2) + ' C439 ' + (235+j) + ' 502 ' + (67+j*6) + ' 779 ' + (108+j*2.2) + ' S1142 ' + (162-j*4) + ' 1330 ' + (23+j*4));
-    curve.setAttribute('stroke', 'url(#current)');
-    curve.setAttribute('stroke-width', '.75');
-    curve.setAttribute('opacity', String(.6-j*.025));
-    ribbon.append(curve);
-  }
-
   // Add the 16% employer cost in whole yen before rounding the hourly rate.
   function hourlyCost(salaryInManYen) {
     const salaryYen = salaryInManYen * 10000;
@@ -307,6 +296,8 @@
   // Scroll is never intercepted. Batch geometry reads before visual updates.
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const hero = $('.hero');
+  const heroText = $('.hero-text',hero);
+  const heroLinks = $('.hero-links',heroText);
   const sea = $('.seascape');
   const photo = $('img', sea);
   const progress = $('.reading-progress');
@@ -316,6 +307,7 @@
   let current = -1, frame = 0, dirty = true;
   let arrivalObserver;
   let lastTravel, lastPosition;
+  let ferryExit = 560;
 
   // Place the glow on the glass centre at (1486, 248.5) in the original 1921×819
   // photo. Mirror object-fit:cover, including the responsive crop on phones.
@@ -324,7 +316,16 @@
     const w = sea.clientWidth, h = sea.clientHeight;
     const width = Number(photo.getAttribute("width")), height = Number(photo.getAttribute("height"));
     const s = Math.max(w / width, h / height);
-    return [(w - width*s)*x + 1486*s, (h - height*s)*y + 248.5*s, s];
+    const lampX = (w - width*s)*x + 1486*s;
+    // The sea sits below the copy on phones. Elsewhere the boat dissolves
+    // into the blue shade before reaching the text on the left.
+    const narrow = matchMedia('(max-width:650px)').matches;
+    const edge = narrow ? -60 : Math.min(w * .59, Math.max(w * .38, 530));
+    ferryExit = Math.max(250, Math.min(1010, 1206 + (edge - lampX) / s));
+    // Keep the waterline (y=566) clear of the buttons, even if the note wraps.
+    const room = hero.clientHeight - heroText.offsetTop - heroLinks.offsetTop;
+    const inset = narrow ? Math.max(91, room + 27 - (height-566)*s) : 0;
+    return [lampX, (h - height*s)*y + 248.5*s, s, inset];
   }
 
   function paint() {
@@ -355,6 +356,7 @@
       sea.style.setProperty('--lamp-x',lamp[0]+'px');
       sea.style.setProperty('--lamp-y',lamp[1]+'px');
       sea.style.setProperty('--scene-scale',String(lamp[2]));
+      sea.style.setProperty('--harbour-inset',lamp[3]+'px');
       sea.classList.add('aligned');
     }
     progress.style.setProperty('--read',String(clamp(window.scrollY / Math.max(distance,1))));
@@ -415,6 +417,53 @@
   }
   watchEntrances();
 
+  // Paint the harbour ferry just once at twice its source size. The origin
+  // is the waterline amidships, with the bow facing the open sea (left).
+  function makeFerry() {
+    const boat = document.createElement('canvas');
+    boat.width = 224;
+    boat.height = 60;
+    const pen = boat.getContext('2d');
+    pen.setTransform(2,0,0,2,112,56);
+    const shape = (color,d) => {
+      pen.fillStyle = color;
+      pen.fill(new Path2D(d));
+    };
+    const lamp = (x,y,r,color) => {
+      const glow = pen.createRadialGradient(x,y,0,x,y,r);
+      glow.addColorStop(0,'#fffce3');
+      glow.addColorStop(.2,color);
+      glow.addColorStop(.42,color+'61');
+      glow.addColorStop(1,color+'00');
+      pen.fillStyle = glow;
+      pen.fillRect(x-r,y-r,2*r,2*r);
+    };
+    // Wheelhouse, mast, funnel and the two illuminated cabin decks.
+    shape('#233956','M-24 -16v-8h1v8z M-27 -21h7v.8h-7z M15 -14l2 -6h8l-1 6z M36 -11v-6h1v6z');
+    shape('#b46e58','M16 -16l.6 -2h8l-.4 2z');
+    shape('#9eb6c9','M-36 -7l4 -7l-1 -3h18l1 2h40l3 3h9l3 5z');
+    shape('#d2d6cf','M-34 -17.6h20v1h-20z M-32 -12h69v.9h-69z M-38 -8h83v1h-83z');
+    shape('#213c5a','M-32 -16.6h15v1.8h-14z M-27 -14.5h51v2.1h-52z M-33 -11h70v2.6h-71z');
+    for (let i=0;i<17;i++) {
+      const x = i*4-30;
+      pen.fillStyle = ['#fff6dd','#ffca79','#ffdf99','#6b8296','#fff1c8'][i%5];
+      pen.fillRect(x,-10.9,2.6,1.95);
+      if (i>1 && i<14 && i!==10) pen.fillRect(x,-14.45,2.25,1.6);
+    }
+    const hull = pen.createLinearGradient(0,-9,0,0);
+    hull.addColorStop(0,'#7796b4');
+    hull.addColorStop(.45,'#395b7b');
+    hull.addColorStop(.55,'#122c48');
+    hull.addColorStop(1,'#081c36');
+    shape(hull,'M-52 -10Q-40 -7.5 -15 -7.5H49L46 -1Q42 0 36 0H-41Q-47 -1 -52 -10Z');
+    shape('#c5ced3','M-52 -10Q-40 -8 -15 -8H48V-7H-15Q-41 -7 -51 -9Z');
+    lamp(-23.5,-24,3.3,'#fff4cd');
+    lamp(-30,-15.5,3.4,'#ff9069');
+    lamp(36,-11,4.8,'#ffcb80');
+    lamp(-42,-9,3.2,'#ffdc99');
+    return boat;
+  }
+
   // The harbour is drawn in source coordinates, starting at (280, 535).
   // A few hundred moving highlights follow short waves and the longer swell.
   // Nothing samples or distorts the photograph, horizon, tower or rocks.
@@ -438,6 +487,45 @@
       brush.fillRect(0,0,2,2);
       return strip;
     });
+    const ferry = makeFerry();
+    const channel = new Path2D('M0 0H1152L1150 23L1096 25V70H0Z');
+    function drawFerry(seconds) {
+      // Each passage starts out of view behind the tower. Keep the ferry
+      // on the water while its apparent size falls off towards the horizon.
+      const distance = 1208 - ferryExit;
+      const speed = Math.min(10.5, distance/42);
+      const sailed = (seconds * speed + Math.min(202, distance*.6)) % distance;
+      const x = 1208 - sailed;
+      const progress = sailed / distance;
+      const swell = Math.sin(seconds * 1.47);
+      const y = 31 - 7 * progress + .48 * swell;
+      const size = 1.06 - .23 * progress;
+      const fade = clamp((x-ferryExit) / Math.min(168,distance*.3));
+      const alpha = fade * fade * (3 - 2 * fade);
+      ctx.save();
+      // The low breakwater hides the waterline at the foot of the tower.
+      ctx.clip(channel);
+      ctx.translate(x,y);
+      ctx.scale(size,size);
+      // Ripples break up the warm reflections and the short patch of foam.
+      ctx.globalAlpha = alpha * .62;
+      ctx.drawImage(strokes[1],-53,-1.5,106,9);
+      for (let i=0; i<24; i++) {
+        const depth = i/24;
+        const phase = i*4.1 + seconds*2.8;
+        const ripple = Math.sin(phase);
+        ctx.globalAlpha = alpha * (1-depth) * (.4 + .24*ripple);
+        ctx.drawImage(strokes[2], i%2 ? -39+3*ripple : 20+5*ripple, 1+depth*15, 22+6*ripple, 2);
+        ctx.globalAlpha = alpha * (1-depth) * (.48 - .26*ripple);
+        ctx.drawImage(strokes[0], 39+depth*55, depth*(i%2 ? 5 : -2) + ripple, 18+5*ripple, 2.6);
+      }
+      ctx.globalAlpha = alpha * .98;
+      ctx.rotate(.006*Math.cos(seconds*1.47));
+      ctx.drawImage(ferry,-56,-28,112,30);
+      ctx.globalAlpha = alpha * (.74 + .18*swell);
+      ctx.drawImage(strokes[0],-50,-1,23,3);
+      ctx.restore();
+    }
     const waves = Array.from({length:830},(_,i)=>{
       const warm = i < 425;
       const depth = Math.random();
@@ -467,6 +555,7 @@
         ctx.globalAlpha = alpha;
         ctx.drawImage(strokes[w.ink],x-length/2,y,length,w.thickness);
       }
+      drawFerry(seconds);
     };
   }
 
@@ -508,7 +597,7 @@
       $('.'+name,sea).animate(frames,timing));
   }
 
-  // Pause the light layers, the SVG lines and the reflection clock together.
+  // Pause the beacon, ferry and sea reflections together.
   const toggle = $('.scene-toggle');
   let onScreen = !('IntersectionObserver' in window);
   let paused = false, running = false, tideFrame = 0, previousTime = 0, seconds = 0;
@@ -532,7 +621,6 @@
     const next = motion.matches && onScreen && !document.hidden && !paused;
     if (next === running) return;
     running = next;
-    hero.style.setProperty('--scene-play',running ? 'running' : 'paused');
     if (running && !lights.length && typeof sea.animate === 'function') lights = revolvingLight();
     for (const layer of lights) running ? layer.play() : layer.pause();
     cancelAnimationFrame(tideFrame);
@@ -545,7 +633,7 @@
   toggle.addEventListener('click',()=>{
     paused = !paused;
     toggle.classList.toggle('paused',paused);
-    toggle.setAttribute('aria-label',paused ? '灯台と海のアニメーションを再生' : '灯台と海のアニメーションを一時停止');
+    toggle.setAttribute('aria-label',paused ? '灯台・船・海のアニメーションを再生' : '灯台・船・海のアニメーションを一時停止');
     updateHarbour();
   });
   if ('IntersectionObserver' in window) {
