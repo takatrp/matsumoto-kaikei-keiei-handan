@@ -256,15 +256,18 @@
   }
   viewer.addEventListener('close', () => $('.enlarge',examples[index]).focus({preventScroll:true}));
 
-  // The analytics event carries the destination and placement, never trial inputs.
+  // Count user activations, not model initialization or automatic playback.
   document.addEventListener('click',e => {
-    const link = e.target.closest('a[data-cta]');
-    if (link && typeof window.gtag === 'function') {
-      window.gtag('event','cta_click',{
-        cta_id: link === headerButton && compact.matches ? 'mobile-contact' : link.dataset.cta,
-        link_url:link.href, page_role:'decision_lp'
-      });
-    }
+    const cta = e.target.closest('a[data-cta], button[data-cta]');
+    if (!cta || typeof window.gtag !== 'function') return;
+    const isLink = cta instanceof HTMLAnchorElement;
+    if (!isLink && !e.isTrusted) return;
+    const params = {
+      cta_id: cta === headerButton && compact.matches ? 'mobile-contact' : cta.dataset.cta,
+      page_role:'decision_lp'
+    };
+    if (isLink) params.link_url = cta.href;
+    window.gtag('event','cta_click',params);
   },{passive:true});
 
   // Scroll is never intercepted. Batch geometry reads before visual updates.
