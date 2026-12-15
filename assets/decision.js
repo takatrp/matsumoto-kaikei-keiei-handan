@@ -55,15 +55,18 @@
   }
   // Use integer inputs. Round required sales UP to the next yen and the
   // maximum permissible sales volume decrease DOWN to the nearest 0.1%.
+  // The comparison and the calculator share a single whole-yen ceiling.
+  const requiredSales = (cost, rate) => Math.ceil(cost * 1000000 / rate);
   const simulations = {
     cost(cost, rate) {
-      const yen = Math.ceil(cost * 1000000 / rate);
+      const yen = requiredSales(cost, rate);
+      const orders = Math.ceil(yen / 25000);
       return {
         amount: format(yen / 10000, 4),
         percent: rate,
         legends: ['限界利益 ' + format(cost) + '万円', '変動費 ' + format((yen - cost * 10000) / 10000, 4) + '万円'],
         assumptions: '追加の売上に対する限界利益率は一定で、ほかの固定費は変わらないと仮定します。売上額は1円未満を切り上げています。',
-        talk: 'たとえば月100件の取引なら、1件あたり' + format(cost * 100) + '円の値上げで月' + format(cost) + '万円を補えます。取引件数と変動費が変わらない場合です。取引を増やす案と比べ、どちらが現実的かを考えます。'
+        talk: '平均単価が2万5,000円なら、月にあと' + format(orders) + '件です。今の月100件を維持でき、変動費が変わらなければ、1件あたり' + format(cost * 100) + '円の値上げでも月' + format(cost) + '万円を補えます。'
       };
     },
     price(raise, margin) {
@@ -131,6 +134,14 @@
     const range = control => $('input[type=range]',control);
     const result = $('.output', panel);
     const hourlyDisplay = $('#hourly-cost strong', panel);
+    const comparison = $('.rate-comparison', panel);
+    const rates = $$('[data-rate]', panel);
+    for (const button of rates) {
+      button.addEventListener('click', () => {
+        $('#n-rate', panel).value = button.dataset.rate;
+        update();
+      });
+    }
     const warning = document.createElement('p');
     warning.className = 'warning';
     warning.setAttribute('role','status');
@@ -161,6 +172,7 @@
         }
         warning.textContent = $('label',invalid).textContent + 'は、' + field.min + '～' + format(Number(field.max)) + $('.input span',invalid).textContent + 'の整数で入力してください。';
         result.hidden = true;
+        if (comparison) comparison.hidden = true;
         warning.hidden = false;
         return;
       }
@@ -179,6 +191,19 @@
       $$('.legend span',panel).forEach((item,i) => { item.textContent = data.legends[i]; });
       $('.assumptions',panel).textContent = data.assumptions;
       if (data.talk) $('.talk',panel).textContent = data.talk;
+      if (comparison) {
+        const cost = $('#n-cost', panel).valueAsNumber;
+        const rate = $('#n-rate', panel).valueAsNumber;
+        comparison.hidden = false;
+        $('[data-cost-value]', comparison).textContent = format(cost);
+        for (const button of rates) {
+          const preset = Number(button.dataset.rate);
+          button.setAttribute('aria-pressed', String(preset === rate));
+          $('.rate-sales b', button).textContent = format(requiredSales(cost, preset) / 10000, 4);
+        }
+        $('.rate-summary', comparison).textContent =
+          '限界利益率' + rate + '％なら、月' + data.amount + '万円の売上増が必要です。';
+      }
     }
     for (const c of controls) {
       range(c).addEventListener('input', () => {
